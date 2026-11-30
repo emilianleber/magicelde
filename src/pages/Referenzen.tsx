@@ -17,10 +17,11 @@ import { ArrowRight } from "lucide-react";
 import buehneZuschauerImg from "@/assets/buehne-zuschauer.jpg";
 import emotionenImg from "@/assets/emotionen.jpg";
 import stageShowImg from "@/assets/stage-show.jpg";
+import nextimeImg from "@/assets/nextime-weihnachtsfeier.jpg";
 
 /* ═══════════════════════════════════════════════════════════
    Case-Study-Daten — Single Source of Truth (auch vom Modal genutzt).
-   Alle 18 echten Logos, klickbar mit Case-Study-Modal.
+   Alle 19 echten Logos, klickbar mit Case-Study-Modal.
    ═══════════════════════════════════════════════════════════ */
 type CaseStudy = {
   name: string;
@@ -81,6 +82,21 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["Combo-Programm", "Empfang + Tisch + Bühne", "Format-Anpassung", "Restaurant-Setting"],
     photo: emotionenImg,
     photoPosition: "center 30%",
+  },
+  {
+    name: "NEXTIME",
+    logo: "/logos/nextime.png",
+    eyebrow: "Weihnachtsfeier · 30 Gäste",
+    branche: "Personaldienstleistung",
+    ort: "Regensburg",
+    jahr: 2026,
+    anlass: "Weihnachtsfeier im Saal",
+    format: "Kombination: Close-Up + Show",
+    intro:
+      "Weihnachtsfeier von NEXTIME, der studentischen Zeitarbeit aus Regensburg: rund 30 Gäste an einer festlich gedeckten Tafel im Prüfeninger Schlossgarten. Gewünscht war die Kombination aus Magie direkt am Platz und einem gemeinsamen Showmoment für alle.",
+    tags: ["Weihnachtsfeier", "Kombi-Programm", "Kleine Runde", "Saal mit Tafel"],
+    photo: nextimeImg,
+    photoPosition: "center 40%",
   },
   {
     name: "XXXLutz",
