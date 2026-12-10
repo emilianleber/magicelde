@@ -123,7 +123,7 @@ export const REVIEWS: RealReview[] = [REAL_REVIEWS.rass, REAL_REVIEWS.lehmann, R
 export const CLIENT_LOGOS = [
   "vkb.png", "strabag.png", "xxxlutz.png", "sixt.png", "sparkasse.png", "heim-haus.png",
   "schneider-weisse.png", "wald-wiese.png", "stadt-regensburg.png", "oktoberfest.png",
-  "turmtheater.png", "steinhofer.png", "nextime.png",
+  "turmtheater.png", "steinhofer.png", "nextime.png", "norma.png",
 ];
 
 /* ── Geteilte Klassen / Styles ── */

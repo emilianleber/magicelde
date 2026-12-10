@@ -11,6 +11,7 @@ import { SplitFeature, DarkShowcase } from "@/components/voltage/creative";
 import { COBALT, MAGENTA, WHITE } from "@/components/voltage/theme";
 import { Tv, Trophy, Medal } from "lucide-react";
 import { TVA_VIDEO_ID } from "@/lib/videos";
+import BekanntAus from "@/components/BekanntAus";
 
 import portraitBuchImg from "@/assets/emilian-portrait-buch.jpg";
 import magicianPortraitImg from "@/assets/magician-portrait.jpg";
@@ -206,6 +207,8 @@ const UeberMich = () => (
       primary={{ label: "Termin anfragen", href: "/buchung" }}
       secondary={{ label: "Aktuelle Show ansehen", href: "/buehnenshow" }}
     />
+
+    <BekanntAus bg="white" />
 
     <Stats
       items={[

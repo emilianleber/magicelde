@@ -13,6 +13,7 @@ import { SubHero, Stats, ReviewsBlock, FAQ, FinalCTA } from "@/components/voltag
 import { INK, WHITE, PAPER, COBALT, MAGENTA, L_LINE, L_DIM, up, stagger, vp, Eyebrow } from "@/components/voltage/theme";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ArrowRight } from "lucide-react";
+import BekanntAus from "@/components/BekanntAus";
 
 import buehneZuschauerImg from "@/assets/buehne-zuschauer.jpg";
 import emotionenImg from "@/assets/emotionen.jpg";
@@ -21,17 +22,17 @@ import nextimeImg from "@/assets/nextime-weihnachtsfeier.jpg";
 
 /* ═══════════════════════════════════════════════════════════
    Case-Study-Daten — Single Source of Truth (auch vom Modal genutzt).
-   Alle 19 echten Logos, klickbar mit Case-Study-Modal.
+   Alle Referenzen klickbar mit Case-Study-Modal (ohne Logo-Datei: Name als Schriftzug).
    ═══════════════════════════════════════════════════════════ */
 type CaseStudy = {
   name: string;
-  logo: string;
+  logo?: string; // fehlt = Name als Schriftzug (kein geratenes Logo)
   eyebrow: string; // 1-Zeilen-Tag unter Logo
   branche: string;
-  ort: string;
+  ort?: string;
   jahr: number;
-  anlass: string;
-  format: string;
+  anlass?: string;
+  format?: string;
   intro: string; // 1-2 Saetze: was war der Auftrag
   body?: string[]; // optionale Tiefen-Erzaehlung (Konzept, Umsetzung, Ergebnis)
   tags?: string[];
@@ -97,6 +98,26 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["Weihnachtsfeier", "Kombi-Programm", "Kleine Runde", "Saal mit Tafel"],
     photo: nextimeImg,
     photoPosition: "center 40%",
+  },
+  {
+    // Logo bewusst nicht gesetzt: mehrere „Schreinerei Weiß" in der Oberpfalz,
+    // die richtige Firma ist nicht eindeutig → Name als Schriftzug.
+    name: "Schreinerei Weiß",
+    eyebrow: "Auftritt · Dezember 2026",
+    branche: "Handwerk · Schreinerei",
+    jahr: 2026,
+    intro: "Auftritt für die Schreinerei Weiß am Freitag, 4. Dezember 2026.",
+  },
+  {
+    name: "NORMA",
+    logo: "/logos/norma.png",
+    eyebrow: "Close-Up zur Einstimmung",
+    branche: "Lebensmittelhandel",
+    jahr: 2026,
+    anlass: "Einstimmung der Gäste",
+    format: "Close-Up",
+    intro: "Close-up-Zauberei zur Einstimmung für NORMA am 9. Dezember 2026: Magie aus nächster Nähe, direkt bei den Gästen.",
+    tags: ["Close-Up", "Einstimmung"],
   },
   {
     name: "XXXLutz",
@@ -339,12 +360,14 @@ const CaseStudyDialog = ({
           )}
           <div className="p-6 md:p-10">
             <div className="flex items-start gap-5 mb-6">
-              <img
-                src={caseStudy.logo}
-                alt=""
-                aria-hidden
-                className="h-10 md:h-12 w-auto max-w-[140px] object-contain shrink-0"
-              />
+              {caseStudy.logo && (
+                <img
+                  src={caseStudy.logo}
+                  alt=""
+                  aria-hidden
+                  className="h-10 md:h-12 w-auto max-w-[140px] object-contain shrink-0"
+                />
+              )}
               <div className="min-w-0">
                 <DialogTitle asChild>
                   <h3 className="text-xl md:text-2xl font-extrabold leading-tight" style={{ color: INK }}>
@@ -359,17 +382,19 @@ const CaseStudyDialog = ({
 
             <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-5 mb-7 pb-6" style={{ borderBottom: `1px solid ${L_LINE}` }}>
               <Fact label="Branche" value={caseStudy.branche} />
-              <Fact label="Ort" value={caseStudy.ort} />
+              {caseStudy.ort && <Fact label="Ort" value={caseStudy.ort} />}
               <Fact label="Jahr" value={String(caseStudy.jahr)} />
-              <Fact label="Format" value={caseStudy.format} />
+              {caseStudy.format && <Fact label="Format" value={caseStudy.format} />}
             </dl>
 
             <DialogDescription asChild>
               <div className="space-y-4 text-[15px] md:text-base leading-[1.65]" style={{ color: "#3a3833" }}>
-                <p style={{ color: INK }}>
-                  <strong className="font-semibold" style={{ color: INK }}>Anlass: </strong>
-                  {caseStudy.anlass}
-                </p>
+                {caseStudy.anlass && (
+                  <p style={{ color: INK }}>
+                    <strong className="font-semibold" style={{ color: INK }}>Anlass: </strong>
+                    {caseStudy.anlass}
+                  </p>
+                )}
                 <p>{caseStudy.intro}</p>
                 {caseStudy.body?.map((p, i) => <p key={i}>{p}</p>)}
               </div>
@@ -442,7 +467,7 @@ const CaseStudyCloud = () => {
     >
       <div className="max-w-7xl mx-auto">
         <motion.div variants={up} className="max-w-3xl mb-12 md:mb-16">
-          <Eyebrow>Achtzehn von zweihundert · jedes Logo klickbar</Eyebrow>
+          <Eyebrow>Einundzwanzig von zweihundert · jede Referenz klickbar</Eyebrow>
           <h2 className="font-extrabold tracking-[-0.02em]" style={{ fontSize: "clamp(2rem,4.5vw,3.5rem)", lineHeight: 1.02, color: INK }}>
             Wer mich <span style={{ color: COBALT }}>gebucht hat</span>.
           </h2>
@@ -466,12 +491,18 @@ const CaseStudyCloud = () => {
               aria-label={`${k.name} — Case Study öffnen`}
             >
               <div className="relative flex items-center justify-center w-full min-h-[72px]">
-                <img
-                  src={k.logo}
-                  alt={`${k.name} — Referenz-Kunde Zauberer Emilian Leber`}
-                  loading="lazy"
-                  className="max-h-[64px] max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.06]"
-                />
+                {k.logo ? (
+                  <img
+                    src={k.logo}
+                    alt={`${k.name} — Referenz-Kunde Zauberer Emilian Leber`}
+                    loading="lazy"
+                    className="max-h-[64px] max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.06]"
+                  />
+                ) : (
+                  <span className="text-[16px] md:text-[18px] font-bold tracking-[0.02em] uppercase leading-tight transition-transform duration-500 group-hover:scale-[1.06]" style={{ color: INK }}>
+                    {k.name}
+                  </span>
+                )}
               </div>
               <figcaption>
                 <p className="text-[14px] font-semibold leading-tight" style={{ color: INK }}>
@@ -647,6 +678,8 @@ const Referenzen = () => (
     />
 
     <CaseStudyCloud />
+
+    <BekanntAus bg="paper" />
 
     {/* Kundenstimmen — wörtliche Google-Rezensionen (REAL_REVIEWS in voltage/theme). */}
     <ReviewsBlock />

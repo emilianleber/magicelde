@@ -19,6 +19,7 @@ import { TVA_VIDEO_ID } from "@/lib/videos";
 import VoltageHeader from "@/components/voltage/VoltageHeader";
 import VoltageFooter from "@/components/voltage/VoltageFooter";
 import Chatbot from "@/components/landing/Chatbot";
+import BekanntAus from "@/components/BekanntAus";
 import { REAL_REVIEWS, RATING, RATING_COUNT } from "@/components/voltage/theme";
 
 import siteLogo from "@/assets/logo-clean-128.webp";
@@ -234,6 +235,9 @@ const StartDemo = () => {
           </motion.div>
         </motion.div>
       </header>
+
+      {/* ══ BEKANNT AUS (eine Quelle: components/BekanntAus) ══ */}
+      <BekanntAus bg="white" bordered={false} />
 
       {/* ══ LOGO MARQUEE ══ */}
       <section className="py-9 md:py-12 overflow-hidden" style={{ background: PAPER, borderTop: `1px solid ${L_LINE}`, borderBottom: `1px solid ${L_LINE}` }}>

@@ -16,6 +16,7 @@ import {
 import { captureEmail, markEmailSubmitted } from "@/lib/emailCapture";
 import { sendInquiry } from "@/lib/sendInquiry";
 import BookartistBuchung from "@/components/buchung/BookartistBuchung";
+import BekanntAus from "@/components/BekanntAus";
 
 const ACCENT = "#1D3FFF";
 const ACCENT_DEEP = "#1233CC";
@@ -242,6 +243,7 @@ const Buchung = () => {
             </p>
           </div>
         </div>
+        <BekanntAus bg="paper" />
     </VoltageShell>
   );
 };

@@ -18,6 +18,7 @@ import {
   up, stagger, vp,
 } from "@/components/voltage/theme";
 import { TVA_VIDEO_ID } from "@/lib/videos";
+import BekanntAus from "@/components/BekanntAus";
 import { ArrowUpRight, Trophy, Award, Medal, Tv, FileText, Download, Mail, Phone, MessageCircle, Copy, Check } from "lucide-react";
 
 import portraitImg from "@/assets/magician-portrait.jpg";
@@ -61,6 +62,7 @@ const PHOTOS = [
 
 /* ── Meldungen & Berichte ── */
 const MELDUNGEN: { date: string; kicker: string; title: string; excerpt: string; url?: string }[] = [
+  { date: "7. Dezember 2026", kicker: "Online · Mittelbayerische", title: "Ein Zauberer gegen das Bürochaos: Regensburger (18) will Künstlern die Arbeit erleichtern", excerpt: "Die Mittelbayerische stellt Emilian Leber im Ressort Regionale Wirtschaft vor: als Zauberer auf der Bühne und als Gründer von Bookartist, einer Software, die ihm und anderen Künstlerinnen und Künstlern Büroarbeit abnehmen soll.", url: "https://www.mittelbayerische.de/nachrichten/regionale-wirtschaft/ein-zauberer-gegen-das-buerochaos-regensburger-will-kuenstlern-die-arbeit-erleichtern-22578854" },
   { date: "2025", kicker: "Fernsehen · TVA Bayern", title: "TV-Interview mit 16 Jahren auf TVA.", excerpt: "Studioaufzeichnung mit Live-Routine vor der Kamera, Karten-Test mit dem Moderator und Mentaleffekt mit dem Studio-Publikum. Mitschnitt auf YouTube." },
   { date: "September 2024", kicker: "Wettbewerb · Kreativpreis", title: "Talents of Magic 2024 — Finalist und Kreativpreis.", excerpt: "Finalist beim Wettbewerb für junge Magier in Deutschland, zusätzlich ausgezeichnet mit dem Kreativpreis für eine Routine aus Mentalmagie und Comedy-Storytelling." },
   { date: "Juni 2024", kicker: "Wettbewerb · Deutsche Jugendmeisterschaft", title: "Top 30 bei der Deutschen Jugendmeisterschaft der Zauberkunst.", excerpt: "Top-30-Platzierung beim Nachwuchs-Wettbewerb des Magischen Zirkels Deutschland, Disziplin Mentalmagie — gewertet von einer Fach-Jury." },
@@ -183,6 +185,8 @@ const Presse = () => (
       imgPos="top"
       primary={{ label: "Zum Pressematerial", href: "/presse#material" }}
     />
+
+    <BekanntAus bg="white" bordered={false} />
 
     {/* ── Bekannt aus ── */}
     <motion.section variants={stagger} initial="hidden" whileInView="show" viewport={vp} className="px-5 md:px-10 py-16 md:py-24" style={{ background: PAPER, borderTop: `1px solid ${L_LINE}`, borderBottom: `1px solid ${L_LINE}` }}>
