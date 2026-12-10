@@ -100,13 +100,13 @@ const CASE_STUDIES: CaseStudy[] = [
     photoPosition: "center 40%",
   },
   {
-    // Logo bewusst nicht gesetzt: mehrere „Schreinerei Weiß" in der Oberpfalz,
-    // die richtige Firma ist nicht eindeutig → Name als Schriftzug.
-    name: "Schreinerei Weiß",
+    // Logo vom Gründer geschickt (10.12.2026)
+    name: "Holz-Weiß",
+    logo: "/logos/holz-weiss.png",
     eyebrow: "Auftritt · Dezember 2026",
-    branche: "Handwerk · Schreinerei",
+    branche: "Bau- und Möbelschreinerei · Holzfachmarkt",
     jahr: 2026,
-    intro: "Auftritt für die Schreinerei Weiß am Freitag, 4. Dezember 2026.",
+    intro: "Auftritt für Holz-Weiß, die Bau- und Möbelschreinerei mit Holzfachmarkt, am Freitag, 4. Dezember 2026.",
   },
   {
     name: "NORMA",

@@ -21,6 +21,7 @@ const LOGOS = [
   { src: "/logos/waechter.png", alt: "Wächter" },
   { src: "/logos/nextime.png", alt: "NEXTIME" },
   { src: "/logos/norma.png", alt: "NORMA" },
+  { src: "/logos/holz-weiss.png", alt: "Holz-Weiß" },
 ];
 
 
