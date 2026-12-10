@@ -21,14 +21,15 @@ import { TVA_VIDEO_ID } from "@/lib/videos";
 import BekanntAus from "@/components/BekanntAus";
 import { ArrowUpRight, Trophy, Award, Medal, Tv, FileText, Download, Mail, Phone, MessageCircle, Copy, Check } from "lucide-react";
 
-import portraitImg from "@/assets/magician-portrait.jpg";
+import buehneImg from "@/assets/hero-magic.jpg";
+import closeGastImg from "@/assets/hero-start.jpg";
+import closeupTischImg from "@/assets/closeup.jpg";
 import portraitBuchImg from "@/assets/emilian-portrait-buch.jpg";
 import portraitCardsImg from "@/assets/emilian-portrait-cards.jpg";
 import portraitKartenImg from "@/assets/portrait-karten.jpg";
 import magicDinnerImg from "@/assets/emilian-magic-dinner.jpg";
 import buehneZuschauerImg from "@/assets/buehne-zuschauer.jpg";
 import staunenImg from "@/assets/staunen.jpg";
-import audienceImg from "@/assets/audience-reactions.jpg";
 import greatestTalentImg from "@/assets/greatest-talent-presse.jpg";
 import talentsTeamImg from "@/assets/talents-of-magic-team.jpg";
 
@@ -50,12 +51,12 @@ const STATIONS = [
 const PHOTOS = [
   { src: portraitBuchImg, label: "Studio-Portrait mit Buch" },
   { src: portraitKartenImg, label: "Portrait mit Karten" },
-  { src: portraitImg, label: "Studio-Portrait klassisch" },
+  { src: closeGastImg, label: "Close-Up mit Gästen" },
   { src: portraitCardsImg, label: "Karten-Routine Close-Up" },
   { src: magicDinnerImg, label: "Magic Dinner" },
   { src: buehneZuschauerImg, label: "Bühne mit Publikum" },
   { src: staunenImg, label: "Staunen im Publikum" },
-  { src: audienceImg, label: "Publikumsreaktionen" },
+  { src: closeupTischImg, label: "Close-Up am Tisch" },
   { src: greatestTalentImg, label: "Greatest Talent · TV-Studio" },
   { src: talentsTeamImg, label: "Talents of Magic 2024" },
 ];
@@ -74,7 +75,7 @@ const MELDUNGEN: { date: string; kicker: string; title: string; excerpt: string;
 const BIOS = [
   { laenge: "Kurz", desc: "Programmheft, Anmoderation, Social Media", text: "Emilian Leber ist Zauberkünstler und Comedy-Magier aus Regensburg. Mit über 200 Live-Auftritten seit 2016, einem TV-Interview bei TVA, dem Finale bei Greatest Talent und dem Kreativpreis bei Talents of Magic 2024 zählt er zu den profiliertesten jungen Magiern Deutschlands. 4,97 von 5 Sternen auf ProvenExpert." },
   { laenge: "Mittel", desc: "Vorbericht, Event-Ankündigung", text: "Emilian Leber (geb. 2008) ist Zauberkünstler, Mentalmagier und Comedy-Entertainer aus Regensburg. Über 200 Live-Auftritte seit 2016 — vom privaten Magic Dinner über Galaabende bis zu Konzern-Events mit 200 Gästen. 2023 Finalist bei Greatest Talent, 2024 Finalist und Kreativpreisträger bei Talents of Magic, 2024 Top 30 bei der Deutschen Jugendmeisterschaft, 2025 TV-Interview im Bayerischen Regional-TV (TVA). Hauspartner-Restaurant für die Magic-Dinner-Reihe: Wald & Wiese in Sinzing bei Regensburg." },
-  { laenge: "Lang", desc: "Feature, Magazin-Porträt", text: "Emilian Leber (geb. 2008) ist Zauberkünstler, Mentalmagier und Comedy-Entertainer aus Regensburg. Erste Tricks mit acht Jahren am heimischen Wohnzimmertisch, erster bezahlter Auftritt mit zwölf, erste abendfüllende Show 2023 — kurz darauf das Finale bei Greatest Talent (TV-Wettbewerb mit über 400 Bewerbungen). 2024 folgte das Finale bei Talents of Magic mit zusätzlichem Kreativpreis für eine eigens konzipierte Routine aus Mentalmagie und Comedy-Storytelling. Im selben Jahr Top 30 bei der Deutschen Jugendmeisterschaft der Zauberkunst des Magischen Zirkels Deutschland. 2025 TV-Interview im Bayerischen Regional-TV (TVA) als 16-Jähriger, mit Karten-Test mit dem Moderator und Mentaleffekt mit dem Studio-Publikum. Seit 2016 über 200 Live-Auftritte — von privaten Hochzeiten und Magic-Dinner-Abenden im Hauspartner-Restaurant Wald & Wiese (Sinzing bei Regensburg) bis zu Konzern-Galas für Versicherungskammer Bayern, STRABAG, Sixt und Sparkasse. 4,8 Sterne bei 16 Google-Rezensionen und 4,97 von 5 auf ProvenExpert. Zuhause in Regensburg, unterwegs in ganz Bayern." },
+  { laenge: "Lang", desc: "Feature, Magazin-Porträt", text: "Emilian Leber (geb. 2008) ist Zauberkünstler, Mentalmagier und Comedy-Entertainer aus Regensburg. Erste Tricks mit acht Jahren am heimischen Wohnzimmertisch, erster bezahlter Auftritt mit zwölf, erste abendfüllende Show 2023 — kurz darauf das Finale bei Greatest Talent (TV-Wettbewerb mit über 400 Bewerbungen). 2024 folgte das Finale bei Talents of Magic mit zusätzlichem Kreativpreis für eine eigens konzipierte Routine aus Mentalmagie und Comedy-Storytelling. Im selben Jahr Top 30 bei der Deutschen Jugendmeisterschaft der Zauberkunst des Magischen Zirkels Deutschland. 2025 TV-Interview im Bayerischen Regional-TV (TVA) als 16-Jähriger, mit Karten-Test mit dem Moderator und Mentaleffekt mit dem Studio-Publikum. Seit 2016 über 200 Live-Auftritte — von privaten Hochzeiten und Magic-Dinner-Abenden im Hauspartner-Restaurant Wald & Wiese (Sinzing bei Regensburg) bis zu Konzern-Galas für Versicherungskammer Bayern, STRABAG, Sixt und Sparkasse. 5,0 Sterne bei 16 Google-Rezensionen und 4,97 von 5 auf ProvenExpert. Zuhause in Regensburg, unterwegs in ganz Bayern." },
 ];
 
 const FAQS = [
@@ -180,9 +181,9 @@ const Presse = () => (
       eyebrow="Pressebereich"
       title={<>Presse<span style={{ color: MAGENTA }}>.</span> <span style={{ color: COBALT }}>Alles an einem Ort</span>.</>}
       sub="Emilian Leber — Zauberer und Comedy-Magier aus Regensburg, TV-Finalist, über 200 Live-Auftritte seit 2016. Hier liegen Portfolio, Pressefotos, Bio und Kontakt für Redaktionen und Veranstalter."
-      image={portraitBuchImg}
-      imageAlt="Pressefoto Emilian Leber — Zauberer und Comedy-Magier aus Regensburg"
-      imgPos="top"
+      image={buehneImg}
+      imageAlt="Emilian Leber auf der Bühne — Zauberer und Comedy-Magier aus Regensburg"
+      imgPos="center"
       primary={{ label: "Zum Pressematerial", href: "/presse#material" }}
     />
 

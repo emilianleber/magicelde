@@ -6,7 +6,7 @@ import { COBALT, MAGENTA, REAL_REVIEWS } from "@/components/voltage/theme";
 import { Sparkles, Award, Clock, Gauge, Users, Languages } from "lucide-react";
 import heroImg from "@/assets/buehne-dpsg-1200.webp";
 import splitImg from "@/assets/stage-show-1200.webp";
-import carA from "@/assets/staunen-1200.webp";
+import carA from "@/assets/hero-start-1200.webp";
 import carB from "@/assets/audience-reactions-1200.webp";
 import darkImg from "@/assets/moderator-hero-1200.webp";
 import tab1 from "@/assets/magicdinner-buehne-1200.webp";

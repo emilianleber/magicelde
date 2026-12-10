@@ -7,16 +7,16 @@ import { Mail, Clock, CalendarCheck, Gauge, Users, Sparkles, Mic } from "lucide-
 import heroImg from "@/assets/emotionen-1200.webp";
 import splitImg from "@/assets/audience-reactions-1200.webp";
 import carA from "@/assets/zuschauer-blau-1200.webp";
-import carB from "@/assets/staunen-1200.webp";
+import carB from "@/assets/hero-start-1200.webp";
 import tab1 from "@/assets/moderator-hero-1200.webp";
 import tab2 from "@/assets/emilian-magic-dinner-1200.webp";
-import tab3 from "@/assets/hero-stage-1200.webp";
+import tab3 from "@/assets/stage-show-1200.webp";
 
 export default function ComedyZauberei() {
   return (
     <VoltageShell
       title="Comedy-Zauberer — Magie mit Pointe & Lacher | Emilian Leber"
-      description="Comedy-Zauberer in Bayern und deutschlandweit — Mentalmagie mit Comedy-Anteil, Pointen-Sets, Comedy-Magic-Routinen. Für Comedy-Shows, Variety, Firmenfeiern. 4,8★ bei Google."
+      description="Comedy-Zauberer in Bayern und deutschlandweit — Mentalmagie mit Comedy-Anteil, Pointen-Sets, Comedy-Magic-Routinen. Für Comedy-Shows, Variety, Firmenfeiern. 5,0★ bei Google."
       path="/comedy-zauberei"
       noindex={false}
     >

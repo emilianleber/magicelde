@@ -63,7 +63,7 @@ export const RatingBadges = ({ className = "", dark = false }: { className?: str
           ))}
         </div>
         <span className={`font-display text-sm font-bold ${dark ? "text-white" : "text-foreground"}`}>
-          4,8
+          5,0
         </span>
       </div>
     </div>

@@ -17,7 +17,7 @@ export default function DemoStadtRegensburg() {
   return (
     <VoltageShell
       title="DEMO · Zauberer Regensburg — Comedy-Zauberei für eure Feier | Emilian Leber"
-      description="Zauberer in Regensburg buchen — Comedy-Zauberei für Hochzeit, Firmenfeier & Event. Aus Regensburg, kurze Wege in der Region, deutschlandweit unterwegs. 200+ Events, 4,8★ bei Google."
+      description="Zauberer in Regensburg buchen — Comedy-Zauberei für Hochzeit, Firmenfeier & Event. Aus Regensburg, kurze Wege in der Region, deutschlandweit unterwegs. 200+ Events, 5,0★ bei Google."
       path="/demo/zauberer-regensburg"
     >
       <SubHero

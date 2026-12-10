@@ -265,7 +265,7 @@ const Tickets = () => {
 
       <Stats
         items={[
-          { v: "4,8★", l: "16 Google-Rezensionen" },
+          { v: "5,0★", l: "16 Google-Rezensionen" },
           next ? { v: next.weekdayShort.replace(/^Sa (\d\d\.\d\d\.)\d{4}$/, "$1"), l: `Magic Dinner ${new Date(next.startDate).getFullYear()}` } : { v: "0", l: "Termine im Vorverkauf" },
           { v: "200+", l: "Events seit 2016" },
           { v: "24 h", l: "Antwort auf Anfragen" },

@@ -369,7 +369,7 @@ const KNOWLEDGE: KnowledgeEntry[] = [
     id: "referenzen",
     keywords: ["referenz", "bewertung", "rezension", "erfahrung", "kunde", "logo"],
     response:
-      "4,8 Sterne bei 16 Google-Rezensionen, 4,97 von 5 auf ProvenExpert, 200+ Events. Kunden: Sixt, STRABAG, Sparkasse, VKB, XXXLutz, Schneider Weisse, Stadt Regensburg. Greatest Talent Finalist, Kreativpreisträger.",
+      "5,0 Sterne bei 16 Google-Rezensionen, 4,97 von 5 auf ProvenExpert, 200+ Events. Kunden: Sixt, STRABAG, Sparkasse, VKB, XXXLutz, Schneider Weisse, Stadt Regensburg. Greatest Talent Finalist, Kreativpreisträger.",
     actions: [
       {
         label: "Referenzen-Seite",

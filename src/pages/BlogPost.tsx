@@ -59,6 +59,7 @@ import portraitKartenImg from "@/assets/portrait-karten.jpg";
 import portraitBuchImg from "@/assets/emilian-portrait-buch.jpg";
 import portraitImg from "@/assets/magician-portrait.jpg";
 import schneiderImg from "@/assets/schneider-weisse-closeup.jpg";
+import hochzeitStockImg from "@/assets/hero-hochzeit-stock.jpg";
 
 const COVER_MAP: Record<string, string> = {
   "wedding-magic": weddingImg,
@@ -81,6 +82,7 @@ const COVER_MAP: Record<string, string> = {
   "portrait-buch": portraitBuchImg,
   portrait: portraitImg,
   schneider: schneiderImg,
+  "hochzeit-stock": hochzeitStockImg,
 };
 const coverImg = (key: string) => COVER_MAP[key] ?? magicImg;
 
@@ -518,8 +520,27 @@ const AutorBox = ({ post }: { post: BlogPost }) => (
 /* ═══════════════════════════════════════════════════════════
    WEITERE ANSICHTEN (Related Posts — Bento)
    ═══════════════════════════════════════════════════════════ */
+/* Gleiches Foto unter mehreren Cover-Schlüsseln (inhaltsgleiche Dateien bzw.
+   Aufnahmen derselben Szene) — innerhalb einer Ansicht nur einmal zeigen. */
+const PHOTO_GROUP: Record<string, string> = {
+  audience: "publikum", staunen: "publikum", "dinner-book": "publikum",
+  portrait: "portrait", "portrait-buch": "portrait",
+  stage: "dinner-emilian", "dinner-emilian": "dinner-emilian",
+  closeup: "closeup", schneider: "closeup",
+};
+const photoOf = (cover: string) => PHOTO_GROUP[cover] ?? cover;
+
 const WeitereAnsichten = ({ slug }: { slug: string }) => {
-  const related = getRelatedPosts(slug, 3);
+  // Kein Foto doppelt: nicht das Titelbild des Beitrags, nicht das Autorenportrait,
+  // und keine zwei Beiträge mit demselben Foto.
+  const current = blogPosts.find((p) => p.slug === slug);
+  const seen = new Set<string>(["portrait", ...(current ? [photoOf(current.cover)] : [])]);
+  const related = getRelatedPosts(slug, blogPosts.length).filter((p) => {
+    const ph = photoOf(p.cover);
+    if (seen.has(ph)) return false;
+    seen.add(ph);
+    return true;
+  }).slice(0, 3);
   if (related.length < 1) return null;
   const [large, ...rest] = related;
 

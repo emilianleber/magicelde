@@ -49,7 +49,7 @@ const LandingHero = () => {
                 ))}
               </div>
               <span className="text-sm text-white/90">
-                <strong className="font-semibold text-white">4,8</strong>
+                <strong className="font-semibold text-white">5,0</strong>
                 <span className="text-white/60"> · 16 Google-Rezensionen</span>
               </span>
             </div>

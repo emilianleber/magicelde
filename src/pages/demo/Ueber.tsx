@@ -14,7 +14,7 @@ export default function DemoUeber() {
   return (
     <VoltageShell
       title="DEMO · Über Emilian Leber — Comedy-Zauberer aus Regensburg"
-      description="Comedy-Zauberer aus Regensburg, aufgewachsen am Pass eines bayerischen Gasthauses. Stand-Up trifft Mentalmagie. 3× TV-Finalist, 200+ Events seit 2016, 4,8★ bei Google."
+      description="Comedy-Zauberer aus Regensburg, aufgewachsen am Pass eines bayerischen Gasthauses. Stand-Up trifft Mentalmagie. 3× TV-Finalist, 200+ Events seit 2016, 5,0★ bei Google."
       path="/demo/ueber"
     >
       <SubHero

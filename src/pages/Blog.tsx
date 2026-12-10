@@ -52,6 +52,9 @@ import haendeImg from "@/assets/haende-interaktion.jpg";
 import emotionenImg from "@/assets/emotionen.jpg";
 import portraitKartenImg from "@/assets/portrait-karten.jpg";
 import portraitBuchImg from "@/assets/emilian-portrait-buch.jpg";
+import greatestTalentImg from "@/assets/greatest-talent-presse.jpg";
+import stageShowImg from "@/assets/stage-show.jpg";
+import hochzeitStockImg from "@/assets/hero-hochzeit-stock.jpg";
 import portraitImg from "@/assets/magician-portrait.jpg";
 import firmenfeierImg from "@/assets/hero-firmenfeier-stock.jpg";
 import schneiderImg from "@/assets/schneider-weisse-closeup.jpg";
@@ -80,6 +83,8 @@ const COVER_MAP: Record<string, string> = {
   "portrait-buch": portraitBuchImg,
   portrait: portraitImg,
   schneider: schneiderImg,
+  "stage-show": stageShowImg,
+  "hochzeit-stock": hochzeitStockImg,
 };
 
 const coverImg = (key: string) => COVER_MAP[key] ?? magicImg;
@@ -775,7 +780,7 @@ const AutorVorstellung = () => (
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm" style={{ color: L_DIM }}>
             <span className="inline-flex items-center gap-2">
               <Star className="w-4 h-4" style={{ color: COBALT }} />
-              <span className="tabular-nums">4,8</span> · 16 Google-Rezensionen
+              <span className="tabular-nums">5,0</span> · 16 Google-Rezensionen
             </span>
             <span>·</span>
             <span className="tabular-nums">200+ Events</span>
@@ -881,7 +886,7 @@ const VerwandteRessourcen = () => {
       eyebrow: "Pressebereich",
       title: "Pressemitteilungen & Pressefotos",
       body: "Alles, was Redaktionen brauchen: Pressefotos in Druckqualität, Vita-PDF, Kontakt.",
-      image: portraitBuchImg,
+      image: greatestTalentImg,
     },
     {
       to: "/referenzen",
@@ -1002,7 +1007,7 @@ const FinalCTA = () => (
         </Link>
       </div>
       <p className="relative mt-10 text-[11px] tracking-[0.1em] uppercase" style={{ color: "rgba(255,255,255,0.55)" }}>
-        Antwort innerhalb 24 Stunden · el@magicel.de · 4,8★ bei Google
+        Antwort innerhalb 24 Stunden · el@magicel.de · 5,0★ bei Google
       </p>
     </div>
   </section>
@@ -1033,7 +1038,7 @@ const Blog = () => {
   const title =
     "Magazin — Geschichten zwischen Tisch und Bühne | Emilian Leber";
   const description =
-    "Magazin von Magier Emilian Leber: Beobachtungen aus dem Magic Dinner, Hochzeit, Firmenfeier, Bühne. Quartalsweise neue Beiträge, 4,8★ bei Google.";
+    "Magazin von Magier Emilian Leber: Beobachtungen aus dem Magic Dinner, Hochzeit, Firmenfeier, Bühne. Quartalsweise neue Beiträge, 5,0★ bei Google.";
 
   return (
     <VoltageShell title={title} description={description} path="/blog" noindex={false}>

@@ -9,8 +9,8 @@ import splitImg from "@/assets/hero-dinner-1200.webp";
 import carA from "@/assets/moderator-hero-1200.webp";
 import carB from "@/assets/audience-reactions-1200.webp";
 import tab1 from "@/assets/emilian-magic-dinner-1200.webp";
-import tab2 from "@/assets/staunen-1200.webp";
-import tab3 from "@/assets/hero-stage-1200.webp";
+import tab2 from "@/assets/closeup-1200.webp";
+import tab3 from "@/assets/hero-magic-1200.webp";
 import { EventTeaser } from "@/components/events/EventBits";
 import { upcomingEvents } from "@/data/events";
 
@@ -19,7 +19,7 @@ export default function MagicDinner() {
   return (
     <VoltageShell
       title="Magic Dinner buchen — Tisch und Bühne zwischen den Gängen | Emilian Leber"
-      description="Magic Dinner mit Zauberkünstler Emilian Leber: Tisch-zu-Tisch und Bühnenshow zwischen den Gängen — einzeln oder kombiniert. Bayern & deutschlandweit. 4,8★ bei Google. Kostenlos & unverbindlich anfragen."
+      description="Magic Dinner mit Zauberkünstler Emilian Leber: Tisch-zu-Tisch und Bühnenshow zwischen den Gängen — einzeln oder kombiniert. Bayern & deutschlandweit. 5,0★ bei Google. Kostenlos & unverbindlich anfragen."
       path="/magic-dinner"
       noindex={false}
     >

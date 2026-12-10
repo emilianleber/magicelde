@@ -17,7 +17,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /* Bewusst KEIN AggregateRating/Review-Markup: selbst eingebundene Bewertungen
    ("self-serving reviews") sind für Google-Review-Snippets nicht zulässig.
-   Die echten Werte (Google 4,8★/16, ProvenExpert 4,97/7) stehen nur im Text. */
+   Die echten Werte (Google 5,0★/16, ProvenExpert 4,97/7) stehen nur im Text. */
 
 /** Zentrale Person-Definition für Emilian Leber. */
 export const personSchema = () => ({

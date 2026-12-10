@@ -7,16 +7,16 @@ import { Briefcase, Check, Clock, CalendarCheck, Hand, Wand2, UtensilsCrossed, S
 import heroImg from "@/assets/schneider-weisse-closeup-1200.webp";
 import splitImg from "@/assets/magicdinner-buehne-1200.webp";
 import carA from "@/assets/staunen-1200.webp";
-import carB from "@/assets/audience-reactions-1200.webp";
-import tab1 from "@/assets/hero-closeup-1200.webp";
+import carB from "@/assets/emotionen-1200.webp";
+import tab1 from "@/assets/hero-start-1200.webp";
 import tab2 from "@/assets/emilian-magic-dinner-1200.webp";
-import tab3 from "@/assets/hero-stage-1200.webp";
+import tab3 from "@/assets/hero-magic-1200.webp";
 
 export default function Firmenfeiern() {
   return (
     <VoltageShell
       title="Zauberer für Firmenfeier — Vorstand, Kunden, Team | Emilian Leber"
-      description="Zauberkünstler für Firmenfeiern in Bayern und deutschlandweit — Vorstandsdinner, Kundenabend, Galaabend, Mitarbeiterfeier. Bühnenshow und Close-Up, einzeln oder kombiniert. 100+ Firmen-Engagements, 4,8★ bei Google."
+      description="Zauberkünstler für Firmenfeiern in Bayern und deutschlandweit — Vorstandsdinner, Kundenabend, Galaabend, Mitarbeiterfeier. Bühnenshow und Close-Up, einzeln oder kombiniert. 100+ Firmen-Engagements, 5,0★ bei Google."
       path="/firmenfeiern"
       noindex={false}
     >
@@ -34,7 +34,7 @@ export default function Firmenfeiern() {
           { v: "200+", l: "Events seit 2016" },
           { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
           { v: "Top 30", l: "Dt. Jugendmeisterschaft 2024 · TVA TV-Auftritt 2025" },
-          { v: "4,8★", l: "16 Google-Rezensionen · 100+ Hochzeiten begleitet" },
+          { v: "5,0★", l: "16 Google-Rezensionen · 100+ Hochzeiten begleitet" },
         ]}
       />
 
@@ -143,7 +143,7 @@ export default function Firmenfeiern() {
           },
           {
             q: "Welche Erfahrung und Auszeichnungen bringt Emilian mit?",
-            a: "Über 200 Events seit 2016 und mehr als 100 begleitete Hochzeiten. Dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 plus Kreativpreis), Top 30 bei der Deutschen Jugendmeisterschaft 2024 und TV-Auftritt bei TVA 2025. Bewertet mit 4,8 Sternen bei 16 Google-Rezensionen — Erfahrung, die euch Sicherheit für euren Firmenanlass gibt.",
+            a: "Über 200 Events seit 2016 und mehr als 100 begleitete Hochzeiten. Dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 plus Kreativpreis), Top 30 bei der Deutschen Jugendmeisterschaft 2024 und TV-Auftritt bei TVA 2025. Bewertet mit 5,0 Sternen bei 16 Google-Rezensionen — Erfahrung, die euch Sicherheit für euren Firmenanlass gibt.",
           },
           {
             q: "Was ist im Preis enthalten und gibt es versteckte Kosten?",

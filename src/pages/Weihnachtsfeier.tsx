@@ -18,8 +18,8 @@ import { COBALT, MAGENTA, INK, L_LINE, L_DIM, CARD_LIGHT, stagger, up, vp, REAL_
 import { Check, Clock, CalendarCheck, Hand, Wand2, UtensilsCrossed, Sparkles, MessageSquare, Route, Headphones, ShieldCheck, Languages, Timer, Snowflake } from "lucide-react";
 import heroImg from "@/assets/emilian-magic-dinner-1200.webp";
 import tab1 from "@/assets/hero-closeup-1200.webp";
-import tab2 from "@/assets/schneider-weisse-closeup-1200.webp";
-import tab3 from "@/assets/hero-stage-1200.webp";
+import tab2 from "@/assets/closeup-1200.webp";
+import tab3 from "@/assets/hero-magic-1200.webp";
 
 /** Regensburg + Staedte bis ca. zwei Stunden Anfahrt — verlinkt auf die Stadtseiten. */
 const REGION = [

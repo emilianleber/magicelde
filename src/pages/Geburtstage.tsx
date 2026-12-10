@@ -13,13 +13,13 @@ import carA from "@/assets/audience-reactions-1200.webp";
 import carB from "@/assets/emilian-magic-dinner-1200.webp";
 import tabA from "@/assets/hero-closeup-1200.webp";
 import tabB from "@/assets/zuschauer-blau-1200.webp";
-import tabC from "@/assets/hero-stage-1200.webp";
+import tabC from "@/assets/buehne-dpsg-1200.webp";
 
 export default function Geburtstage() {
   return (
     <VoltageShell
       title="Zauberer für Geburtstag — Runde Geburtstage, Goldene Hochzeit | Emilian Leber"
-      description="Zauberkünstler für Geburtstagsfeier in Bayern und deutschlandweit — runde Geburtstage, Goldene Hochzeit, Jubiläum. Close-Up am Tisch, Bühnen-Show, mit Familien-Anekdoten eingebaut. 80+ Geburtstage, 4,8★ bei Google."
+      description="Zauberkünstler für Geburtstagsfeier in Bayern und deutschlandweit — runde Geburtstage, Goldene Hochzeit, Jubiläum. Close-Up am Tisch, Bühnen-Show, mit Familien-Anekdoten eingebaut. 80+ Geburtstage, 5,0★ bei Google."
       path="/geburtstage"
       noindex={false}
     >
@@ -48,7 +48,7 @@ export default function Geburtstage() {
           { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
           { v: "Top 30", l: "Dt. Jugendmeisterschaft der Zauberkunst 2024" },
           { v: "TVA 2025", l: "TV-Auftritt im regionalen Fernsehen" },
-          { v: "4,8★", l: "16 Google-Rezensionen" },
+          { v: "5,0★", l: "16 Google-Rezensionen" },
           { v: "100+", l: "Hochzeiten & Feiern begleitet" },
         ]}
       />
@@ -134,7 +134,7 @@ export default function Geburtstage() {
           { q: "Was braucht ihr an Platz und Technik?", a: "Für Tischmagie und Walk-Around reicht der vorhandene Raum, technisch brauche ich nichts. Für die Bühnenshow genügt eine kleine freie Fläche; bei größeren Sälen klären wir Mikrofon und Musik vorab kurz ab." },
           { q: "Geht die Show auch auf Englisch?", a: "Ja, ich spiele auf Deutsch und Englisch. Bei internationalen Gästen oder gemischten Familien passe ich die Show entsprechend an, ohne dass der Humor verloren geht." },
           { q: "Wie weit reist du an und wie individuell ist die Show?", a: "Basis ist Bayern rund um Regensburg, ich bin aber deutschlandweit unterwegs — seit 2016 mit über 200 Events. Ich arbeite persönliche Insider zum Jubilar ein, sodass die Show genau auf eure Feier zugeschnitten ist." },
-          { q: "Eignet sich die Show auch für runde Geburtstage und eine Goldene Hochzeit?", a: "Ja, genau dafür ist sie gemacht. Vom runden 50er und 60er bis zur Goldenen Hochzeit und zum großen Familienjubiläum binde ich Anekdoten zum Jubelpaar oder Jubilar ein. Über 100 Hochzeiten und Feiern habe ich seit 2016 begleitet, mit 4,8 Sternen bei 16 Google-Rezensionen." },
+          { q: "Eignet sich die Show auch für runde Geburtstage und eine Goldene Hochzeit?", a: "Ja, genau dafür ist sie gemacht. Vom runden 50er und 60er bis zur Goldenen Hochzeit und zum großen Familienjubiläum binde ich Anekdoten zum Jubelpaar oder Jubilar ein. Über 100 Hochzeiten und Feiern habe ich seit 2016 begleitet, mit 5,0 Sternen bei 16 Google-Rezensionen." },
           { q: "Was unterscheidet dich von anderen Geburtstags-Zauberern?", a: "Ich bin dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inklusive Kreativpreis), stand 2024 bei der Deutschen Jugendmeisterschaft der Zauberkunst unter den Top 30 und war 2025 im TVA-Fernsehen zu sehen. Diese Bühnen-Routine fließt direkt in eure Feier ein — comedy-lastig, herzlich und mit echten Insidern." },
         ]}
       />

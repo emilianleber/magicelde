@@ -136,7 +136,7 @@ export const EVENTS: PublicEvent[] = [
       },
       {
         q: "Wer ist Emilian Leber?",
-        a: "Emilian Leber ist Zauberkünstler und Mentalist aus Regensburg. Er ist Finalist bei Greatest Talent (2023) und Talents of Magic (2024, mit Kreativpreis), hatte 2025 einen TV-Auftritt im TVA und spielt seit 2016 — über 200 Events, 4,8 Sterne bei 16 Google-Rezensionen.",
+        a: "Emilian Leber ist Zauberkünstler und Mentalist aus Regensburg. Er ist Finalist bei Greatest Talent (2023) und Talents of Magic (2024, mit Kreativpreis), hatte 2025 einen TV-Auftritt im TVA und spielt seit 2016 — über 200 Events, 5,0 Sterne bei 16 Google-Rezensionen.",
       },
       {
         q: "Wo liegt das Restaurant Wald & Wiese?",

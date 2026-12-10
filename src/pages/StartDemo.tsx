@@ -20,14 +20,14 @@ import VoltageHeader from "@/components/voltage/VoltageHeader";
 import VoltageFooter from "@/components/voltage/VoltageFooter";
 import Chatbot from "@/components/landing/Chatbot";
 import BekanntAus from "@/components/BekanntAus";
-import { REAL_REVIEWS, RATING, RATING_COUNT } from "@/components/voltage/theme";
+import { REAL_REVIEWS, RATING, RATING_COUNT, GOOGLE_REVIEWS_URL } from "@/components/voltage/theme";
 
 import siteLogo from "@/assets/logo-clean-128.webp";
 import portraitImg from "@/assets/magician-portrait-1200.webp";
-import stageImg from "@/assets/staunen-1200.webp";
-import closeupImg from "@/assets/hero-closeup-1200.webp";
+import stageImg from "@/assets/hero-magic-1200.webp";
+import closeupImg from "@/assets/closeup-1200.webp";
 import dinnerImg from "@/assets/emilian-magic-dinner-1200.webp";
-import dinnerBookImg from "@/assets/hero-stage-1200.webp";
+import dinnerBookImg from "@/assets/hero-start-1200.webp";
 import weddingImg from "@/assets/wedding-magic-1200.webp";
 import audienceImg from "@/assets/audience-reactions-1200.webp";
 import magicdinnerBuehneImg from "@/assets/magicdinner-buehne-1200.webp";
@@ -50,7 +50,7 @@ const GRUENDE = [
   { Icon: Smile, t: "Staunen UND lachen", d: "Comedy ist kein Beiwerk — Magie und Humor gehören bei mir untrennbar zusammen." },
   { Icon: Wand2, t: "Maßgeschneidert", d: "Programm, Tonalität und Ablauf passen sich eurem Anlass an — nicht umgekehrt." },
   { Icon: Award, t: "200+ Events Routine", d: "Seit 2016 auf Bühnen — von der Hochzeit bis zum Vorstands-Dinner. Kein Risiko." },
-  { Icon: Star, t: "4,8★ bei Google", d: "16 Google-Rezensionen. Was Gäste erleben, lest ihr in den Stimmen." },
+  { Icon: Star, t: "5,0★ bei Google", d: "16 Google-Rezensionen. Was Gäste erleben, lest ihr in den Stimmen." },
   { Icon: Clock, t: "Antwort in 24 Stunden", d: "Unkomplizierte Buchung, verbindliche Zusagen, null Stress in der Planung." },
   { Icon: Layers, t: "Für jeden Rahmen", d: "Close-Up, Bühne oder Magic Dinner — einzeln oder kombiniert, passend zur Location." },
 ];
@@ -78,11 +78,11 @@ const ANLAESSE = [
   { t: "Weihnachtsfeier", d: "Der Abend, der das Jahr im Team rund ausklingen lässt.", img: heroDinnerImg, cls: "md:col-span-2", big: false, href: "/zauberer-weihnachtsfeier" },
 ];
 const STATS = [
-  { v: "200+", l: "Events seit 2016" }, { v: "4,8★", l: "16 Google-Rezensionen" },
+  { v: "200+", l: "Events seit 2016" }, { v: "5,0★", l: "16 Google-Rezensionen" },
   { v: "100+", l: "Hochzeiten begleitet" }, { v: "TV", l: "TVA-Auftritt 2025" },
 ];
 // Nur echte, wörtliche Google-Rezensionen (Quelle: REAL_REVIEWS in voltage/theme).
-const REVIEWS = [REAL_REVIEWS.rass, REAL_REVIEWS.lehmann, REAL_REVIEWS.senftl, REAL_REVIEWS.poellinger, REAL_REVIEWS.schuermann, REAL_REVIEWS.pruitti];
+const REVIEWS = [REAL_REVIEWS.weiss, REAL_REVIEWS.rass, REAL_REVIEWS.lehmann, REAL_REVIEWS.senftl, REAL_REVIEWS.poellinger, REAL_REVIEWS.schuermann, REAL_REVIEWS.pruitti, REAL_REVIEWS.petra, REAL_REVIEWS.zeitler];
 const ABLAUF = [
   { Icon: Mail, t: "Anfrage", d: "Ihr schreibt mir kurz Datum, Ort und Anlass — per Formular, Mail oder WhatsApp." },
   { Icon: Phone, t: "Kennenlernen", d: "In einem kurzen Gespräch klären wir, was zu eurem Abend passt: Format, Tonalität, Ablauf." },
@@ -166,7 +166,7 @@ const StartDemo = () => {
       <Helmet>
         <html lang="de" />
         <title>Emilian Leber — Comedy-Zauberer aus Regensburg | Bühnenshow, Close-Up & Magic Dinner</title>
-        <meta name="description" content="Comedy-Zauberer Emilian Leber aus Regensburg — Bühnenshow, Close-Up und Magic Dinner für Hochzeiten, Firmenfeiern und Events. Deutschlandweit, 200+ Events, 4,8★ bei Google." />
+        <meta name="description" content="Comedy-Zauberer Emilian Leber aus Regensburg — Bühnenshow, Close-Up und Magic Dinner für Hochzeiten, Firmenfeiern und Events. Deutschlandweit, 200+ Events, 5,0★ bei Google." />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <link rel="canonical" href="https://www.magicel.de/" />
         <meta property="og:type" content="website" />
@@ -218,7 +218,7 @@ const StartDemo = () => {
               <a href="#show" className={ghost} style={{ border: `1px solid ${L_LINE}`, color: INK }}><Play className="w-4 h-4" /> Show ansehen</a>
             </motion.div>
             <motion.div variants={up} className="mt-9 inline-flex items-center gap-3 text-[13px]" style={{ color: L_DIM }}>
-              <Stars s={15} /> <span style={{ color: INK, fontWeight: 600 }}>4,8</span> · 16 Google-Rezensionen <GoogleG s={15} />
+              <Stars s={15} /> <span style={{ color: INK, fontWeight: 600 }}>5,0</span> · 16 Google-Rezensionen <GoogleG s={15} />
             </motion.div>
           </div>
           {/* Foto-Komposition (warm, menschlich) */}
@@ -380,7 +380,7 @@ const StartDemo = () => {
                 </div>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-8 lg:p-10">
-                <h3 className={cardH3} style={{ fontSize: "clamp(1.75rem,2.4vw,2.4rem)", lineHeight: 1.06, color: INK }}>4,8★ bei Google</h3>
+                <h3 className={cardH3} style={{ fontSize: "clamp(1.75rem,2.4vw,2.4rem)", lineHeight: 1.06, color: INK }}>5,0★ bei Google</h3>
                 <p className={cardP} style={{ color: L_DIM }}>16 Google-Rezensionen. Was Gäste erleben, lest ihr selbst.</p>
               </div>
             </div>
@@ -455,7 +455,7 @@ const StartDemo = () => {
                 <p className="text-[13.5px] mt-1" style={{ color: L_DIM }}>basierend auf <strong style={{ color: INK }}>{RATING_COUNT}</strong> Google-Rezensionen</p>
               </div>
             </div>
-            <a href="#" className="inline-flex items-center gap-2 text-[13.5px] font-semibold pv-link self-start md:self-auto" style={{ color: INK }}>Alle Rezensionen <ArrowUpRight className="w-4 h-4" style={{ color: COBALT }} /></a>
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13.5px] font-semibold pv-link self-start md:self-auto" style={{ color: INK }}>Alle Rezensionen <ArrowUpRight className="w-4 h-4" style={{ color: COBALT }} /></a>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {REVIEWS.map((r) => (

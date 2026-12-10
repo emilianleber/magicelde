@@ -43,7 +43,7 @@ export default function EventAgenturen() {
           { v: "200+", l: "Events seit 2016" },
           { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
           { v: "Top 30", l: "Dt. Jugendmeisterschaft 2024 · TVA TV-Auftritt 2025" },
-          { v: "4,8★", l: "16 Google-Rezensionen · 100+ Hochzeiten begleitet" },
+          { v: "5,0★", l: "16 Google-Rezensionen · 100+ Hochzeiten begleitet" },
         ]}
       />
 
@@ -137,7 +137,7 @@ export default function EventAgenturen() {
           },
           {
             q: "Welche Auszeichnungen und Referenzen bringt der Act mit?",
-            a: "Emilian Leber ist dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inkl. Kreativpreis), war 2024 unter den Top 30 der Deutschen Jugendmeisterschaft der Zauberkunst und 2025 im TVA-Fernsehen zu sehen. Über 200 Events seit 2016, 100+ begleitete Hochzeiten und 4,8 Sterne bei 16 Google-Rezensionen geben euch und eurem Kunden Sicherheit.",
+            a: "Emilian Leber ist dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inkl. Kreativpreis), war 2024 unter den Top 30 der Deutschen Jugendmeisterschaft der Zauberkunst und 2025 im TVA-Fernsehen zu sehen. Über 200 Events seit 2016, 100+ begleitete Hochzeiten und 5,0 Sterne bei 16 Google-Rezensionen geben euch und eurem Kunden Sicherheit.",
           },
         ]}
       />

@@ -107,6 +107,9 @@ const CASE_STUDIES: CaseStudy[] = [
     branche: "Bau- und Möbelschreinerei · Holzfachmarkt",
     jahr: 2026,
     intro: "Auftritt für Holz-Weiß, die Bau- und Möbelschreinerei mit Holzfachmarkt, am Freitag, 4. Dezember 2026.",
+    // Wörtlicher Auszug aus der Google-Rezension (Dezember 2026).
+    pull: "Wir fanden es richtig cool und auch unsere Gäste waren begeistert. Eine tolle Unterhaltung und ein echtes Highlight unserer Feier.",
+    pullAuthor: "Julia Weiß · Weihnachtsfeier bei Holz Weiß Schreinerei · Google-Rezension",
   },
   {
     name: "NORMA",
@@ -548,7 +551,7 @@ const FAQS = [
   },
   {
     q: "Wie geht ihr mit DSGVO bei Bewertungen um?",
-    a: "Zitiert werden ausschließlich öffentlich einsehbare Google-Rezensionen — wörtlich und unter dem Namen, unter dem sie auf Google veröffentlicht wurden; Kürzungen sind mit „…“ markiert. Insgesamt stehen auf Google 16 Rezensionen (4,8 Sterne) und auf ProvenExpert 7 Bewertungen (4,97 von 5). Wer nicht mehr zitiert werden möchte, schreibt einfach eine Mail an el@magicel.de.",
+    a: "Zitiert werden ausschließlich öffentlich einsehbare Google-Rezensionen — wörtlich und unter dem Namen, unter dem sie auf Google veröffentlicht wurden; Kürzungen sind mit „…“ markiert. Insgesamt stehen auf Google 16 Rezensionen (5,0 Sterne) und auf ProvenExpert 7 Bewertungen (4,97 von 5). Wer nicht mehr zitiert werden möchte, schreibt einfach eine Mail an el@magicel.de.",
   },
   {
     q: "Habt ihr Referenzen in meiner Region und meiner Branche?",
@@ -564,7 +567,7 @@ const SITE_URL = "https://www.magicel.de/referenzen";
 const Referenzen = () => (
   <VoltageShell
     title="Referenzen — 200+ Events seit 2016 | Zauberer Emilian Leber"
-    description="Zauberer-Referenzen: VKB, STRABAG, XXXLutz, Sixt, Sparkasse, Schneider Weisse u.v.m. 200+ Events, 4,8★ bei Google. Aus Regensburg für ganz Bayern."
+    description="Zauberer-Referenzen: VKB, STRABAG, XXXLutz, Sixt, Sparkasse, Schneider Weisse u.v.m. 200+ Events, 5,0★ bei Google. Aus Regensburg für ganz Bayern."
     path="/referenzen"
     noindex={false}
   >
@@ -583,7 +586,7 @@ const Referenzen = () => (
       />
       <meta
         name="twitter:description"
-        content="VKB, STRABAG, XXXLutz — Case-Studies, 4,8★ bei Google, 200+ Events."
+        content="VKB, STRABAG, XXXLutz — Case-Studies, 5,0★ bei Google, 200+ Events."
       />
       <meta name="twitter:image" content="https://www.magicel.de/og-image.jpg" />
 
@@ -663,7 +666,7 @@ const Referenzen = () => (
       image={buehneZuschauerImg}
       imageAlt="Emilian Leber auf der Bühne vor Publikum"
       imgPos="center 25%"
-      badge="200+ Events · 4,8★ bei Google"
+      badge="200+ Events · 5,0★ bei Google"
       primary={{ label: "Referenzen anfragen", href: "/buchung" }}
       secondary={{ label: "Kunden ansehen", href: "/referenzen#logos" }}
     />
@@ -673,7 +676,7 @@ const Referenzen = () => (
         { v: "200+", l: "Events seit 2016" },
         { v: "100+", l: "Hochzeiten" },
         { v: "100+", l: "Firmen-Engagements" },
-        { v: "4,8★", l: "16 Google-Rezensionen" },
+        { v: "5,0★", l: "16 Google-Rezensionen" },
       ]}
     />
 

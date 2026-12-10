@@ -6,7 +6,7 @@ import { COBALT, MAGENTA, REAL_REVIEWS } from "@/components/voltage/theme";
 import { Check, Clock, CalendarCheck, Users, Sparkles, Languages, Award } from "lucide-react";
 import heroImg from "@/assets/closeup-1200.webp";
 import splitImg from "@/assets/haende-interaktion-1200.webp";
-import carA from "@/assets/staunen-1200.webp";
+import carA from "@/assets/emotionen-1200.webp";
 import carB from "@/assets/audience-reactions-1200.webp";
 import darkImg from "@/assets/hero-closeup-1200.webp";
 
@@ -14,7 +14,7 @@ export default function CloseUp() {
   return (
     <VoltageShell
       title="Close-Up Zauberer — Tischmagie für eure Gäste | Emilian Leber"
-      description="Close-Up Zauberer in Bayern und deutschlandweit — Karten, Münzen, Mentalmagie direkt in den Händen eurer Gäste. Walk-Around oder Tisch-zu-Tisch. 100+ Close-Up-Auftritte, 4,8★ bei Google."
+      description="Close-Up Zauberer in Bayern und deutschlandweit — Karten, Münzen, Mentalmagie direkt in den Händen eurer Gäste. Walk-Around oder Tisch-zu-Tisch. 100+ Close-Up-Auftritte, 5,0★ bei Google."
       path="/close-up"
       noindex={false}
     >

@@ -15,8 +15,16 @@ const NAV_FLAT = [
   { t: "Tickets", h: "/tickets" },
   { t: "Magazin", h: "/blog" },
   { t: "Über mich", h: "/ueber-mich" },
+  { t: "Presse", h: "/presse" },
   { t: "FAQ", h: "/faq" },
   { t: "Kontakt", h: "/kontakt" },
+];
+
+/* Unterpunkte am Desktop-Menüpunkt „Über mich" */
+const UEBER_NAV = [
+  { t: "Über mich", h: "/ueber-mich", d: "Werdegang, TV-Auftritte, Auszeichnungen" },
+  { t: "Presse", h: "/presse", d: "Pressetext, Pressefotos, Kontakt für Redaktionen" },
+  { t: "FAQ", h: "/faq", d: "Antworten auf die häufigsten Fragen" },
 ];
 
 const Logo = () => (
@@ -84,7 +92,20 @@ export default function VoltageHeader({ scrolled }: { scrolled: boolean }) {
           <Link to="/referenzen" className="pv-link py-2">Referenzen</Link>
           <Link to="/tickets" className="pv-link py-2">Tickets</Link>
           <Link to="/blog" className="pv-link py-2">Magazin</Link>
-          <Link to="/ueber-mich" className="pv-link py-2">Über mich</Link>
+          {/* Über mich (mit Presse + FAQ) */}
+          <div className="pv-has-dd relative">
+            <Link to="/ueber-mich" className="inline-flex items-center gap-1 py-2">Über mich <ChevronDown className="w-3.5 h-3.5" /></Link>
+            <div className="pv-dd absolute top-full right-0 pt-3 z-50">
+              <div className="w-[340px] rounded-[18px] p-3 grid grid-cols-1 gap-1" style={panel}>
+                {UEBER_NAV.map(({ t, d, h }) => (
+                  <Link key={t} to={h} className="flex items-center gap-3 p-3 rounded-[12px] transition-colors hover:bg-[#F5F3EF]">
+                    <span className="shrink-0 w-2 h-2 rounded-full" style={{ background: COBALT }} />
+                    <span className="min-w-0"><span className="block text-[14px] font-semibold leading-tight" style={{ color: INK }}>{t}</span><span className="block text-[12px] leading-snug mt-0.5" style={{ color: L_DIM }}>{d}</span></span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
           <Link to="/kontakt" className="pv-link py-2">Kontakt</Link>
         </div>
         <div className="flex items-center gap-2">

@@ -48,13 +48,13 @@ export const ANLAESSE_NAV = [
 ];
 
 /* ── Echte Bewertungen ──
- * Stand 22.09.2026, im Browser geprüft:
- *   Google-Unternehmensprofil: 4,8 Sterne bei 16 Rezensionen.
+ * Stand 10.12.2026, im Browser geprüft (Google Maps, sortiert nach „Neueste"):
+ *   Google-Unternehmensprofil: 5,0 Sterne bei 16 Rezensionen (alle 5 Sterne).
  *   ProvenExpert: 4,97 von 5 bei 7 (anonymen) Bewertungen.
  * Alle Zitate unten sind wörtlich aus diesen Profilen übernommen (Kürzungen
  * mit „…" markiert). KEINE Texte erfinden, umformulieren oder Rollen ergänzen,
  * die nicht in der Bewertung selbst stehen (UWG). */
-export const RATING = "4,8";
+export const RATING = "5,0";
 export const RATING_COUNT = "16";
 export const PROVENEXPERT_RATING = "4,97";
 
@@ -69,6 +69,36 @@ export type RealReview = {
 };
 
 export const REAL_REVIEWS = {
+  weiss: {
+    name: "Julia Weiß", role: "Weihnachtsfeier · Holz Weiß Schreinerei", source: "google",
+    text: "Emilian hat unsere Weihnachtsfeier bei Holz Weiß Schreinerei mit seiner Zauberkunst bereichert! Wir fanden es richtig cool und auch unsere Gäste waren begeistert. Eine tolle Unterhaltung und ein echtes Highlight unserer Feier. Absolute Empfehlung! 👏🎩",
+    short: "Wir fanden es richtig cool und auch unsere Gäste waren begeistert. Eine tolle Unterhaltung und ein echtes Highlight unserer Feier.",
+  },
+  zeitler: {
+    name: "Petra Zeitler", role: "Google-Rezension", source: "google",
+    text: "Du hast uns heute wieder mit deiner Show begeistert,  kann ich nur weiter empfehlen.  Es war ein zauberhaftes Erlebnis",
+    short: "Du hast uns heute wieder mit deiner Show begeistert,  kann ich nur weiter empfehlen.  Es war ein zauberhaftes Erlebnis",
+  },
+  petra: {
+    name: "Petra", role: "Google-Rezension", source: "google",
+    text: "Es war ein wundervoller Abend und man konnte wirklich mal den Alltag vergessen. Wir können es jedem empfehlen, die Show sich anzugucken.",
+    short: "Es war ein wundervoller Abend und man konnte wirklich mal den Alltag vergessen.",
+  },
+  baumann: {
+    name: "Sabine Baumann", role: "Google-Rezension", source: "google",
+    text: "Wunderschöne Show Bravo Emilian Ich bin ein Fan von dir 👏👏👏👏",
+    short: "Wunderschöne Show Bravo Emilian Ich bin ein Fan von dir 👏👏👏👏",
+  },
+  duerr: {
+    name: "Alexander Dürr", role: "Google-Rezension", source: "google",
+    text: "Sympathische und verblüffende Show",
+    short: "Sympathische und verblüffende Show",
+  },
+  aberle: {
+    name: "Johanna Aberle", role: "Google-Rezension", source: "google",
+    text: "Sehr gute Tricks auf jeden Fall",
+    short: "Sehr gute Tricks auf jeden Fall",
+  },
   rass: {
     name: "Katrin Raß", role: "Hochzeitsplanerin", source: "google",
     text: "Ich durfte eine Hochzeit planen, bei der Emilian als Zauberer aufgetreten ist – und es war wirklich großartig! Er hat sich auf unsere Idee eingelassen, den Bräutigam zu überraschen, und mit viel Charme und Witz mitgespielt. Es war unterhaltsam, sympathisch und Emilian hat alle Gäste begeistert. Eine tolle Ergänzung für jeden besonderen Anlass!",
@@ -117,7 +147,10 @@ export const REAL_REVIEWS = {
 } satisfies Record<string, RealReview>;
 
 /** Auswahl für den ReviewsBlock (Google-Rezensionen, wörtlich). */
-export const REVIEWS: RealReview[] = [REAL_REVIEWS.rass, REAL_REVIEWS.lehmann, REAL_REVIEWS.senftl];
+export const REVIEWS: RealReview[] = [REAL_REVIEWS.weiss, REAL_REVIEWS.rass, REAL_REVIEWS.lehmann];
+
+/** Link aufs Google-Unternehmensprofil (alle Rezensionen). */
+export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=3431118569872614898";
 
 /* ── Kunden-Logos (public/logos) ── */
 export const CLIENT_LOGOS = [

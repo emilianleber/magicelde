@@ -9,11 +9,11 @@ import splitImg from "@/assets/emotionen-1200.webp";
 // InteractiveTabs (breite Container) — alle QUER, kein Kopf-Crop
 import tabCloseup from "@/assets/hero-closeup-1200.webp";
 import tabDinner from "@/assets/emilian-magic-dinner-1200.webp";
-import tabStage from "@/assets/hero-stage-1200.webp";
+import tabStage from "@/assets/hero-magic-1200.webp";
 // PolaroidWall — 6 eigene Bilder, keine Doppelung mit dem Rest der Seite
 import polReactions from "@/assets/audience-reactions-1200.webp";
 import polDinner from "@/assets/hero-dinner-1200.webp";
-import polStaunen from "@/assets/staunen-1200.webp";
+import polStaunen from "@/assets/buehne-zuschauer-1200.webp";
 import polModerator from "@/assets/moderator-hero-1200.webp";
 import polBuehne from "@/assets/magicdinner-buehne-1200.webp";
 import polFinale from "@/assets/stage-show-1200.webp";
@@ -22,7 +22,7 @@ export default function Hochzeit() {
   return (
     <VoltageShell
       title="Zauberer für Hochzeit buchen — Drei Akte Magie | Emilian Leber"
-      description="Zauberer für Hochzeit in Bayern und deutschlandweit. Drei Akte Magie zwischen Ja-Wort und Mitternacht — Sektempfang, Tisch-zu-Tisch beim Dinner, Bühnenshow vor dem Tanz. 100+ Hochzeiten, 4,8★ bei Google. Kostenlos & unverbindlich anfragen."
+      description="Zauberer für Hochzeit in Bayern und deutschlandweit. Drei Akte Magie zwischen Ja-Wort und Mitternacht — Sektempfang, Tisch-zu-Tisch beim Dinner, Bühnenshow vor dem Tanz. 100+ Hochzeiten, 5,0★ bei Google. Kostenlos & unverbindlich anfragen."
       path="/hochzeit"
       noindex={false}
     >
@@ -41,7 +41,7 @@ export default function Hochzeit() {
           { v: "200+", l: "Events seit 2016" },
           { v: "100+", l: "Hochzeiten begleitet" },
           { v: "3x", l: "TV-Finalist (2023–2025)" },
-          { v: "4,8★", l: "16 Google-Rezensionen" },
+          { v: "5,0★", l: "16 Google-Rezensionen" },
         ]}
       />
 

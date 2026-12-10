@@ -24,10 +24,12 @@ const STAEDTE: { name: string; slug: string }[] = [
   { name: "Erlangen", slug: "erlangen" },
 ];
 const SERVICE: { t: string; h: string }[] = [
-  { t: "Magazin", h: "/blog" },
-  { t: "FAQ", h: "/faq" },
   { t: "Referenzen", h: "/referenzen" },
   { t: "Über mich", h: "/ueber-mich" },
+  { t: "Presse", h: "/presse" },
+  { t: "Tickets", h: "/tickets" },
+  { t: "Magazin", h: "/blog" },
+  { t: "FAQ", h: "/faq" },
   { t: "Kontakt", h: "/kontakt" },
 ];
 const SOCIALS = [

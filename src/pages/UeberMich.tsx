@@ -14,7 +14,7 @@ import { TVA_VIDEO_ID } from "@/lib/videos";
 import BekanntAus from "@/components/BekanntAus";
 
 import portraitBuchImg from "@/assets/emilian-portrait-buch.jpg";
-import magicianPortraitImg from "@/assets/magician-portrait.jpg";
+import portraitKartenImg from "@/assets/portrait-karten.jpg";
 import staunenImg from "@/assets/staunen.jpg";
 
 /* ═══════════════════════════════════════════════════════════
@@ -203,7 +203,7 @@ const UeberMich = () => (
       image={portraitBuchImg}
       imageAlt="Emilian Leber — Zauberer aus Bayern, Studio-Portrait mit Buch"
       imgPos="center 28%"
-      badge="Magie seit 2016 · zehn Jahre Bühne · 4,8★ bei Google"
+      badge="Magie seit 2016 · zehn Jahre Bühne · 5,0★ bei Google"
       primary={{ label: "Termin anfragen", href: "/buchung" }}
       secondary={{ label: "Aktuelle Show ansehen", href: "/buehnenshow" }}
     />
@@ -215,7 +215,7 @@ const UeberMich = () => (
         { v: "200+", l: "Events seit 2016" },
         { v: "10", l: "Jahre Bühne" },
         { v: "3x", l: "TV-Finalist (2023–2025)" },
-        { v: "4,8★", l: "16 Google-Rezensionen" },
+        { v: "5,0★", l: "16 Google-Rezensionen" },
       ]}
     />
 
@@ -229,8 +229,8 @@ const UeberMich = () => (
         "Trockener Humor zwischen den Effekten, oft gegen mich selbst — keine Witze über das Publikum",
         "Premium-Tonalität, auf Anlass und Publikum gebrieft — vom Vorstands-Empfang bis zur Geburtstagstafel",
       ]}
-      image={magicianPortraitImg}
-      imageAlt="Emilian Leber Studio-Portrait — Comedy-Zauberer aus Bayern"
+      image={portraitKartenImg}
+      imageAlt="Emilian Leber Studio-Portrait mit Spielkarten — Comedy-Zauberer aus Bayern"
       imgPos="center"
       reverse
       stat={{ v: "6 h", l: "Tägliches Training" }}

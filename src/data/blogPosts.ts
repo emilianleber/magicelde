@@ -475,7 +475,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 Min.",
     words: 470,
     author: EMILIAN,
-    cover: "stage",
+    cover: "buehne-dpsg",
     featured: false,
     sections: [
       {
@@ -753,7 +753,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 420,
     author: EMILIAN,
-    cover: "staunen",
+    cover: "dinner-book",
     featured: false,
     sections: [
       {
@@ -832,7 +832,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 440,
     author: EMILIAN,
-    cover: "staunen",
+    cover: "emotionen",
     featured: false,
     sections: [
       {
@@ -1148,7 +1148,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 Min.",
     words: 360,
     author: EMILIAN,
-    cover: "portrait-karten",
+    cover: "stage-show",
     featured: false,
     sections: [
       {
@@ -1230,7 +1230,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 480,
     author: EMILIAN,
-    cover: "wedding-magic",
+    cover: "hochzeit-stock",
     featured: false,
     sections: [
       {
@@ -1311,7 +1311,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 460,
     author: EMILIAN,
-    cover: "dinner-buehne",
+    cover: "stage",
     featured: false,
     sections: [
       {
@@ -1456,7 +1456,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 Min.",
     words: 598,
     author: EMILIAN,
-    cover: "firmenfeier",
+    cover: "schneider",
     featured: false,
     sections: [
       {
@@ -1561,7 +1561,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 482,
     author: EMILIAN,
-    cover: "buehne-zuschauer",
+    cover: "closeup",
     featured: false,
     sections: [
       {
@@ -1658,7 +1658,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text:
-          "Zur Einordnung: Ich habe seit 2016 über 200 Events gespielt, bin TV-Finalist bei Greatest Talent 2023 und Talents of Magic 2024 und stehe bei 4,8 Sternen bei 16 Google-Rezensionen. Das ist kein Preisargument — aber es erklärt, wofür ihr bezahlt.",
+          "Zur Einordnung: Ich habe seit 2016 über 200 Events gespielt, bin TV-Finalist bei Greatest Talent 2023 und Talents of Magic 2024 und stehe bei 5,0 Sternen bei 16 Google-Rezensionen. Das ist kein Preisargument — aber es erklärt, wofür ihr bezahlt.",
       },
     ],
     relatedPages: [

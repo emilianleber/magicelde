@@ -286,7 +286,8 @@ const WarumStadtCarousel = ({ service, city }: { service: ServiceFormat; city: S
       },
       {
         kind: "photo",
-        image: stageImg,
+        // Kein Foto doppelt: bei Firmenfeier ist stageImg schon das Hero-Bild.
+        image: service.slug === "firmenfeier" ? audienceImg : stageImg,
         chip: "Voller Saal",
         title: `Der ganze Saal in ${city.name} geht mit`,
         text: "Comedy & Mentalmagie für jeden Rahmen — Close-Up am Tisch oder große Bühnenshow.",
@@ -310,7 +311,7 @@ const TrustStripSection = ({ service, city }: { service: ServiceFormat; city: St
   <Stats
     items={[
       { v: "200+", l: "Events seit 2016 · Regensburg & ganz Bayern" },
-      { v: "4,8★", l: "16 Google-Rezensionen" },
+      { v: "5,0★", l: "16 Google-Rezensionen" },
       { v: "TV", l: "TVA-Auftritt 2025 · Greatest Talent 2023" },
       { v: "24 h", l: `Antwort auf jede ${service.shortName}-Anfrage` },
     ]}

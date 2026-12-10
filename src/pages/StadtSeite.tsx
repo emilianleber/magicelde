@@ -179,7 +179,7 @@ const TrustStripSection = ({ data }: { data: Stadt }) => (
   <Stats
     items={[
       { v: "200+", l: "Events seit 2016 · Regensburg & ganz Bayern" },
-      { v: "4,8★", l: "16 Google-Rezensionen" },
+      { v: "5,0★", l: "16 Google-Rezensionen" },
       { v: "TV", l: "TVA-Auftritt 2025 · Greatest Talent 2023" },
       { v: "24 h", l: "Antwort auf jede Anfrage" },
     ]}
@@ -196,7 +196,7 @@ const AuszeichnungenSection = ({ data }: { data: Stadt }) => {
     { Icon: Wand2, title: "3x TV-Finalist", body: "Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis." },
     { Icon: GraduationCap, title: "Dt. Jugendmeisterschaft 2024", body: "Top 30 bundesweit — Auszeichnung im Wettbewerb." },
     { Icon: Building2, title: "TVA TV-Auftritt 2025", body: "Im Fernsehen zu sehen — als Zauberer und Mentalist." },
-    { Icon: Heart, title: "4,8★ bei Google", body: "16 Google-Rezensionen, dazu 4,97 von 5 auf ProvenExpert." },
+    { Icon: Heart, title: "5,0★ bei Google", body: "16 Google-Rezensionen, dazu 4,97 von 5 auf ProvenExpert." },
     { Icon: PartyPopper, title: "100+ Hochzeiten begleitet", body: "Empfang, Dinner, vor dem Tanz." },
   ];
   return (
