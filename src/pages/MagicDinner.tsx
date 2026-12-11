@@ -12,10 +12,10 @@ import tab1 from "@/assets/emilian-magic-dinner-1200.webp";
 import tab2 from "@/assets/closeup-1200.webp";
 import tab3 from "@/assets/hero-magic-1200.webp";
 import { EventTeaser } from "@/components/events/EventBits";
-import { upcomingEvents } from "@/data/events";
+import { bookableEvents } from "@/data/events";
 
 export default function MagicDinner() {
-  const nextEvent = upcomingEvents()[0];
+  const nextEvent = bookableEvents()[0];
   return (
     <VoltageShell
       title="Magic Dinner buchen — Tisch und Bühne zwischen den Gängen | Emilian Leber"

@@ -1,5 +1,5 @@
 import { EventTeaser } from "@/components/events/EventBits";
-import { upcomingEvents } from "@/data/events";
+import { bookableEvents } from "@/data/events";
 import { useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation, useParams } from "react-router-dom";
@@ -193,7 +193,7 @@ const ServicePage = ({ service, city }: PageProps) => {
         secondary={{ label: `Mehr zum ${service.shortName}-Format`, href: service.detailHref }}
       />
 
-      {service.slug === "magic-dinner" && upcomingEvents()[0] && <EventTeaser event={upcomingEvents()[0]} />}
+      {service.slug === "magic-dinner" && bookableEvents()[0] && <EventTeaser event={bookableEvents()[0]} />}
 
       <LogoMarquee label="Auftritte für Konzerne und Marken." />
 

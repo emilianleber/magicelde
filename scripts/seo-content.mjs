@@ -78,6 +78,8 @@ export async function loadSeoData() {
     eventsByPath: Object.fromEntries(ev.EVENTS.map((e) => [e.path, e])),
     /** Zum Build-Zeitpunkt noch anstehend, nach Datum sortiert. */
     upcomingEvents: ev.upcomingEvents(),
+    /** Anstehend und nicht ausverkauft — „nächster Termin" in Teasern/FAQs. */
+    bookableEvents: ev.bookableEvents(),
   };
 }
 
@@ -354,19 +356,25 @@ function eventSchema(e) {
     ],
     offers: {
       "@type": "Offer",
-      url: e.ticketUrl,
+      // Ausverkauft: alten Ticketlink nicht mehr bewerben → Eventseite
+      url: e.soldOut ? url : e.ticketUrl,
       price: e.price.toFixed(2),
       priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
+      availability: e.soldOut
+        ? "https://schema.org/SoldOut"
+        : new Date(e.salesStart) <= new Date()
+          ? "https://schema.org/InStock"
+          : "https://schema.org/PreSale",
       validFrom: e.salesStart,
       description: e.priceIncludes,
     },
-    subjectOf: { "@id": `${url}#video` },
+    ...(e.video ? { subjectOf: { "@id": `${url}#video` } } : {}),
   };
 }
 
 /** VideoObject für den Trailer (Video-Rich-Results + KI-Zitate). */
 function eventVideoSchema(e) {
+  if (!e.video) return null;
   const url = `${SITE_URL}${e.path}`;
   return {
     "@context": "https://schema.org",
@@ -1149,29 +1157,33 @@ const eventFacts = (e) => [
   `Einlass: ${e.doorLabel} · Beginn: ${e.startLabel}`,
   `Ort: ${e.venue.name}, ${e.venue.street}, ${e.venue.postalCode} ${e.venue.city} (${e.venue.regionHint})`,
   `Preis: ${e.priceLabel} pro Person — ${e.priceIncludes}`,
-  `Vorverkauf: ab ${e.salesStartLabel} online bei ${e.ticketProvider}`,
+  e.soldOut
+    ? "Tickets: ausverkauft"
+    : new Date(e.salesStart) <= new Date()
+      ? `Tickets: online bei ${e.ticketProvider}`
+      : `Vorverkauf: ab ${e.salesStartLabel} online bei ${e.ticketProvider}`,
   "Künstler: Emilian Leber — Zauberkünstler & Mentalist aus Regensburg",
 ];
 
-function renderTickets(upcoming) {
-  const next = upcoming[0];
+function renderTickets(upcoming, bookable = upcoming.filter((e) => !e.soldOut)) {
+  const next = bookable[0];
   const faqs = next
     ? [
         { q: "Wann ist der nächste öffentliche Termin?", a: `${next.name}: ${next.dateLabel} im ${next.venue.name}, ${next.venue.street}, ${next.venue.postalCode} ${next.venue.city}. Einlass ${next.doorLabel}, Beginn ${next.startLabel}.` },
         { q: "Was kostet ein Ticket?", a: `${next.priceLabel} pro Person — ${next.priceIncludes}.` },
-        { q: "Wo und ab wann gibt es Tickets?", a: `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.` },
+        { q: "Wo und ab wann gibt es Tickets?", a: new Date(next.salesStart) <= new Date() ? `Online bei ${next.ticketProvider} — der Vorverkauf läuft.` : `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.` },
         GENERIC_FAQ[0],
       ]
     : GENERIC_FAQ;
   const { html: faqHtml, schema: faqSchema } = faqSection(faqs);
-  const eventsHtml = next
+  const eventsHtml = upcoming.length
     ? upcoming
         .map(
           (e) =>
-            h3(`${e.name} — ${e.weekdayShort}, ${e.venue.regionHint}`) +
+            h3(`${e.name} — ${e.weekdayShort}, ${e.venue.regionHint}${e.soldOut ? " (ausverkauft)" : ""}`) +
             p(e.summary) +
             ul(eventFacts(e)) +
-            `<p style="${S.p}">${ilink(e.path, "Alle Infos zum Magic Dinner")} &middot; ${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider}`)}</p>`
+            `<p style="${S.p}">${ilink(e.path, "Alle Infos zum Magic Dinner")}${e.soldOut ? "" : ` &middot; ${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider}`)}`}</p>`
         )
         .join("")
     : p("Derzeit steht kein öffentlicher Termin an. Sobald wieder ein Abend feststeht, wird er auf dieser Seite veröffentlicht. Private und geschäftliche Buchungen sind davon unabhängig jederzeit möglich.");
@@ -1210,7 +1222,9 @@ function renderEvent(e) {
     `<p style="${S.p}">${ilink("/", "Start")} › ${ilink("/tickets", "Tickets")} › Magic Dinner ${esc(e.weekdayShort)}</p>`,
     `<h1 style="${S.h1}">${esc(`Magic Dinner — Eine Show in 3 Gängen · ${e.weekdayShort}, ${e.venue.regionHint}`)}</h1>`,
     `<p style="${S.lead}">${esc(e.summary)}</p>`,
-    `<p style="${S.p}"><strong>${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider} — ${e.priceLabel} pro Person`)}</strong></p>`,
+    e.soldOut
+      ? `<p style="${S.p}"><strong>Ausverkauft.</strong> ${ilink("/tickets", "Zusatztermin und alle Termine")}</p>`
+      : `<p style="${S.p}"><strong>${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider} — ${e.priceLabel} pro Person`)}</strong></p>`,
     h2("Alle Fakten auf einen Blick"),
     ul(eventFacts(e)),
     h2("Der Abend"),
@@ -1219,9 +1233,9 @@ function renderEvent(e) {
     ul(e.highlights),
     h2(`Location: ${e.venue.name}`),
     `<p style="${S.p}">${esc(`${e.venue.street}, ${e.venue.postalCode} ${e.venue.city} — im Landkreis Regensburg, direkt vor den Toren der Stadt. Das Wald & Wiese ist Emilian Lebers Hauspartner für das Magic Dinner.`)} ${xlink(e.venue.url, "Website des Restaurants")}</p>`,
-    h2("Trailer"),
-    p(e.video.description),
-    `<p style="${S.p}">${xlink(`${SITE_URL}${e.video.wide}`, "Trailer ansehen (MP4, 42 Sekunden)")}</p>`,
+    e.video ? h2("Trailer") : "",
+    e.video ? p(e.video.description) : "",
+    e.video ? `<p style="${S.p}">${xlink(`${SITE_URL}${e.video.wide}`, "Trailer ansehen (MP4, 42 Sekunden)")}</p>` : "",
     h2("Was Gastgeber sagen"),
     `<blockquote style="${S.quote}">„Die Show war professionell, unterhaltsam und bei unseren Gästen durchweg sehr gut angekommen." — Restaurant-Partner, Magic Dinner im Wald & Wiese (ProvenExpert)</blockquote>`,
     bioSection(),
@@ -1229,7 +1243,7 @@ function renderEvent(e) {
     h2("Magic Dinner privat buchen"),
     `<p style="${S.p}">Das Format gibt es auch für eure eigene Feier — ${ilink("/firmenfeiern", "Firmenfeier")}, ${ilink("/zauberer-weihnachtsfeier", "Weihnachtsfeier")}, ${ilink("/geburtstage", "Geburtstag")} oder ${ilink("/hochzeit", "Hochzeit")}. Mehr unter ${ilink("/magic-dinner", "Magic Dinner")} und ${ilink("/magic-dinner-regensburg", "Magic Dinner in Regensburg")}, Anfrage über ${ilink("/buchung", "Buchung")}.</p>`,
     internalLinksBlock([["/tickets", "Alle Termine"], ...FORMAT_LINKS, ...TRUST_LINKS]),
-    externalLinksBlock([[RESTAURANT_WALDWIESE, "Restaurant Wald & Wiese"], [e.ticketUrl, `Tickets bei ${e.ticketProvider}`]]),
+    externalLinksBlock([[RESTAURANT_WALDWIESE, "Restaurant Wald & Wiese"], ...(e.soldOut ? [] : [[e.ticketUrl, `Tickets bei ${e.ticketProvider}`]])]),
   ].join("");
   return assemble({
     inner,
@@ -1324,7 +1338,7 @@ export async function createRenderer() {
             return renderHome();
           case "static": {
             if (descriptor.path === "/tickets") {
-              return renderTickets(data.upcomingEvents);
+              return renderTickets(data.upcomingEvents, data.bookableEvents);
             }
             const ev = data.eventsByPath[descriptor.path];
             if (ev) return renderEvent(ev);
@@ -1333,7 +1347,7 @@ export async function createRenderer() {
               return renderServiceDetail(
                 data.formatsBySlug[fmtSlug],
                 descriptor.path,
-                data.upcomingEvents
+                data.bookableEvents
               );
             }
             return renderStatic(descriptor.path, descriptor.route || {});
@@ -1346,7 +1360,7 @@ export async function createRenderer() {
             const format = data.formatsBySlug[descriptor.formatSlug];
             const city = data.citiesBySlug[descriptor.citySlug];
             return format && city
-              ? renderServiceCity(format, city, descriptor.urlPath, data.upcomingEvents)
+              ? renderServiceCity(format, city, descriptor.urlPath, data.bookableEvents)
               : EMPTY;
           }
           case "wissen": {

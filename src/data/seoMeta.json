@@ -71,11 +71,15 @@
     },
     "/tickets": {
       "title": "Tickets & Termine 2027: Magic Dinner | Emilian Leber",
-      "description": "Nächster Termin: Magic Dinner am Sa 20.02.2027 im Wald & Wiese, Sinzing bei Regensburg — 3-Gänge-Menü + Zaubershow für 89,90 €. Tickets online."
+      "description": "Zusatztermin: Magic Dinner am Sa 27.02.2027 im Wald & Wiese, Sinzing bei Regensburg — 3-Gänge-Menü + Show für 89,90 €. Der 20.02. ist ausverkauft."
     },
     "/tickets/magic-dinner-regensburg-sinzing-2027": {
-      "title": "Magic Dinner bei Regensburg: 20.02.2027 – Tickets",
-      "description": "Dinnershow im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü + Zauberei mit Emilian Leber am Tisch. Sa 20.02.2027, 89,90 € p. P. Tickets sichern."
+      "title": "Magic Dinner bei Regensburg: 20.02.2027 – ausverkauft",
+      "description": "Dinnershow im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü + Zauberei mit Emilian Leber am Tisch. Sa 20.02.2027 ist ausverkauft — Zusatztermin am 27.02.2027."
+    },
+    "/tickets/magic-dinner-regensburg-sinzing-2027-02-27": {
+      "title": "Magic Dinner bei Regensburg: 27.02.2027 – Tickets",
+      "description": "Zusatztermin im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü + Zauberei, Mentalmagie & Comedy mit Emilian Leber. Sa 27.02.2027, 89,90 € p. P."
     }
   },
   "city": {

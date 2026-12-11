@@ -8,9 +8,20 @@ import { salesOpen, type PublicEvent } from "@/data/events";
 
 const cta = "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[14px] font-semibold transition-transform hover:scale-[1.02]";
 
-/** Ticket-Button: vor Vorverkaufsstart „Vorverkauf ab …", danach „Tickets sichern". */
+/** Ticket-Button: vor Vorverkaufsstart „Vorverkauf ab …", danach „Tickets sichern", ausverkauft → kein Link. */
 export function TicketButton({ event, dark = false }: { event: PublicEvent; dark?: boolean }) {
   const open = salesOpen(event);
+  if (event.soldOut) {
+    return (
+      <span
+        className={cta}
+        style={{ background: "transparent", color: dark ? WHITE : INK, border: `1px solid ${dark ? "rgba(255,255,255,0.35)" : L_LINE}`, cursor: "default" }}
+      >
+        <Ticket className="w-4 h-4" />
+        Ausverkauft
+      </span>
+    );
+  }
   return (
     <a
       href={event.ticketUrl}
@@ -31,7 +42,7 @@ export function TicketButton({ event, dark = false }: { event: PublicEvent; dark
  * erlaubt nur stumm), Ton per Knopf. Quelle wird erst nach dem Mount gewählt,
  * damit nie beide Dateien geladen werden.
  */
-export function EventVideo({ event, className = "" }: { event: PublicEvent; className?: string }) {
+export function EventVideo({ event, className = "" }: { event: PublicEvent & { video: NonNullable<PublicEvent["video"]> }; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [tall, setTall] = useState<boolean | null>(null);
   const [muted, setMuted] = useState(true);
@@ -111,7 +122,7 @@ export function EventCard({ event, image }: { event: PublicEvent; image: string 
       <Link to={event.path} className="block" style={{ background: INK }}>
         <img
           src={image}
-          alt={`Plakat ${event.name} — ${event.weekdayShort}, ${event.venue.regionHint}`}
+          alt={event.hasPlakat ? `Plakat ${event.name} — ${event.weekdayShort}, ${event.venue.regionHint}` : `${event.name} — ${event.weekdayShort}, ${event.venue.regionHint}: Emilian Leber vor den Gästen im Wald & Wiese`}
           className="w-full h-full object-cover"
           style={{ aspectRatio: "10/7" }}
           loading="lazy"
@@ -123,7 +134,7 @@ export function EventCard({ event, image }: { event: PublicEvent; image: string 
           style={{ background: INK, color: WHITE }}
         >
           <span className="w-2 h-2 rounded-full" style={{ background: MAGENTA }} />
-          {salesOpen(event) ? "Vorverkauf läuft" : `Vorverkauf ab ${event.salesStartLabel}`}
+          {event.soldOut ? "Ausverkauft" : salesOpen(event) ? "Vorverkauf läuft" : `Vorverkauf ab ${event.salesStartLabel}`}
         </span>
         <h3 className="font-extrabold tracking-[-0.02em] leading-tight mb-2" style={{ fontSize: "clamp(1.6rem,2.4vw,2.2rem)", color: INK }}>
           <Link to={event.path}>Magic Dinner</Link>
@@ -139,7 +150,7 @@ export function EventCard({ event, image }: { event: PublicEvent; image: string 
           ))}
         </ul>
         <p className="text-[15px] leading-[1.65] mb-7" style={{ color: L_DIM }}>
-          {event.priceLabel} pro Person — {event.priceIncludes}. Zwischen den Gängen kommt die Magie direkt an euren Tisch.
+          {event.priceLabel} pro Person — {event.priceIncludes}. {event.cardLine}
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-4">
           <TicketButton event={event} />

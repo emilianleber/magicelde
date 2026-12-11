@@ -76,15 +76,22 @@ const staticRoutes = [
     title: 'Tickets & Termine | Emilian Leber',
     description: 'Öffentliche Termine von Zauberkünstler Emilian Leber — Tickets direkt online.',
     ogTitle: 'Tickets & Termine — Emilian Leber',
-    ogImage: '/events/magic-dinner-2027-02-20-16x9.jpg',
+    ogImage: '/events/magic-dinner-2027-02-27-16x9.jpg',
   },
   // Event-Detailseiten (src/data/events.ts) — Titel/Beschreibung aus seoMeta.json
   {
     path: '/tickets/magic-dinner-regensburg-sinzing-2027',
-    title: 'Magic Dinner bei Regensburg: 20.02.2027 – Tickets',
-    description: 'Magic Dinner am 20.02.2027 im Wald & Wiese, Sinzing bei Regensburg.',
-    ogTitle: 'Magic Dinner · Eine Show in 3 Gängen — Sa 20.02.2027',
+    title: 'Magic Dinner bei Regensburg: 20.02.2027 – ausverkauft',
+    description: 'Magic Dinner am 20.02.2027 im Wald & Wiese, Sinzing bei Regensburg — ausverkauft. Zusatztermin am 27.02.2027.',
+    ogTitle: 'Magic Dinner · Eine Show in 3 Gängen — Sa 20.02.2027 · ausverkauft',
     ogImage: '/events/magic-dinner-2027-02-20-16x9.jpg',
+  },
+  {
+    path: '/tickets/magic-dinner-regensburg-sinzing-2027-02-27',
+    title: 'Magic Dinner bei Regensburg: 27.02.2027 – Tickets',
+    description: 'Zusatztermin: Magic Dinner am 27.02.2027 im Wald & Wiese, Sinzing bei Regensburg.',
+    ogTitle: 'Magic Dinner · Eine Show in 3 Gängen — Zusatztermin Sa 27.02.2027',
+    ogImage: '/events/magic-dinner-2027-02-27-16x9.jpg',
   },
   {
     path: '/buchung',

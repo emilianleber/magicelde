@@ -26,7 +26,7 @@ import {
 import { TVA_VIDEO_ID } from "@/lib/videos";
 import { ArrowRight, Tv } from "lucide-react";
 import { EventCard, EventVideo } from "@/components/events/EventBits";
-import { upcomingEvents } from "@/data/events";
+import { bookableEvents, salesOpen, upcomingEvents } from "@/data/events";
 
 import plakatImg from "@/assets/magic-dinner-2027-plakat.webp";
 import plakatHochImg from "@/assets/magic-dinner-2027-plakat-hoch.webp";
@@ -61,7 +61,7 @@ const EventsSection = () => {
             title={
               events.length ? (
                 <>
-                  Nächster <span style={{ color: COBALT }}>Termin</span>
+                  {events.length > 1 ? "Nächste" : "Nächster"} <span style={{ color: COBALT }}>{events.length > 1 ? "Termine" : "Termin"}</span>
                   <span style={{ color: MAGENTA }}>.</span>
                 </>
               ) : (
@@ -82,7 +82,7 @@ const EventsSection = () => {
         {events.length ? (
           <div className="space-y-8">
             {events.map((e) => (
-              <EventCard key={e.slug} event={e} image={plakatImg} />
+              <EventCard key={e.slug} event={e} image={e.hasPlakat ? plakatImg : e.images.wide} />
             ))}
           </div>
         ) : (
@@ -204,7 +204,7 @@ const baseFaqs = [
 ];
 
 const ticketFaqs = () => {
-  const next = upcomingEvents()[0];
+  const next = bookableEvents()[0];
   if (!next) {
     return [
       {
@@ -225,7 +225,9 @@ const ticketFaqs = () => {
     },
     {
       q: "Wo und ab wann gibt es Tickets?",
-      a: `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.`,
+      a: salesOpen(next)
+        ? `Online bei ${next.ticketProvider} — der Vorverkauf läuft.`
+        : `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.`,
     },
     ...baseFaqs,
   ];
@@ -233,7 +235,7 @@ const ticketFaqs = () => {
 
 /* ═══════════════════════════════════════════════════════════ */
 const Tickets = () => {
-  const next = upcomingEvents()[0];
+  const next = bookableEvents()[0];
   return (
     <VoltageShell
       title="Tickets & Termine | Emilian Leber"
@@ -255,8 +257,8 @@ const Tickets = () => {
             ? `Nächster Abend: Magic Dinner am ${next.dateLabel} im ${next.venue.name}, ${next.venue.regionHint} — ${next.priceIncludes} für ${next.priceLabel} pro Person.`
             : "Aktuell stehen keine öffentlichen Veranstaltungen an. Neue Termine erscheinen zuerst hier."
         }
-        image={next ? plakatHochImg : heroStageImg}
-        imageAlt={next ? `Plakat Magic Dinner ${next.weekdayShort}, Wald & Wiese Sinzing` : "Tickets & Termine — Shows mit Emilian Leber"}
+        image={next ? (next.hasPlakat ? plakatHochImg : next.images.tall) : heroStageImg}
+        imageAlt={next ? (next.hasPlakat ? `Plakat Magic Dinner ${next.weekdayShort}, Wald & Wiese Sinzing` : `Magic Dinner ${next.weekdayShort}: Emilian Leber vor den Gästen im Wald & Wiese Sinzing`) : "Tickets & Termine — Shows mit Emilian Leber"}
         imgPos={next ? "center" : "top"}
         badge={next ? `${next.weekdayShort} · Einlass ${next.doorLabel}` : "Aktuell keine Termine · neue Daten folgen"}
         primary={next ? { label: "Zum Magic Dinner", href: next.path } : { label: "Private Buchung", href: "/buchung" }}
@@ -274,7 +276,7 @@ const Tickets = () => {
 
       <EventsSection />
 
-      {next && (
+      {next?.video && (
         <motion.section variants={stagger} initial="hidden" whileInView="show" viewport={vp} className="px-5 md:px-10 py-16 md:py-24">
           <div className="max-w-7xl mx-auto">
             <motion.div variants={up} className="max-w-3xl">
@@ -285,7 +287,7 @@ const Tickets = () => {
               />
             </motion.div>
             <motion.div variants={up} className="mt-10 max-w-6xl mx-auto">
-              <EventVideo event={next} />
+              <EventVideo event={{ ...next, video: next.video }} />
             </motion.div>
           </div>
         </motion.section>
@@ -308,7 +310,7 @@ const Tickets = () => {
           {
             t: "Dinner-Format",
             d: next
-              ? `Ein Restaurant-Abend mit Close-Up-Magie zwischen den Gängen — öffentlich am ${next.weekdayShort} im Wald & Wiese, privat jederzeit buchbar.`
+              ? `Ein Restaurant-Abend mit Magie zwischen den Gängen — öffentlich am ${next.weekdayShort} im Wald & Wiese, privat jederzeit buchbar.`
               : "Ein Restaurant-Abend mit Close-Up-Magie an jeder Tafel — als Format buchbar, derzeit ohne öffentlichen Termin.",
             img: tabDinner,
             pos: "center",

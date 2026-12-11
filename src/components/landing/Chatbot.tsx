@@ -297,9 +297,9 @@ const KNOWLEDGE: KnowledgeEntry[] = [
       "dinnershow",
     ],
     response:
-      "Nächster öffentlicher Abend: Magic Dinner am Samstag, 20.02.2027 im Wald & Wiese in Sinzing bei Regensburg. Einlass 17 Uhr, Beginn 18 Uhr, 89,90 € pro Person inkl. 3-Gänge-Menü und Show. Tickets ab 18.10.2026 bei okticket.",
+      "Das Magic Dinner am 20.02.2027 ist ausverkauft. Zusatztermin: Samstag, 27.02.2027 im Wald & Wiese in Sinzing bei Regensburg. Einlass 17 Uhr, Beginn 18 Uhr, 89,90 € pro Person inkl. 3-Gänge-Menü (Fleisch, vegetarisch oder vegan) und Show. Tickets bei okticket.",
     actions: [
-      { label: "Zum Magic Dinner", icon: Calendar, kind: "navigate", target: "/tickets/magic-dinner-regensburg-sinzing-2027" },
+      { label: "Zum Zusatztermin", icon: Calendar, kind: "navigate", target: "/tickets/magic-dinner-regensburg-sinzing-2027-02-27" },
       { label: "Alle Termine", icon: Calendar, kind: "navigate", target: "/tickets" },
     ],
   },

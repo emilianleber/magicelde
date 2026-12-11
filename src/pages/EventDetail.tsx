@@ -10,8 +10,9 @@ import VoltageShell from "@/components/voltage/VoltageShell";
 import { FactsGrid, PullQuote, FAQ, FinalCTA, SectionHeader } from "@/components/voltage/sections";
 import { COBALT, MAGENTA, INK, WHITE, PAPER, L_LINE, L_DIM, REAL_REVIEWS, Eyebrow, up, stagger, vp } from "@/components/voltage/theme";
 import { EventVideo, TicketButton } from "@/components/events/EventBits";
-import { EVENTS } from "@/data/events";
+import { EVENTS, bookableEvents } from "@/data/events";
 import plakatImg from "@/assets/magic-dinner-2027-plakat.webp";
+import unterGaestenImg from "@/assets/emilian-magic-dinner-1200.webp";
 
 export default function EventDetail() {
   const { slug } = useParams();
@@ -19,13 +20,16 @@ export default function EventDetail() {
   if (!event) return <Navigate to="/tickets" replace />;
 
   const past = new Date(event.startDate) < new Date();
+  const soldOut = !!event.soldOut;
+  /** Bei ausverkauftem Abend: nächster buchbarer Termin (Zusatztermin). */
+  const alternative = soldOut ? bookableEvents().find((e) => e.slug !== event.slug) : undefined;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${event.venue.name}, ${event.venue.street}, ${event.venue.postalCode} ${event.venue.city}`,
   )}`;
 
   return (
     <VoltageShell
-      title={`Magic Dinner bei Regensburg: ${event.weekdayShort} – Tickets`}
+      title={`Magic Dinner bei Regensburg: ${event.weekdayShort} – ${soldOut ? "ausverkauft" : "Tickets"}`}
       description={event.summary}
       path={event.path}
       image={event.images.wide}
@@ -56,12 +60,20 @@ export default function EventDetail() {
                 <span style={{ color: COBALT }}>Eine Show in 3 Gängen</span>
               </motion.h1>
               <motion.p variants={up} className="mt-6 max-w-lg text-[16px] md:text-lg leading-[1.6]" style={{ color: L_DIM }}>
-                {event.dateLabel} im {event.venue.name} in {event.venue.regionHint}: ein 3-Gänge-Menü — und zwischen den Gängen
-                Zauberei und Comedy von Emilian Leber direkt an eurem Tisch.
+                {event.dateLabel} im {event.venue.name} in {event.venue.regionHint}: {event.heroLine}
               </motion.p>
               <motion.div variants={up} className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                 {past ? (
                   <span className="text-[15px] font-semibold" style={{ color: INK }}>Dieser Abend hat bereits stattgefunden.</span>
+                ) : soldOut ? (
+                  <>
+                    <TicketButton event={event} />
+                    {alternative && (
+                      <Link to={alternative.path} className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[14px] font-semibold whitespace-nowrap" style={{ background: COBALT, color: WHITE }}>
+                        Zusatztermin {alternative.weekdayShort.replace(/^Sa /, "")} <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                  </>
                 ) : (
                   <TicketButton event={event} />
                 )}
@@ -74,7 +86,18 @@ export default function EventDetail() {
               </motion.p>
             </div>
             <motion.div variants={up}>
-              <EventVideo event={event} />
+              {event.video ? (
+                <EventVideo event={{ ...event, video: event.video }} />
+              ) : (
+                <img
+                  src={event.images.wide}
+                  alt={`${event.name} — ${event.weekdayShort}, ${event.venue.regionHint}: Emilian Leber vor den Gästen im Wald & Wiese`}
+                  className="w-full h-auto rounded-[1.5rem]"
+                  style={{ aspectRatio: "16/9", objectFit: "cover", boxShadow: "0 40px 80px -34px rgba(10,11,15,0.45)" }}
+                  width={1920}
+                  height={1080}
+                />
+              )}
             </motion.div>
           </div>
         </motion.div>
@@ -115,8 +138,8 @@ export default function EventDetail() {
           </div>
           <motion.figure variants={up} className="rounded-[24px] overflow-hidden" style={{ background: INK, boxShadow: "0 40px 80px -34px rgba(10,11,15,0.4)" }}>
             <img
-              src={plakatImg}
-              alt={`Plakat: Magic Dinner – Eine Show in 3 Gängen, ${event.weekdayShort}, Wald & Wiese Sinzing, ${event.priceLabel} pro Person`}
+              src={event.hasPlakat ? plakatImg : unterGaestenImg}
+              alt={event.hasPlakat ? `Plakat: Magic Dinner – Eine Show in 3 Gängen, ${event.weekdayShort}, Wald & Wiese Sinzing, ${event.priceLabel} pro Person` : "Emilian Leber beim Magic Dinner im Wald & Wiese, mitten unter den Gästen"}
               className="w-full h-auto"
               width={1200}
               height={840}
@@ -151,7 +174,7 @@ export default function EventDetail() {
 
       <FAQ eyebrow="Gut zu wissen" title="Fragen zum Magic Dinner." items={event.faqs} />
 
-      {!past && (
+      {!past && !soldOut && (
         <section className="px-5 md:px-10 pb-4">
           <div className="max-w-7xl mx-auto rounded-[26px] px-6 md:px-14 py-12 md:py-16 flex flex-col md:flex-row md:items-center gap-6 md:gap-10" style={{ background: INK }}>
             <div className="flex-1">
