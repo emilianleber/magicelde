@@ -669,8 +669,8 @@ const CTAImEvent = ({ post }: { post: BlogPost }) => {
     },
     "/tickets": {
       eyebrow: "Tickets & Termine.",
-      title: "Magic Dinner am 20.02.2027",
-      body: "Nächster öffentlicher Abend: 3-Gänge-Menü + Show im Wald & Wiese, Sinzing bei Regensburg — 89,90 € pro Person.",
+      title: "Magic Dinner am 27.02.2027",
+      body: "Zusatztermin (der 20.02. ist ausverkauft): 3-Gänge-Menü + Show im Wald & Wiese, Sinzing bei Regensburg — 89,90 € pro Person.",
       cta: "Zur Ticketseite",
     },
     "/buchung": {

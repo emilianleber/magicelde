@@ -97,18 +97,19 @@ export const EVENTS: PublicEvent[] = [
       regionHint: "Sinzing bei Regensburg",
       url: "https://restaurant-waldwiese.de",
     },
-    heroLine: "ein 3-Gänge-Menü — und zwischen den Gängen Zauberei und Comedy von Emilian Leber direkt an eurem Tisch.",
-    cardLine: "Zwischen den Gängen kommt die Magie direkt an euren Tisch.",
+    heroLine: "ein 3-Gänge-Menü — und zwischen den Gängen drei Showblöcke mit Zauberei, Mentalmagie & Comedy für den ganzen Raum.",
+    cardLine: "Zwischen den Gängen drei Showblöcke mit Zauberei, Mentalmagie & Comedy für den ganzen Raum.",
     summary:
       "Magic Dinner am Samstag, 20. Februar 2027 im Restaurant Wald & Wiese in Sinzing bei Regensburg: 3-Gänge-Menü und Zaubershow mit Emilian Leber für 89,90 € pro Person. Einlass 17 Uhr, Beginn 18 Uhr. Der Abend ist ausverkauft — Zusatztermin am Samstag, 27.02.2027.",
     description: [
-      "Am Samstag, 20. Februar 2027 wird das Restaurant Wald & Wiese in Sinzing bei Regensburg zum Schauplatz für einen Abend voller Magie. Die Küche serviert ein 3-Gänge-Menü — und zwischen den Gängen kommt Zauberkünstler Emilian Leber mit Close-Up-Magie und Comedy direkt an den Tisch.",
-      "Kein Abstand zur Bühne, kein Zuschauen aus der letzten Reihe: Die Wunder passieren 30 Zentimeter vor euren Augen und oft in euren eigenen Händen. Live, hautnah, unvergesslich — ein Abend zum Lachen, Staunen und Genießen.",
+      "Am Samstag, 20. Februar 2027 wird das Restaurant Wald & Wiese in Sinzing bei Regensburg zum Schauplatz für einen Abend voller Magie. Die Küche serviert ein 3-Gänge-Menü.",
+      "Zwischen den Gängen gibt es drei Showblöcke mit Zauberei, Mentalmagie & Comedy für den ganzen Raum. Danach mischt sich Emilian Leber unter die Gäste.",
       "Emilian Leber ist Finalist bei Greatest Talent und Talents of Magic, stand 2025 im TVA-Studio und hat seit 2016 über 200 Events gespielt. Das Magic Dinner ist sein Signature-Format — gemeinsam mit seinem Hauspartner Wald & Wiese.",
     ],
     highlights: [
       "3-Gänge-Menü aus der Küche des Wald & Wiese",
-      "Close-Up-Magie und Comedy direkt am Tisch, zwischen den Gängen",
+      "Drei Showblöcke zwischen den Gängen: Zauberei, Mentalmagie & Comedy für den ganzen Raum",
+      "Danach mischt sich Emilian unter die Gäste",
       "Emilian Leber — Finalist bei Greatest Talent und Talents of Magic",
       "Einlass 17:00 Uhr, Beginn 18:00 Uhr",
       "89,90 € pro Person für Menü und Show",
@@ -128,7 +129,7 @@ export const EVENTS: PublicEvent[] = [
       uploadDate: "2026-10-16",
       name: "Magic Dinner · Eine Show in 3 Gängen — Trailer",
       description:
-        "Trailer zum Magic Dinner mit Zauberkünstler Emilian Leber im Restaurant Wald & Wiese, Sinzing bei Regensburg: 3 Gänge, Close-Up-Magie live am Tisch. Samstag, 20.02.2027.",
+        "Trailer zum Magic Dinner mit Zauberkünstler Emilian Leber im Restaurant Wald & Wiese, Sinzing bei Regensburg: 3 Gänge, dazwischen Zauberei, Mentalmagie & Comedy. Samstag, 20.02.2027.",
     },
     faqs: [
       {
@@ -145,7 +146,7 @@ export const EVENTS: PublicEvent[] = [
       },
       {
         q: "Was passiert an dem Abend?",
-        a: "Die Küche des Wald & Wiese serviert drei Gänge. Zwischen den Gängen kommt Emilian Leber mit Close-Up-Magie und Comedy direkt an den Tisch — die Effekte passieren aus nächster Nähe, oft in den Händen der Gäste.",
+        a: "Die Küche des Wald & Wiese serviert drei Gänge. Zwischen den Gängen gibt es drei Showblöcke mit Zauberei, Mentalmagie & Comedy für den ganzen Raum. Danach mischt sich Emilian Leber unter die Gäste.",
       },
       {
         q: "Wer ist Emilian Leber?",
