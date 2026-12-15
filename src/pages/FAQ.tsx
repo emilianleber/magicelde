@@ -99,7 +99,7 @@ const FAQ_ITEMS: FAQItemT[] = [
     id: "stornierung",
     category: "buchung",
     q: "Wie ist die Stornierungsregel?",
-    a: "Die Staffel ist in den AGB festgehalten: bis 30 Tage vorher 55 % Gage, bis 20 Tage 75 %, bis 14 Tage 100 %. Hintergrund: ein geblocktes Datum schließt andere Buchungen aus. Bei höherer Gewalt (Pandemie, behördliche Anordnung) wird die Anzahlung vollständig erstattet, bei Verschiebung auf den neuen Termin übertragen. Details unter /agb § 5.",
+    a: "Die Staffel ist in den AGB festgehalten: bis 30 Tage vorher 50 % der Gage, ab 30 Tage bis 2 Wochen vorher 75 %, ab 2 Wochen vorher 100 %. Hintergrund: ein geblocktes Datum schließt andere Buchungen aus. Bei höherer Gewalt (Pandemie, behördliche Anordnung) wird die Anzahlung vollständig erstattet, bei Verschiebung auf den neuen Termin übertragen. Details unter /agb § 5.",
   },
   {
     id: "vorgespraech",
@@ -237,7 +237,7 @@ const FAQ_ITEMS: FAQItemT[] = [
     id: "rechnung-ust",
     category: "preise",
     q: "Bekomme ich eine Rechnung mit ausgewiesener Umsatzsteuer?",
-    a: "Ja — GoBD-konforme Geschäftsrechnung mit ausgewiesener gesetzlicher Umsatzsteuer und allen Pflichtangaben, auch auf Firmen-Rechnung (USt-IdNr bitte vorab schicken). Eine Anzahlung von meist 30 % sichert den Termin nach Vertragsschluss, der Rest ist 14 Tage nach Veranstaltung fällig. Bei größeren Buchungen sind 3 Raten auf Anfrage möglich.",
+    a: "Ja — GoBD-konforme Geschäftsrechnung mit ausgewiesener gesetzlicher Umsatzsteuer und allen Pflichtangaben, auch auf Firmen-Rechnung (USt-IdNr bitte vorab schicken). Eine Anzahlung von 50 % sichert den Termin nach der Buchung, der Rest wird nach der Veranstaltung abgerechnet. Alle Rechnungen sind innerhalb von 5 Tagen fällig. Bei größeren Buchungen sind 3 Raten auf Anfrage möglich.",
   },
 
   /* ───────── Allgemein · Erweitert ───────── */
@@ -265,7 +265,7 @@ const FAQ_ITEMS: FAQItemT[] = [
     id: "datum-fest",
     category: "buchung",
     q: "Wann wird das Datum verbindlich?",
-    a: "Mit Unterschrift unter den Vertrag und Eingang der Anzahlung (30%) ist das Datum verbindlich geblockt. Vorher ist es nur reserviert — wer schneller bucht, bekommt den Slot.",
+    a: "Mit Unterschrift unter den Vertrag und Eingang der Anzahlung (50 %) ist das Datum verbindlich geblockt. Vorher ist es nur reserviert — wer schneller bucht, bekommt den Slot.",
   },
   {
     id: "mehrere-anbieter",

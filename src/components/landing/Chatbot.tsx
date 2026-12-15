@@ -392,7 +392,7 @@ const KNOWLEDGE: KnowledgeEntry[] = [
     id: "stornierung",
     keywords: ["storno", "stornierung", "absage", "absagen", "abbrechen", "verschieben"],
     response:
-      "Stornogebühren: bis 30 Tage 55%, bis 20 Tage 75%, unter 14 Tage 100%. Bei höherer Gewalt finden wir eine faire Lösung - am besten Termin verschieben statt absagen.",
+      "Stornogebühren: bis 30 Tage vorher 50 %, ab 30 Tage bis 2 Wochen vorher 75 %, ab 2 Wochen vorher 100 %. Bei höherer Gewalt finden wir eine faire Lösung - am besten Termin verschieben statt absagen.",
   },
   {
     id: "ueber-mich",

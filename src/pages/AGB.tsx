@@ -74,11 +74,10 @@ const AGB = () => (
                 Regensburg ist im Honorar enthalten, soweit nicht anders
                 vereinbart; darüber hinaus werden Anfahrt und gegebenenfalls
                 Übernachtung im Angebot gesondert ausgewiesen. Zur verbindlichen
-                Reservierung des Termins kann eine Anzahlung von bis zu 50 % des Honorars
-                vereinbart werden.
-                Rechnungen und Anzahlungen sind innerhalb der darauf
-                angegebenen Frist ohne Abzug fällig; ist keine Frist
-                angegeben, innerhalb von 14 Tagen nach Rechnungsdatum.
+                Reservierung des Termins wird nach der Buchung eine Anzahlung von 50 % des
+                Honorars fällig, der Restbetrag nach der Veranstaltung.
+                Rechnungen und Anzahlungen sind innerhalb von 5 Tagen nach
+                Rechnungsdatum ohne Abzug fällig.
               </p>
             </div>
 
@@ -92,9 +91,9 @@ const AGB = () => (
                 Regelung getroffen wurde:
               </p>
               <ul className="list-disc list-inside mt-2 space-y-1 marker:text-foreground/40">
-                <li>Ab Buchung bis 2 Wochen vor Termin: 50 % des Honorars</li>
-                <li>Ab 2 Wochen vor Termin: 75 % des Honorars</li>
-                <li>Am Tag des Auftritts: 100 % des Honorars</li>
+                <li>Bis 30 Tage vor Termin: 50 % des Honorars</li>
+                <li>Ab 30 Tage bis 2 Wochen vor Termin: 75 % des Honorars</li>
+                <li>Ab 2 Wochen vor Termin: 100 % des Honorars</li>
               </ul>
               <p className="mt-3">
                 Dem Kunden bleibt der Nachweis gestattet, dass dem Künstler
@@ -200,7 +199,7 @@ const AGB = () => (
             </div>
           </section>
 
-          <p className="text-sm text-foreground/55 mt-12">Stand: Oktober 2026</p>
+          <p className="text-sm text-foreground/55 mt-12">Stand: Dezember 2026</p>
         </article>
       </main>
     </PageLayout>
