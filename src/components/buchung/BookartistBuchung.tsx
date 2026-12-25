@@ -39,7 +39,7 @@ function Wartung() {
       </p>
       <div className="flex flex-wrap gap-3">
         <a href="mailto:el@magicel.de?subject=Anfrage%20Zauberer" className="inline-flex items-center rounded-full bg-[#1D3FFF] px-5 py-2.5 text-white font-medium">el@magicel.de</a>
-        <a href="tel:+4917676662455" className="inline-flex items-center rounded-full border border-foreground/15 px-5 py-2.5 font-medium">0176 76662455</a>
+        <a href="tel:+4915563744696" className="inline-flex items-center rounded-full border border-foreground/15 px-5 py-2.5 font-medium">+49 155 63744696</a>
       </div>
     </div>
   );
