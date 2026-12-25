@@ -17,7 +17,35 @@ import { useEffect, useRef, useState } from "react";
 const HERKUNFT = "https://app.bookartist.de";
 const ADRESSE = `${HERKUNFT}/buchen/emilian-leber?eingebettet=1&farbe=1D3FFF&kopf=0&rahmen=0`;
 
+/** bookartist-Datenbank gesperrt (Supabase-Kontingent, HTTP 402, 25.12.2026)? Dann geht das Widget nicht. */
+const DIENST = "https://fgesrvkkvqngrbvdwzdh.supabase.co/storage/v1/version";
+
 export default function BookartistBuchung() {
+  const [gesperrt, setGesperrt] = useState(false);
+  useEffect(() => {
+    fetch(DIENST, { cache: "no-store" }).then((r) => setGesperrt(r.status === 402)).catch(() => undefined);
+  }, []);
+  if (gesperrt) return <Wartung />;
+  return <Widget />;
+}
+
+/** Hinweis statt Widget, solange bookartist gesperrt ist — verschwindet danach von selbst. */
+function Wartung() {
+  return (
+    <div className="rounded-2xl border border-foreground/10 p-6 sm:p-8">
+      <h3 className="text-xl font-semibold mb-2">Online-Anfrage gerade in Wartung</h3>
+      <p className="text-foreground/70 mb-5">
+        Bis voraussichtlich 29.12. funktioniert das Anfrageformular nicht. Schreib mir einfach direkt oder ruf an, ich melde mich schnell.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <a href="mailto:el@magicel.de?subject=Anfrage%20Zauberer" className="inline-flex items-center rounded-full bg-[#1D3FFF] px-5 py-2.5 text-white font-medium">el@magicel.de</a>
+        <a href="tel:+4917676662455" className="inline-flex items-center rounded-full border border-foreground/15 px-5 py-2.5 font-medium">0176 76662455</a>
+      </div>
+    </div>
+  );
+}
+
+function Widget() {
   const ref = useRef<HTMLIFrameElement>(null);
   const [hoehe, setHoehe] = useState(620);
   // Bis die Buchung ihre erste Höhe meldet, stehen graue Platzhalter da — kein Ladebalken,
