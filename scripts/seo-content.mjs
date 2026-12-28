@@ -573,7 +573,7 @@ function renderSections(sections) {
 }
 
 function wrap(inner) {
-  return `<main style="${S.main}"><article style="${S.article}">${inner}</article></main>`;
+  return `<main data-vorab style="${S.main}"><article style="${S.article}">${inner}</article></main>`;
 }
 
 const EMPTY = { jsonLd: "", body: "" };

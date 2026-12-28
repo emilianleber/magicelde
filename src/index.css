@@ -65,7 +65,9 @@
 
   html, body {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    /* clip statt hidden: hidden macht body zum eigenen Scrollbereich, dann laufen
+       scrollgesteuerte Animationen (animation-timeline) und position: sticky nicht. */
+    overflow-x: clip;
     max-width: 100vw;
     /* CWV: Schwere Animationen während Scroll pausieren */
     text-rendering: optimizeSpeed;

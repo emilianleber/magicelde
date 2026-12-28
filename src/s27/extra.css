@@ -57,3 +57,31 @@
 .s27 .recht ul { margin: 0; padding-left: 1.2em; }
 .s27 .recht li + li { margin-top: 6px; }
 .s27 .recht a { color: var(--f); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* Scrollgesteuerte Animationen brauchen in Safari und Firefox eine Dauer ungleich 0,
+   sonst springen sie sofort in den Endzustand und die Seite wirkt statisch.
+   Die Kurzform "animation: name linear both" in site.css setzt die Dauer auf 0s. */
+@supports (animation-timeline: view()) {
+  .s27 .hp, .s27 .rv, .s27 .zv img, .s27 .kw, .s27 .vr, .s27 .fs, .s27 .sb, .s27 .fw, .s27 .tbi { animation-duration: 1ms !important; }
+}
+
+/* Knöpfe: ruhige, flüssige Reaktion statt Versatz mit hartem Schatten. */
+.s27.start .b, .s27.unter .b {
+  translate: none; box-shadow: none;
+  transition: transform .28s cubic-bezier(.23, 1, .32, 1), background-color .2s ease, color .2s ease, filter .2s ease;
+}
+.s27.start .b svg, .s27.unter .b svg { transition: transform .28s cubic-bezier(.23, 1, .32, 1); }
+.s27.start .b:hover, .s27.unter .b:hover, .s27.start .b:active, .s27.unter .b:active { translate: none; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .s27.start .b:hover, .s27.unter .b:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .s27.start .b:hover svg, .s27.unter .b:hover svg { transform: translateX(4px); }
+}
+@media (hover: none) {
+  .s27.start .b:hover, .s27.unter .b:hover { transform: none; }
+  .s27.start .b:hover svg, .s27.unter .b:hover svg { transform: none; }
+}
+.s27.start .b:active, .s27.unter .b:active { transform: scale(.97); transition-duration: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .s27.start .b, .s27.unter .b, .s27.start .b svg, .s27.unter .b svg { transition: background-color .2s ease, color .2s ease; }
+  .s27.start .b:hover, .s27.unter .b:hover, .s27.start .b:active, .s27.unter .b:active { transform: none; }
+}

@@ -5,7 +5,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ScrollToTop from "./components/ScrollToTop.tsx";
-import TabTitleSwitcher from "./components/TabTitleSwitcher.tsx";
 import EmailReminderBanner from "./components/landing/EmailReminderBanner.tsx";
 
 
@@ -164,17 +163,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        <TabTitleSwitcher />
         <Suspense
-          fallback={
-            <div className="min-h-screen flex items-center justify-center bg-white">
-              <div
-                className="w-10 h-10 rounded-full border-2 border-foreground/15 border-t-[#1D3FFF] animate-spin"
-                aria-label="Lade"
-                role="status"
-              />
-            </div>
-          }
+          fallback={<div style={{ minHeight: "100vh", background: "#f4efe4" }} aria-busy="true" />}
         >
           <PublicChrome />
           {IS_DEV ? (

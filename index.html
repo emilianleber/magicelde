@@ -58,6 +58,11 @@
          wirkungslos (react-helmet-async@3 rendert keine <script>-Tags); falls
          Helmet je gefixt/ersetzt wird, dort JSON-LD entfernen — sonst doppelte
          Knoten. -->
+    <!-- Der Vorab-Text in #root ist für Suchmaschinen und Besucher ohne JavaScript.
+         Mit JavaScript bleibt er unsichtbar, bis die eigentliche Seite steht,
+         damit beim Laden kein schlichter Textblock aufblitzt. -->
+    <style>html{background:#f4efe4}html.js [data-vorab]{visibility:hidden}</style>
+    <script>document.documentElement.classList.add('js')</script>
   </head>
 
   <body>
