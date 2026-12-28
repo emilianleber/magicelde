@@ -124,18 +124,18 @@ function esc(s) {
 }
 
 const S = {
-  main: "min-height:100vh;background:#08060c;color:rgba(255,255,255,0.82);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:7vh 24px 12vh;line-height:1.65;",
+  main: "min-height:100vh;background:#f4efe4;color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:7vh 24px 12vh;line-height:1.65;",
   article: "max-width:780px;margin:0 auto;",
-  h1: "font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 1.1rem;color:#fff;font-weight:800;letter-spacing:-0.02em;",
-  lead: "font-size:1.15rem;color:rgba(255,255,255,0.9);margin:0 0 1.6rem;",
-  h2: "font-size:1.45rem;margin:2.2rem 0 .7rem;color:#fff;font-weight:700;",
-  h3: "font-size:1.12rem;margin:1.3rem 0 .35rem;color:#fff;font-weight:600;",
+  h1: "font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 1.1rem;color:#111;font-weight:800;letter-spacing:-0.02em;",
+  lead: "font-size:1.15rem;color:#111;margin:0 0 1.6rem;",
+  h2: "font-size:1.45rem;margin:2.2rem 0 .7rem;color:#111;font-weight:700;",
+  h3: "font-size:1.12rem;margin:1.3rem 0 .35rem;color:#111;font-weight:600;",
   p: "margin:0 0 1rem;",
   ul: "margin:0 0 1.1rem;padding-left:1.25rem;",
   li: "margin:0 0 .4rem;",
-  quote: "margin:0 0 1.2rem;padding-left:1rem;border-left:3px solid #9a2640;font-style:italic;color:rgba(255,255,255,0.9);",
+  quote: "margin:0 0 1.2rem;padding-left:1rem;border-left:3px solid #2438ff;color:#111;",
   links: "margin:1.8rem 0 .6rem;font-size:.95rem;",
-  a: 'style="color:#f3d9a8;text-decoration:underline;"',
+  a: 'style="color:#2438ff;text-decoration:underline;"',
 };
 
 const p = (t) => `<p style="${S.p}">${esc(t)}</p>`;
