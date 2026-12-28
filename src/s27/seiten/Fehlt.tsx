@@ -30,7 +30,7 @@ export default function Fehlt() {
           </div>
         </div>
       </section>
-      <div style={st("height: clamp(56px, 7vw, 110px)")} />
+      <div style={st("height: clamp(56px, 7vw, 110px); background: #f4efe4")} />
     </Seite>
   );
 }

@@ -299,7 +299,7 @@ export default function Buchung() {
         </div>
       </section>
       <Anfrage nr="01" titel="Wann wird gefeiert?" text="Ein paar Angaben reichen. Das Büro Emilian Leber prüft den Termin und meldet sich für ein kurzes Telefonat. Unverbindlich und kostenlos." anlass="Firmenfeier" />
-      <div style={st("height: clamp(56px, 7vw, 110px)")} />
+      <div style={st("height: clamp(56px, 7vw, 110px); background: #f4efe4")} />
       <Buchung3 nr="02" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

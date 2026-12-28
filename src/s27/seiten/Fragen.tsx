@@ -48,7 +48,7 @@ export default function Fragen() {
           </div>
         </section>
       ))}
-      <div style={st("height: clamp(80px, 10vw, 150px)")} />
+      <div style={st("height: clamp(80px, 10vw, 150px); background: #f4efe4")} />
       <Anfrage nr={nr(FRAGEN.length)} titel="Noch eine Frage?" text="Schreiben Sie kurz, worum es geht. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden, auf Wunsch mit einem Termin für das Erstgespräch." />
     </Seite>
   );

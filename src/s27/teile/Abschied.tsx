@@ -8,7 +8,7 @@ const AUS = ["/buchung", "/kontakt", "/danke", "/show-planer", "/tickets", "/imp
 
 /**
  * Hinweis beim Verlassen: erscheint einmal pro Besuch, wenn die Maus das Fenster
- * nach oben verlässt (nur Geräte mit Maus, frühestens nach 8 Sekunden).
+ * nach oben verlässt (nur Geräte mit Maus, frühestens nach 3 Sekunden).
  */
 export default function Abschied() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -18,7 +18,7 @@ export default function Abschied() {
     if (AUS.some((p) => pathname.startsWith(p))) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let bereit = false;
-    const warte = window.setTimeout(() => (bereit = true), 8000);
+    const warte = window.setTimeout(() => (bereit = true), 3000);
     const raus = (e: MouseEvent) => {
       if (!bereit || e.clientY > 0 || e.relatedTarget) return;
       const d = ref.current;
