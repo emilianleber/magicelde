@@ -159,6 +159,9 @@ const Buchung = () => {
       nachricht: String(formData.get("nachricht") || "").trim(),
     };
 
+    // Honigtopf: ausgefüllt = Bot. Still beenden.
+    if (String(formData.get("website") || "").trim()) { setSending(false); return; }
+
     if (!payload.email || !payload.email.includes("@")) {
       setError("Bitte gib eine gültige E-Mail-Adresse an.");
       setSending(false);
@@ -232,7 +235,215 @@ const Buchung = () => {
 
           {/* Buchung direkt in bookartist (09.10.2026) — volle Breite, wächst mit (kein Scrollen im Fenster) */}
           <div className="max-w-6xl mx-auto mt-2">
-            <BookartistBuchung />
+            <BookartistBuchung
+              ersatz={
+            <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
+              {/* Honigtopf gegen Bots — api/anfrage.ts verwirft ausgefüllte Anfragen */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0" />
+              {/* Name */}
+              <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[120px_1fr_1fr] gap-3">
+                <select
+                  name="anrede"
+                  aria-label="Anrede"
+                  className={inputCls}
+                  defaultValue=""
+                >
+                  <option value="">Anrede</option>
+                  <option value="Herr">Herr</option>
+                  <option value="Frau">Frau</option>
+                  <option value="Divers">Divers</option>
+                </select>
+                <input
+                  type="text"
+                  name="vorname"
+                  aria-label="Vorname"
+                  placeholder="Vorname *"
+                  required
+                  defaultValue={prefill.vorname}
+                  className={inputCls}
+                />
+                <input
+                  type="text"
+                  name="nachname"
+                  aria-label="Nachname"
+                  placeholder="Nachname *"
+                  required
+                  defaultValue={prefill.nachname}
+                  className="col-span-2 sm:col-span-1 w-full rounded-xl border border-foreground/15 bg-white px-4 py-3 text-base text-foreground placeholder:text-foreground/40 focus:border-[color:var(--ac)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ac)]/15 transition-colors"
+                />
+              </div>
+              <input
+                type="email"
+                name="email"
+                  aria-label="E-Mail"
+                placeholder="E-Mail *"
+                required
+                defaultValue={prefill.email}
+                className={inputCls}
+              />
+
+              {/* Firma + Telefon */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="relative">
+                  <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/40 pointer-events-none" />
+                  <input
+                    type="text"
+                    name="firma"
+                  aria-label="Firma"
+                    placeholder="Firma (optional)"
+                    className={`${inputCls} pl-10`}
+                  />
+                </div>
+                <input
+                  type="tel"
+                  name="phone"
+                  aria-label="Telefon"
+                  placeholder="Telefon (optional)"
+                  defaultValue={prefill.phone}
+                  className={inputCls}
+                />
+              </div>
+
+              {/* Anlass + Datum */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <select
+                  name="anlass"
+                  aria-label="Anlass"
+                  required
+                  defaultValue={prefill.anlass}
+                  className={inputCls}
+                >
+                  <option value="" disabled>
+                    Anlass wählen *
+                  </option>
+                  <option value="hochzeit">Hochzeit</option>
+                  <option value="firmenfeier">Firmenfeier</option>
+                  <option value="geburtstag">Geburtstag / Privatfeier</option>
+                  <option value="gala">Gala / Award-Show</option>
+                  <option value="messe">Messe / Promotion</option>
+                  <option value="magic-dinner">Magic Dinner</option>
+                  <option value="teamevent">Teamevent / Incentive</option>
+                  <option value="sonstiges">Sonstiges</option>
+                </select>
+                <input
+                  type="date"
+                  name="datum"
+                  aria-label="Datum der Veranstaltung"
+                  defaultValue={prefill.datum}
+                  className={inputCls}
+                  onFocus={(e) => {
+                    try {
+                      (e.target as HTMLInputElement).showPicker?.();
+                    } catch {
+                      /* noop */
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Ort + Gäste */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  name="ort"
+                  aria-label="Ort oder Location"
+                  placeholder="Ort / Location"
+                  defaultValue={prefill.ort}
+                  className={inputCls}
+                />
+                <input
+                  type="number"
+                  name="gaeste"
+                  aria-label="Anzahl Gäste"
+                  placeholder="Anzahl Gäste (ca.)"
+                  min="1"
+                  defaultValue={prefill.gaeste}
+                  className={inputCls}
+                />
+              </div>
+
+              {/* Format */}
+              <select
+                name="format"
+                  aria-label="Gewünschtes Format"
+                defaultValue={prefill.format}
+                className={inputCls}
+              >
+                <option value="" disabled>
+                  Gewünschtes Format (optional)
+                </option>
+                <option value="closeup">Close-Up Magie</option>
+                <option value="buehnenshow">Bühnenshow</option>
+                <option value="magic_dinner">Magic Dinner</option>
+                <option value="kombination">Kombination</option>
+                <option value="moderation">Moderation</option>
+                <option value="unsicher">Noch unsicher — berate mich</option>
+              </select>
+
+              {/* Nachricht */}
+              <textarea
+                name="nachricht"
+                  aria-label="Nachricht"
+                rows={5}
+                placeholder="Erzähl mir von deinem Event — Anlass, Vorstellungen, Anekdoten, besondere Wünsche…"
+                defaultValue={prefill.nachricht}
+                className={`${inputCls} resize-none`}
+              />
+
+              {error && (
+                <div className="text-sm text-red-700 space-y-3" role="alert">
+                  <p>{error}</p>
+                  {mailtoHref && (
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12px] tracking-[0.08em] font-semibold uppercase text-white transition-transform hover:scale-[1.02]"
+                      style={{
+                        background: `linear-gradient(135deg, ${ACCENT_DEEP}, ${ACCENT})`,
+                      }}
+                    >
+                      <Mail className="w-4 h-4" />
+                      Anfrage per E-Mail senden
+                    </a>
+                  )}
+                </div>
+              )}
+              {success && (
+                <p className="text-sm font-medium text-green-700 flex items-center gap-2" role="status">
+                  <CheckCircle2 className="w-4 h-4" />
+                  {success}
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={sending || !!success}
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[12px] tracking-[0.08em] font-semibold uppercase text-white transition-transform hover:scale-[1.02] disabled:opacity-50"
+                  style={{
+                    background: `linear-gradient(135deg, ${ACCENT_DEEP}, ${ACCENT})`,
+                  }}
+                >
+                  {sending ? "Wird gesendet…" : "Anfrage senden"}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <span className="text-xs text-foreground/55">
+                  Antwort innerhalb 24 Stunden · keine Werbung, kein Spam.
+                </span>
+              </div>
+
+              <p className="text-xs text-foreground/45 pt-2">
+                Mit dem Absenden bestätigst du, dass du die{" "}
+                <a
+                  href="/datenschutz"
+                  className="underline decoration-foreground/30 hover:decoration-foreground"
+                >
+                  Datenschutzerklärung
+                </a>{" "}
+                gelesen hast.
+              </p>
+            </form>
+              }
+            />
             <p className="mt-10 text-sm text-foreground/60">
               Lieber direkt?{" "}
               <a href="mailto:el@magicel.de" className="text-foreground underline underline-offset-4">el@magicel.de</a>

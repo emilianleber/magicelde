@@ -29,7 +29,7 @@ export default function MesseMagier() {
       <Stats
         items={[
           { v: "200+", l: "Events seit 2016" },
-          { v: "3x", l: "TV-Finalist (2023 + 2024)" },
+          { v: "2x", l: "TV-Finalist (2023 + 2024)" },
           { v: "5,0★", l: "16 Google-Rezensionen" },
           { v: "100+", l: "Hochzeiten begleitet" },
         ]}
@@ -129,7 +129,7 @@ export default function MesseMagier() {
           },
           {
             q: "Welche Auszeichnungen und Erfahrung bringen Sie mit?",
-            a: "Über 200 Events seit 2016, darunter mehr als 100 Hochzeiten. Dreimal TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inkl. Kreativpreis), Top 30 der Deutschen Jugendmeisterschaft 2024 und ein TV-Auftritt bei TVA 2025. Bewertet mit 5,0 Sternen bei 16 Google-Rezensionen.",
+            a: "Über 200 Events seit 2016, darunter mehr als 100 Hochzeiten. Zweimal TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inkl. Kreativpreis), Top 30 der Deutschen Jugendmeisterschaft 2024 und ein TV-Auftritt bei TVA 2025. Bewertet mit 5,0 Sternen bei 16 Google-Rezensionen.",
           },
           {
             q: "Ist das auch für Firmen und internationale Aussteller rechtssicher?",

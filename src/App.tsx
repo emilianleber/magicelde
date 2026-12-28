@@ -5,13 +5,16 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ScrollToTop from "./components/ScrollToTop.tsx";
-import EngagementPopup from "./components/landing/EngagementPopup.tsx";
 import TabTitleSwitcher from "./components/TabTitleSwitcher.tsx";
-import ShowPlanerTrigger from "./components/landing/ShowPlanerTrigger.tsx";
 import EmailReminderBanner from "./components/landing/EmailReminderBanner.tsx";
 
 
 // Public pages — only loaded on www.magicel.de
+// Design 2027: Seiten unter src/s27/seiten (aus dem abgenommenen Entwurf)
+const Start = lazy(() => import("./s27/seiten/Start.tsx"));
+const Stadt27 = lazy(() => import("./s27/seiten/Stadt.tsx"));
+const Sommerfest = lazy(() => import("./s27/seiten/Sommerfest.tsx"));
+const ShowPlaner = lazy(() => import("./s27/seiten/ShowPlaner.tsx"));
 const StartDemo = lazy(() => import("./pages/StartDemo.tsx"));
 // Voltage-Prototyp Unterseiten (/demo/*) — noindex
 const DemoBuehnenshow = lazy(() => import("./pages/demo/Buehnenshow.tsx"));
@@ -28,35 +31,35 @@ const DemoGeburtstage = lazy(() => import("./pages/demo/Geburtstage.tsx"));
 const DemoEventAgenturen = lazy(() => import("./pages/demo/EventAgenturen.tsx"));
 const DemoMesse = lazy(() => import("./pages/demo/Messe.tsx"));
 const DemoStadtRegensburg = lazy(() => import("./pages/demo/StadtRegensburg.tsx"));
-const Hochzeit = lazy(() => import("./pages/Hochzeit.tsx"));
-const Firmenfeiern = lazy(() => import("./pages/Firmenfeiern.tsx"));
-const Weihnachtsfeier = lazy(() => import("./pages/Weihnachtsfeier.tsx"));
-const EventAgenturen = lazy(() => import("./pages/EventAgenturen.tsx"));
-const MesseMagier = lazy(() => import("./pages/MesseMagier.tsx"));
-const Geburtstage = lazy(() => import("./pages/Geburtstage.tsx"));
-const Buehnenshow = lazy(() => import("./pages/Buehnenshow.tsx"));
-const CloseUp = lazy(() => import("./pages/CloseUp.tsx"));
-const MagicDinner = lazy(() => import("./pages/MagicDinner.tsx"));
-const Moderation = lazy(() => import("./pages/Moderation.tsx"));
-const ComedyZauberei = lazy(() => import("./pages/ComedyZauberei.tsx"));
-const UeberMich = lazy(() => import("./pages/UeberMich.tsx"));
-const Referenzen = lazy(() => import("./pages/Referenzen.tsx"));
-const FAQPage = lazy(() => import("./pages/FAQ.tsx"));
-const Presse = lazy(() => import("./pages/Presse.tsx"));
-const Kontakt = lazy(() => import("./pages/Kontakt.tsx"));
-const Buchung = lazy(() => import("./pages/Buchung.tsx"));
-const Danke = lazy(() => import("./pages/Danke.tsx"));
-const Blog = lazy(() => import("./pages/Blog.tsx"));
-const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
-const Tickets = lazy(() => import("./pages/Tickets.tsx"));
-const EventDetail = lazy(() => import("./pages/EventDetail.tsx"));
-const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
-const Impressum = lazy(() => import("./pages/Impressum.tsx"));
-const AGB = lazy(() => import("./pages/AGB.tsx"));
+const Hochzeit = lazy(() => import("./s27/seiten/Hochzeit.tsx"));
+const Firmenfeiern = lazy(() => import("./s27/seiten/Firmenfeier.tsx"));
+const Weihnachtsfeier = lazy(() => import("./s27/seiten/Weihnachtsfeier.tsx"));
+const EventAgenturen = lazy(() => import("./s27/seiten/Agenturen.tsx"));
+const MesseMagier = lazy(() => import("./s27/seiten/Messe.tsx"));
+const Geburtstage = lazy(() => import("./s27/seiten/Geburtstag.tsx"));
+const Buehnenshow = lazy(() => import("./s27/seiten/Buehnenshow.tsx"));
+const CloseUp = lazy(() => import("./s27/seiten/CloseUp.tsx"));
+const MagicDinner = lazy(() => import("./s27/seiten/MagicDinner.tsx"));
+const Moderation = lazy(() => import("./s27/seiten/Moderation.tsx"));
+const ComedyZauberei = lazy(() => import("./s27/seiten/Comedy.tsx"));
+const UeberMich = lazy(() => import("./s27/seiten/Ueber.tsx"));
+const Referenzen = lazy(() => import("./s27/seiten/Referenzen.tsx"));
+const FAQPage = lazy(() => import("./s27/seiten/Fragen.tsx"));
+const Presse = lazy(() => import("./s27/seiten/Presse.tsx"));
+const Kontakt = lazy(() => import("./s27/seiten/Kontakt.tsx"));
+const Buchung = lazy(() => import("./s27/seiten/Buchung.tsx"));
+const Danke = lazy(() => import("./s27/seiten/Danke.tsx"));
+const Blog = lazy(() => import("./s27/seiten/Magazin.tsx"));
+const BlogPost = lazy(() => import("./s27/seiten/Artikel.tsx"));
+const Tickets = lazy(() => import("./s27/seiten/Tickets.tsx"));
+const EventDetail = lazy(() => import("./s27/seiten/Termin.tsx"));
+const Datenschutz = lazy(() => import("./s27/seiten/Datenschutz.tsx"));
+const Impressum = lazy(() => import("./s27/seiten/Impressum.tsx"));
+const AGB = lazy(() => import("./s27/seiten/AGB.tsx"));
 const StadtSeite = lazy(() => import("./pages/StadtSeite.tsx"));
-const ServiceStadtSeite = lazy(() => import("./pages/ServiceStadtSeite.tsx"));
-const WissenSeite = lazy(() => import("./pages/WissenSeite.tsx"));
-const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const ServiceStadtSeite = lazy(() => import("./s27/seiten/FormatStadt.tsx"));
+const WissenSeite = lazy(() => import("./s27/seiten/Wissen.tsx"));
+const NotFound = lazy(() => import("./s27/seiten/Fehlt.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -72,8 +75,8 @@ const PublicChrome = () => {
   if (pathname.startsWith("/demo")) return null;
   return (
     <>
-      <EngagementPopup />
-      <ShowPlanerTrigger />
+      {/* Design 2027: Aufklapp-Popup und schwebender Show-Planer-Knopf sind aus.
+          Der Show-Planer ist jetzt eine eigene Seite (/show-planer), die Anfrage steht auf jeder Seite. */}
       <EmailReminderBanner />
     </>
   );
@@ -95,7 +98,7 @@ const FallbackRoute = () => {
 // ── Oeffentliche Website (magicel.de) ────────────────────────────────────────
 const PublicRoutes = () => (
   <Routes>
-    <Route path="/" element={<StartDemo />} />
+    <Route path="/" element={<Start />} />
     <Route path="/demo" element={<StartDemo />} />
     <Route path="/demo/buehnenshow" element={<DemoBuehnenshow />} />
     <Route path="/demo/close-up" element={<DemoCloseUp />} />
@@ -114,6 +117,8 @@ const PublicRoutes = () => (
     <Route path="/hochzeit" element={<Hochzeit />} />
     <Route path="/firmenfeiern" element={<Firmenfeiern />} />
     <Route path="/zauberer-weihnachtsfeier" element={<Weihnachtsfeier />} />
+    <Route path="/zauberer-sommerfest" element={<Sommerfest />} />
+    <Route path="/show-planer" element={<ShowPlaner />} />
     <Route path="/event-agenturen" element={<EventAgenturen />} />
     <Route path="/messe-magier" element={<MesseMagier />} />
     <Route path="/geburtstage" element={<Geburtstage />} />
@@ -136,7 +141,7 @@ const PublicRoutes = () => (
     <Route path="/datenschutz" element={<Datenschutz />} />
     <Route path="/impressum" element={<Impressum />} />
     <Route path="/agb" element={<AGB />} />
-    <Route path="/zauberer/:stadt" element={<StadtSeite />} />
+    <Route path="/zauberer/:stadt" element={<Stadt27 />} />
     <Route path="/zauberer-hochzeit/:stadt" element={<ServiceStadtSeite />} />
     <Route path="/zauberer-firmenfeier/:stadt" element={<ServiceStadtSeite />} />
     <Route path="/zauberer-magic-dinner/:stadt" element={<ServiceStadtSeite />} />
@@ -175,7 +180,7 @@ const App = () => (
           {IS_DEV ? (
             // localhost: beide Route-Sets verfügbar
             <Routes>
-              <Route path="/" element={<StartDemo />} />
+              <Route path="/" element={<Start />} />
               <Route path="/demo" element={<StartDemo />} />
               <Route path="/demo/buehnenshow" element={<DemoBuehnenshow />} />
               <Route path="/demo/close-up" element={<DemoCloseUp />} />
@@ -194,6 +199,8 @@ const App = () => (
               <Route path="/hochzeit" element={<Hochzeit />} />
               <Route path="/firmenfeiern" element={<Firmenfeiern />} />
               <Route path="/zauberer-weihnachtsfeier" element={<Weihnachtsfeier />} />
+    <Route path="/zauberer-sommerfest" element={<Sommerfest />} />
+    <Route path="/show-planer" element={<ShowPlaner />} />
               <Route path="/event-agenturen" element={<EventAgenturen />} />
               <Route path="/messe-magier" element={<MesseMagier />} />
               <Route path="/geburtstage" element={<Geburtstage />} />
@@ -216,7 +223,7 @@ const App = () => (
               <Route path="/datenschutz" element={<Datenschutz />} />
               <Route path="/impressum" element={<Impressum />} />
               <Route path="/agb" element={<AGB />} />
-              <Route path="/zauberer/:stadt" element={<StadtSeite />} />
+              <Route path="/zauberer/:stadt" element={<Stadt27 />} />
               <Route path="/zauberer-hochzeit/:stadt" element={<ServiceStadtSeite />} />
               <Route path="/zauberer-firmenfeier/:stadt" element={<ServiceStadtSeite />} />
               <Route path="/zauberer-magic-dinner/:stadt" element={<ServiceStadtSeite />} />

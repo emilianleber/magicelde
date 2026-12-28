@@ -1,0 +1,59 @@
+/* Handgeschriebene Ergänzungen zum Entwurfs-CSS (site.css wird erzeugt, diese Datei nicht). */
+
+/* Tailwind setzt Ränder, Listen, Bilder und Links global zurück. Der Entwurf rechnet mit den
+   Browser-Vorgaben; innerhalb der neuen Seiten gelten sie deshalb wieder. Alle Regeln des
+   Entwurfs sind spezifischer und gewinnen. */
+/* SVG, Bilder und Videos ausgenommen: revert würde auch ihre Attribute (fill, width, height) aufheben. */
+.s27 :where(:not(svg, svg *, img, video, iframe)) { all: revert; }
+.s27 :where(*, ::before, ::after) { box-sizing: border-box; }
+
+/* Handy-Menü */
+.s27 .mk { display: none; }
+@media (max-width: 900px) {
+  .s27 .mk { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: -6px; border: 0; border-radius: 999px; background: transparent; color: #111; cursor: pointer; }
+}
+.s27 .mm { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #111; color: #fff; padding: 10px clamp(20px, 4vw, 48px) 28px; overflow-y: auto; animation: mmauf .28s cubic-bezier(.23, 1, .32, 1) both; }
+.s27 .mm a { color: inherit; text-decoration: none; }
+.s27 .mm .ml { display: flex; align-items: center; min-height: 64px; font-size: clamp(2.2rem, 10vw, 3.4rem); }
+@keyframes mmauf { from { opacity: 0; transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .s27 .mm { animation: none; } }
+
+/* Formular: Meldungen */
+.s27 .fm { margin: 0; font-weight: 700; }
+.s27 button[disabled] { opacity: .6; cursor: default; }
+
+/* Kopf: aufklappbare Gruppen */
+.s27 .ng { position: relative; }
+.s27 .nk { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: #111; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color .18s ease; }
+.s27 .nk[aria-expanded="true"] { background: #111; color: #fff; }
+.s27 .nk[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) { .s27 .nk:hover { background: rgba(17, 17, 17, .08); } .s27 .nk[aria-expanded="true"]:hover { background: #111; } }
+.s27 .np { position: absolute; top: calc(100% + 8px); left: -8px; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: min(560px, 80vw); padding: 10px; border-radius: 18px; background: #111; color: #fff; transform-origin: 40px 0; animation: npauf .18s cubic-bezier(.23, 1, .32, 1) both; }
+/* Brücke über den Spalt, damit die Gruppe beim Hinüberfahren offen bleibt */
+.s27 .np::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.s27 .ne { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 11px; color: #fff; text-decoration: none; transition: background-color .15s ease; }
+.s27 .ne b { font-size: 17px; font-weight: 700; }
+.s27 .ne span { font-size: 14px; opacity: .68; }
+.s27 .ne[aria-current] b { color: #ffd23f; }
+@media (hover: hover) and (pointer: fine) { .s27 .ne:hover { background: rgba(255, 255, 255, .12); } }
+@keyframes npauf { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .s27 .np { animation: none; } }
+.s27 .nl .ne[aria-current] { text-decoration: none !important; }
+
+/* Magazin: Bild im Artikel-Link wächst beim Überfahren leicht. */
+.s27 .mz img { transition: transform .5s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .s27 .mz:hover img { transform: scale(1.03); }
+  .s27 .mz:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .s27 .mz img { transition: none; } }
+
+/* Rechtstexte: eine Lesespalte, keine Kästen. */
+.s27 .recht { max-width: 44rem; font-size: 1.06rem; line-height: 1.7; }
+.s27 .recht > div + div { margin-top: clamp(32px, 4vw, 48px); }
+.s27 .recht h2 { margin: 0 0 12px; font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.s27 .recht p { margin: 0; }
+.s27 .recht p + p, .s27 .recht ul + p, .s27 .recht p + ul { margin-top: 14px; }
+.s27 .recht ul { margin: 0; padding-left: 1.2em; }
+.s27 .recht li + li { margin-top: 6px; }
+.s27 .recht a { color: var(--f); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

@@ -47,9 +47,9 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
       eyebrow: "Hochzeitszauberer für deinen Tag",
       titlePrefix: "Zauberer für Hochzeit in",
       metaTitle:
-        "Hochzeitszauberer {stadt} — Emilian Leber",
+        "Hochzeitszauberer {stadt} | Emilian Leber",
       metaDescription:
-        "Hochzeitszauberer für {stadt}: Close-Up beim Sektempfang, Magie am Tisch, Show vor dem Tanz. 100+ Hochzeiten, 5,0★ bei Google. Jetzt anfragen.",
+        "Hochzeitszauberer für {stadt}: Close-up beim Sektempfang und eine Show für alle Gäste. Emilian Leber, 5,0 Sterne bei Google. Mit Erstgespräch am Telefon.",
     },
     intro:
       "Drei Akte über euren Tag: Sektempfang, Dinner, Show vor dem Tanz. Close-Up am Tisch und Bühne — einzeln oder als roter Faden über den ganzen Abend.",
@@ -106,9 +106,9 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
       eyebrow: "Firmenfeier-Zauberer · Premium-Entertainment",
       titlePrefix: "Zauberer für Firmenfeier in",
       metaTitle:
-        "Zauberer Firmenfeier {stadt} — Emilian Leber",
+        "Zauberer Firmenfeier {stadt} | Emilian Leber",
       metaDescription:
-        "Zauberer für Firmenfeier & Weihnachtsfeier in {stadt}: Close-Up beim Empfang, Comedy-Show als Höhepunkt. 200+ Events, 5,0★ bei Google.",
+        "Zauberer für Firmenfeier und Weihnachtsfeier in {stadt}: Close-up beim Empfang, Bühnenshow mit 15, 30 oder 45 Minuten. Emilian Leber, 5,0 Sterne bei Google.",
     },
     intro:
       "Vorstandsdinner, Kundenabend, Galaabend, Mitarbeiterfeier. Tonalität ans Unternehmen angepasst, Insider-Pointen aus dem Briefing, Magie-Bridges in der Moderation, Standing-Ovation-Finale.",
@@ -170,9 +170,9 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
       eyebrow: "Magic Dinner — Restaurant-Erlebnis mit Tisch-Magie",
       titlePrefix: "Magic Dinner in",
       metaTitle:
-        "Magic Dinner {stadt} — Zauberer Emilian Leber",
+        "Magic Dinner {stadt}: Menü und Zaubershow | Emilian Leber",
       metaDescription:
-        "Magic Dinner in {stadt}: Mehrgänge-Menü mit Zauberei am Tisch und Show zwischen den Gängen. Für Firmen & Privat. 5,0★ bei Google.",
+        "Magic Dinner bei {stadt}: Menü mit drei Gängen und Zaubershow mit Emilian Leber im Restaurant Wald & Wiese in Sinzing. Termine und Karten.",
     },
     intro:
       "Mehrgänge-Abend mit Magie zwischen den Gängen. Close-Up direkt am Tisch, Mentalmagie zwischen den Tafeln, alles eingebettet in den Service-Rhythmus. Mein Spezialgebiet seit 2023.",
@@ -222,17 +222,17 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
   },
   {
     slug: "close-up",
-    name: "Close-Up",
-    shortName: "Close-Up",
+    name: "Close-up",
+    shortName: "Close-up",
     routePrefix: "/zauberer-close-up",
     detailHref: "/close-up",
     hero: {
       eyebrow: "Close-Up Magie · direkt am Tisch und in deinen Händen",
       titlePrefix: "Close-Up Zauberer für",
       metaTitle:
-        "Close-Up Zauberer {stadt} — Emilian Leber",
+        "Close-up-Zauberer {stadt} | Emilian Leber",
       metaDescription:
-        "Close-Up Zauberer für {stadt}: Karten, Münzen & Mentaleffekte beim Empfang und am Tisch. Für Firmenfeier & Hochzeit. Jetzt anfragen.",
+        "Close-up-Zauberer für {stadt}: Zauberei direkt bei den Gästen, beim Empfang und an den Tischen. Für Firmenfeier und Hochzeit. Emilian Leber.",
     },
     intro:
       "Karten in eurer Hand, Münzen die wandern, ein Ring der durch den Tisch fällt. Walk-Around beim Empfang, Tisch-zu-Tisch beim Dinner — intim, persönlich, ohne Technik.",
@@ -294,9 +294,9 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
       eyebrow: "Bühnenshow · 15-60 Minuten durchkomponiert",
       titlePrefix: "Bühnen-Zauberer für",
       metaTitle:
-        "Zaubershow {stadt} — Comedy & Mentalmagie",
+        "Zaubershow {stadt}: 15, 30 oder 45 Minuten | Emilian Leber",
       metaDescription:
-        "Zaubershow für {stadt}: 15–60 Min Comedy und Mentalmagie für Firmenfeier, Gala & Weihnachtsfeier. Greatest-Talent-Finalist. Jetzt anfragen.",
+        "Zaubershow für {stadt}: Bühnenshow mit Zauberei, Mentalmagie und Humor für Firmenfeier, Gala und Weihnachtsfeier. Emilian Leber, Finalist bei Greatest Talent.",
     },
     intro:
       "15-60 Minuten durchkomponierte Bühnenshow — Hook, Aufbau, Peaks, Climax, Übergabe. Mentaleffekte, Comedy-Pointen, Standing-Ovation-Finale. Greatest-Talent-Finalist und Kreativpreisträger.",

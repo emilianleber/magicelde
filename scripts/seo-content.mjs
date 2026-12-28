@@ -43,21 +43,48 @@ const RESTAURANT_WALDWIESE = "https://restaurant-waldwiese.de"; // Magic-Dinner-
    ───────────────────────────────────────────────────────────── */
 
 async function loadTs(rel) {
-  const src = readFileSync(join(ROOT, rel), "utf-8");
+  // Bild-Importe (import x from "@/assets/…") gibt es im Build-Skript nicht:
+  // durch leere Konstanten ersetzen, es zählt hier nur der Text.
+  const src = readFileSync(join(ROOT, rel), "utf-8").replace(
+    /^import\s+(\w+)\s+from\s+["'][^"']+["'];?\s*$/gm,
+    'const $1 = "";'
+  );
   const { code } = await transform(src, { loader: "ts", format: "esm" });
   const url =
     "data:text/javascript;base64," + Buffer.from(code).toString("base64");
   return import(url);
 }
 
+/** Texte der Website 2027, von loadSeoData() gefüllt. */
+let TXT = null;
+
 export async function loadSeoData() {
-  const [st, sf, w, b, ev] = await Promise.all([
+  const [st, sf, w, b, ev, st27, fs, fm, fr, rf, vo] = await Promise.all([
     loadTs("src/data/staedte.ts"),
     loadTs("src/data/serviceFormats.ts"),
     loadTs("src/data/wissenTopics.ts"),
     loadTs("src/data/blogPosts.ts"),
     loadTs("src/data/events.ts"),
+    // Texte der Website 2027 (dritte Person, Sie, ohne Preise): dieselben
+    // Dateien, aus denen die sichtbaren Seiten gebaut werden.
+    loadTs("src/data/staedte27.ts"),
+    loadTs("src/s27/daten/formatStadt.ts"),
+    loadTs("src/s27/daten/formate.ts"),
+    loadTs("src/s27/daten/fragen.ts"),
+    loadTs("src/s27/daten/referenzen.ts"),
+    loadTs("src/s27/daten/vorab.ts"),
   ]);
+  TXT = {
+    stadt: st27.stadtTexte,
+    formatStadt: fs.FORMAT_STADT,
+    formate: { "/messe-magier": fm.MESSE, "/moderation": fm.MODERATION, "/comedy-zauberei": fm.COMEDY },
+    fragen: fr.FRAGEN,
+    faelle: rf.FAELLE,
+    weitere: rf.WEITERE,
+    vorab: vo.VORAB,
+    bio: vo.BIO,
+    allgemein: vo.ALLGEMEINE_FRAGEN,
+  };
   const cities = st.staedte;
   const formats = sf.SERVICE_FORMATS;
   const wissen = w.wissenTopics;
@@ -157,6 +184,19 @@ function faqSection(faqs) {
   return { html, schema: faqPageSchema(faqs) };
 }
 
+/** FAQ-Seite: Fragen in Gruppen (H2 je Gruppe), ein gemeinsames Schema. */
+function faqGruppen(gruppen) {
+  const html = gruppen
+    .map(
+      (g) =>
+        `<section><h2 style="${S.h2}">${esc(g.titel)}</h2>${g.fragen
+          .map((f) => `${h3(f.q)}${p(f.a)}`)
+          .join("")}</section>`
+    )
+    .join("");
+  return { html, schema: faqPageSchema(gruppen.flatMap((g) => g.fragen)) };
+}
+
 /* ─────────────────────────────────────────────────────────────
    JSON-LD-Builder (spiegelt src/lib/schemaHelpers.ts)
    ───────────────────────────────────────────────────────────── */
@@ -176,7 +216,7 @@ function personSchema() {
     name: "Emilian Leber",
     jobTitle: "Zauberkünstler · Mentalmagier · Magic-Dinner-Spezialist",
     description:
-      "Zauberer und Mentalist aus Regensburg — über 200 Events seit 2016, Greatest-Talent-Finalist, TV-Auftritt im TVA.",
+      "Zauberkünstler aus Regensburg. Seit 2016 über 200 Auftritte, Finalist bei Greatest Talent und Talents of Magic, TV-Auftritt im TVA.",
     url: SITE_URL,
     image: `${SITE_URL}/og-image.jpg`,
     worksFor: { "@id": BUSINESS_ID },
@@ -188,7 +228,7 @@ function personSchema() {
     knowsAbout: [
       "Zauberkunst",
       "Mentalmagie",
-      "Close-Up-Zauberei",
+      "Close-up-Zauberei",
       "Tischzauberei",
       "Bühnenzauberei",
       "Magic Dinner",
@@ -226,7 +266,7 @@ function localBusinessSchema(areaServed) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": BUSINESS_ID,
-    name: "Emilian Leber — Zauberer & Mentalist",
+    name: "Emilian Leber, Zauberer und Mentalist",
     url: SITE_URL,
     image: `${SITE_URL}/og-image.jpg`,
     logo: `${SITE_URL}/og-image.jpg`,
@@ -255,7 +295,7 @@ function webSiteSchema() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: SITE_URL,
-    name: "Emilian Leber — Zauberer & Mentalist",
+    name: "Emilian Leber, Zauberer und Mentalist",
     publisher: { "@id": BUSINESS_ID },
     inLanguage: "de-DE",
   };
@@ -351,7 +391,7 @@ function eventSchema(e) {
     },
     performer: { "@type": "Person", "@id": PERSON_ID, name: "Emilian Leber", url: SITE_URL },
     organizer: [
-      { "@type": "Organization", name: "magicEL — Emilian Leber", url: SITE_URL },
+      { "@type": "Organization", name: "magicEL, Emilian Leber", url: SITE_URL },
       { "@type": "Restaurant", name: e.venue.name, url: e.venue.url },
     ],
     offers: {
@@ -411,349 +451,106 @@ function schemasToHtml(schemas) {
 
 const FORMAT_LINKS = [
   ["/buehnenshow", "Bühnenshow"],
-  ["/close-up", "Close-Up Magie"],
+  ["/close-up", "Close-up"],
   ["/magic-dinner", "Magic Dinner"],
 ];
 const OCCASION_LINKS = [
   ["/hochzeit", "Hochzeit"],
   ["/firmenfeiern", "Firmenfeier"],
   ["/zauberer-weihnachtsfeier", "Weihnachtsfeier"],
-  ["/geburtstage", "Geburtstag & Jubiläum"],
+  ["/geburtstage", "Geburtstag und Jubiläum"],
 ];
 const TRUST_LINKS = [
   ["/referenzen", "Referenzen"],
-  ["/ueber-mich", "Über mich"],
+  ["/ueber-mich", "Über Emilian Leber"],
   ["/faq", "FAQ"],
-  ["/kontakt", "Kontakt & Anfrage"],
+  ["/kontakt", "Kontakt und Anfrage"],
 ];
 
-const BIO_TEXT =
-  "Emilian Leber ist seit 2016 als Zauberkünstler und Mentalist aus Regensburg in ganz Bayern im Einsatz — über zweihundert Events, Finalist bei Greatest Talent und Talents of Magic, 5,0 Sterne bei 16 Google-Rezensionen und 4,97 von 5 auf ProvenExpert. Ob Bühnenshow, Close-Up am Tisch oder Magic Dinner im Restaurant: jedes Format wird auf den Anlass und die Gäste abgestimmt.";
-const bioSection = () => h2("Über Emilian Leber") + p(BIO_TEXT);
-
-const GENERIC_FAQ = [
-  {
-    q: "Was kostet es, einen Zauberer zu buchen?",
-    a: "Der Preis hängt vom Format (Close-Up, Bühnenshow oder Magic Dinner), der Dauer und der Anfahrt ab. Close-Up beim Empfang startet im mittleren dreistelligen Bereich, ein abendfüllendes Programm liegt darüber. Du bekommst nach einem kurzen Briefing ein konkretes, unverbindliches Angebot.",
-  },
-  {
-    q: "Für welche Anlässe eignet sich ein Zauberer?",
-    a: "Hochzeiten, Firmenfeiern, runde Geburtstage, Jubiläen, Galas, Messen und private Feiern. Für jeden Anlass gibt es das passende Format — Close-Up am Tisch, eine Bühnenshow für alle gleichzeitig oder ein Magic Dinner über den ganzen Abend.",
-  },
-  {
-    q: "In welchem Umkreis bist du buchbar?",
-    a: "Ich komme aus Regensburg und bin in ganz Bayern buchbar — von Regensburg selbst über Landshut, Ingolstadt und Nürnberg bis München und Würzburg. Die Anfahrt wird nach Entfernung berechnet und im Angebot transparent ausgewiesen, eine eventuelle Übernachtung ebenso.",
-  },
-];
+const bioSection = () => h2("Über Emilian Leber") + p(TXT.bio);
 
 /* ─────────────────────────────────────────────────────────────
-   Statische Seiten (außer Format-Detail & Home)
+   Statische Seiten: Texte aus den Datendateien der Website 2027
    ───────────────────────────────────────────────────────────── */
 
-const STATIC_CONTENT = {
-  "/zauberer-weihnachtsfeier": {
-    h1: "Zauberer für eure Weihnachtsfeier",
-    lead: "Der Abend, der das Jahr im Team rund ausklingen lässt: Close-Up beim Glühwein-Empfang, Magie zwischen den Gängen und eine Comedy-Show als Höhepunkt. Zauberer aus Regensburg für Weihnachtsfeiern in ganz Bayern — Pakete ab 395 €.",
-    sections: [
-      {
-        h2: "So läuft die Weihnachtsfeier mit Zauberer ab",
-        bullets: [
-          "Empfang: Walk-Around-Magie von Gruppe zu Gruppe — der Eisbrecher zwischen Abteilungen",
-          "Dinner: Close-Up von Tisch zu Tisch zwischen den Gängen, ohne den Service zu stören",
-          "Höhepunkt: 20–30 Minuten Comedy- und Mentalmagie-Show für alle gleichzeitig",
-        ],
-      },
-      {
-        h2: "Welches Format passt?",
-        body: "Beim Team-Essen mit 20 bis 50 Kollegen passt Close-Up am Tisch. Ab etwa 50 Gästen lohnt sich die Kombination aus Empfang und Bühnenshow. Für Restaurant-Feiern gibt es das Magic Dinner, durchkomponiert über das ganze Weihnachtsmenü.",
-      },
-      {
-        h2: "Rechtzeitig buchen",
-        body: "Für Weihnachtsfeiern am besten 8–12 Wochen Vorlauf einplanen — die Freitage und Samstage im Dezember sind zuerst vergeben. Anfrage mit Datum, Ort und Gästezahl genügt, das Angebot kommt innerhalb von 24 Stunden.",
-      },
-      {
-        h2: "Einsatzgebiet: Regensburg und ganz Bayern",
-        body: "Zuhause in Regensburg, unterwegs für Weihnachtsfeiern in München, Nürnberg, Ingolstadt, Landshut, Straubing, Passau, Deggendorf, Amberg, Weiden, Augsburg, Erlangen, Freising und Bamberg. Die Anfahrt steht transparent im Angebot.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Was kostet ein Zauberer für die Weihnachtsfeier?",
-        a: "Pakete starten ab 395 €. Der genaue Preis hängt von Format, Dauer und Anfahrt ab. Nach einer kurzen Anfrage kommt innerhalb von 24 Stunden ein verbindliches Angebot ohne versteckte Kosten.",
-      },
-      {
-        q: "Wie früh sollten wir für die Weihnachtsfeier buchen?",
-        a: "Am besten 8–12 Wochen vorher. Die Freitage und Samstage im Dezember sind zuerst vergeben; kurzfristige Anfragen klappen trotzdem oft, wenn der Termin frei ist.",
-      },
-      {
-        q: "Kommt der Zauberer auch außerhalb von Regensburg?",
-        a: "Ja — in ganz Bayern, zum Beispiel München, Nürnberg, Ingolstadt, Landshut, Passau, Straubing, Amberg und Weiden. Die Anfahrt steht transparent im Angebot.",
-      },
-    ],
-    schema: {
-      service: {
-        name: "Zauberer für Weihnachtsfeiern",
-        serviceType: "Event-Entertainment",
-      },
-    },
-  },
-  "/geburtstage": {
-    h1: "Zauberer für Geburtstag & Jubiläum",
-    lead: "Ein runder Geburtstag oder ein Jubiläum lebt von Momenten, über die am nächsten Tag noch geredet wird. Als Zauberkünstler aus Bayern bringe ich Close-Up-Magie an die Tische und eine Comedy-Bühnenshow zwischen die Reden — abgestimmt auf eure Familie und euren Anlass.",
-    sections: [
-      {
-        h2: "Vom 30er bis zur Goldenen Hochzeit",
-        body: "Über 80 Geburtstage und Jubiläen habe ich begleitet — vom ausgelassenen 30er bis zur Goldenen Hochzeit. Anekdoten aus der Familie fließen in die Routinen ein, Tisch-zu-Tisch beim Essen oder eine kleine Bühnenshow zwischen den Reden. Ab etwa fünfzig Gästen entfaltet die Kombination aus Tisch und Bühne ihre volle Wirkung.",
-      },
-      {
-        h2: "Drei Formate, ein Abend",
-        bullets: [
-          "Close-Up direkt am Tisch — Karten, Münzen, Mentaleffekte in den Händen der Gäste",
-          "Comedy-Bühnenshow als Höhepunkt zwischen den Programmpunkten",
-          "Magic Dinner für ausgewählte Restaurant-Feiern",
-        ],
-      },
-    ],
-    faqs: GENERIC_FAQ,
-    schema: {
-      service: {
-        name: "Zauberer für Geburtstage & Jubiläen",
-        serviceType: "Event-Entertainment",
-      },
-    },
-  },
-  "/comedy-zauberei": {
-    h1: "Comedy-Zauberei — wenn Magie auf Pointe trifft",
-    lead: "Comedy ist für mich keine Beilage zur Zauberei, sondern Bestandteil jeder Routine. Spannung, Pause, Pointe, Verblüffung — alle vier in 90 Sekunden, am selben Tisch.",
-    sections: [
-      {
-        h2: "Lachen und Staunen gleichzeitig",
-        body: "Ich bin Zauberkünstler mit Stand-Up-Hintergrund. Erfolg messe ich in Lachern pro Minute genauso wie in Atemzügen, die kurz aussetzen — im Schnitt 17 Lacher in 20 Minuten Bühnenshow. Ob Bühne, Tisch oder Magic Dinner: Beides gleichzeitig zu erzeugen, das ist das Format.",
-      },
-      {
-        h2: "Wo Comedy-Zauberei passt",
-        body: "Auf Firmenfeiern und Galas lockert Comedy-Magie auch steife Runden auf, bei Hochzeiten verbindet sie Gäste, die sich noch nicht kennen. Die Tonalität stimme ich vorher ab — vom feinen Vorstandsdinner bis zur ausgelassenen Sommerfeier.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-    schema: {
-      service: { name: "Comedy-Zauberei", serviceType: "Comedy-Magic-Show" },
-    },
-  },
-  "/moderation": {
-    h1: "Moderator & Zauberer für euer Event",
-    lead: "Als Moderator mit magischen Inserts halte ich euren Abend zusammen — Übergänge zwischen Reden, Awards und Pausen werden zu kleinen Momenten statt zu Leerlauf.",
-    sections: [
-      {
-        h2: "Moderation mit Magie als Klammer",
-        body: "Statt trockener Ansagen verbinde ich Programmpunkte mit kurzen Magie-Bridges: ein Mentaleffekt vor der Preisverleihung, eine Karten-Pointe nach der Rede. Das hält die Aufmerksamkeit hoch und gibt dem Abend einen roten Faden.",
-      },
-      {
-        h2: "Für Galas, Preisverleihungen und Firmenabende",
-        body: "Ich übernehme die Anmoderation, halte den Zeitplan und sorge für Energie zwischen den Höhepunkten. Auf Wunsch kombiniert mit einer abschließenden Bühnenshow als Finale.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-    schema: {
-      service: { name: "Event-Moderation mit Zauberei", serviceType: "Moderation" },
-    },
-  },
-  "/event-agenturen": {
-    h1: "Zauberer für Event-Agenturen",
-    lead: "Verlässlicher Premium-Act für eure Kundenevents: Pressekit, Tech-Rider und kurze Reaktionszeiten inklusive. Über 100 Firmenevents, deutschlandweit buchbar.",
-    sections: [
-      {
-        h2: "White-Label und planbar",
-        body: "Ihr bekommt einen Showact, der sich nahtlos in eure Regie einfügt — mit fertigem Tech-Rider, klaren Slot-Zeiten und professionellem Auftreten vor euren Kunden. Bei Bedarf trete ich neutral unter eurem Branding auf.",
-      },
-      {
-        h2: "Formate für jeden Programmpunkt",
-        bullets: [
-          "Walk-Around / Close-Up als Eisbrecher beim Empfang",
-          "Bühnenshow von 15 bis 60 Minuten als Höhepunkt",
-          "Magic Dinner und Moderation für mehrteilige Abende",
-        ],
-      },
-    ],
-    faqs: GENERIC_FAQ,
-    schema: {
-      service: {
-        name: "Zauberer für Event-Agenturen",
-        serviceType: "Künstlervermittlung / Showact",
-      },
-    },
-  },
-  "/messe-magier": {
-    h1: "Messe-Magier — Standmagie & Lead-Magnet",
-    lead: "Standmagie, die Besucher anzieht und Gespräche eröffnet: branded Routinen, professioneller Auftritt und ein messbarer Lead-Effekt direkt an eurem Messestand.",
-    sections: [
-      {
-        h2: "Mehr Standbesucher, bessere Gespräche",
-        body: "Am Messestand sorge ich für den entscheidenden Moment des Anhaltens. Eine kurze Close-Up-Routine zieht eine Traube an, danach übergebe ich elegant ins Verkaufsgespräch. Eure Produktbotschaft baue ich auf Wunsch in die Effekte ein.",
-      },
-      {
-        h2: "Branded und vorbereitet",
-        body: "Routinen mit eurem Produkt oder Claim, abgestimmt aufs Briefing. So bleibt nicht nur der Trick in Erinnerung, sondern eure Marke.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-    schema: {
-      service: { name: "Messe-Magier / Standmagie", serviceType: "Messe-Entertainment" },
-    },
-  },
-  "/referenzen": {
-    h1: "Referenzen & Kundenstimmen",
-    lead: "Vom Vorstandsdinner über den Galaabend bis zur Hochzeit: eine Auswahl der Unternehmen, Veranstalter und Locations aus über zweihundert Engagements — mit 5,0 Sternen bei 16 Google-Rezensionen.",
-    sections: [
-      {
-        h2: "Wer mich gebucht hat",
-        body: "Zu meinen Kunden zählen unter anderem die Versicherungskammer Bayern, STRABAG, XXXLutz, Sixt, Sparkasse, Schneider Weisse, HEIM & HAUS, die Stadt Regensburg und die Stadt Deggendorf sowie das Turmtheater Regensburg. Jede Referenz steht für einen anderen Anlass — Firmenfeier, Gala, Stadtfest oder Hochzeit.",
-      },
-      {
-        h2: "Echte Bewertungen",
-        body: "Auf Google stehen 5,0 Sterne bei 16 Rezensionen, auf ProvenExpert 4,97 von 5 bei 7 Bewertungen. Die Rezensionen stammen unter anderem von Hochzeitsplanerinnen, einer Eventagentur und Gastgebern privater Feiern.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
-  "/ueber-mich": {
-    h1: "Über Emilian Leber — Zauberer aus Regensburg",
-    lead: "Ich bin Emilian Leber, Zauberkünstler und Mentalist aus Regensburg. Aufgewachsen am Pass eines bayerischen Gasthauses, kenne ich Service-Takt und Abendregie aus erster Hand — und baue Magie genau dort ein, wo sie wirklich wirkt.",
-    sections: [
-      {
-        h2: "Werdegang",
-        body: "Seit 2016 stehe ich bundesweit auf der Bühne, am Tisch und im Restaurant — über zweihundert Events in zehn Jahren. Mein Spezialgebiet ist seit 2023 das Magic Dinner: ein durchkomponierter Restaurant-Abend mit Close-Up-Magie zwischen den Gängen.",
-      },
-      {
-        h2: "Auszeichnungen & TV",
-        bullets: [
-          "Greatest Talent 2023 — Finalist (TV)",
-          "Talents of Magic 2024 — Finalist + Kreativpreis",
-          "Deutsche Jugendmeisterschaft Magie 2024 — Top 30",
-          "TV-Auftritt im TVA, 2025",
-        ],
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
-  "/kontakt": {
-    h1: "Kontakt & unverbindliche Anfrage",
-    lead: "Du planst ein Event und überlegst, ob ein Zauberer dazupasst? Schreib mir kurz Anlass, Datum und ungefähre Gästezahl — ich melde mich in der Regel innerhalb von 24 Stunden mit einem konkreten Vorschlag.",
-    sections: [
-      {
-        h2: "So erreichst du mich",
-        body: "Am schnellsten per E-Mail an el@magicel.de oder über das Anfrageformular auf der Buchungsseite. Die Erstberatung ist kostenlos und unverbindlich — wir klären gemeinsam, welches Format zu deinem Abend passt.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
-  "/buchung": {
-    h1: "Zauberer buchen — Emilian Leber anfragen",
-    lead: "Zauberer buchen leicht gemacht: Anlass, Datum und Gästezahl angeben, Format wählen — den Rest klären wir gemeinsam. Die Anfrage ist kostenlos und unverbindlich, die Antwort kommt meist innerhalb von 24 Stunden.",
-    sections: [
-      {
-        h2: "Was du für die Anfrage brauchst",
-        bullets: [
-          "Anlass (Hochzeit, Firmenfeier, Geburtstag, Messe …)",
-          "Datum und ungefähre Uhrzeit",
-          "Ungefähre Gästezahl und Ort",
-          "Wunschformat: Close-Up, Bühnenshow oder Magic Dinner",
-        ],
-      },
-      {
-        h2: "Wie es weitergeht",
-        body: "Nach deiner Anfrage stimmen wir das Format ab, ich erstelle ein transparentes Angebot inklusive Anfahrt. Erst danach entscheidest du — ohne Verpflichtung.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
-  "/faq": {
-    h1: "Häufige Fragen zum Zauberer buchen",
-    lead: "Die wichtigsten Antworten rund um Buchung, Preise, Ablauf und Formate — von Close-Up über Bühnenshow bis Magic Dinner.",
-    sections: [],
-    faqs: [
-      ...GENERIC_FAQ,
-      {
-        q: "Wie früh sollte ich buchen?",
-        a: "Für Wochenend- und Q4-Termine (Weihnachtsfeiern) empfehle ich 6 bis 12 Wochen Vorlauf. Kurzfristige Anfragen sind bei freiem Slot aber jederzeit möglich.",
-      },
-      {
-        q: "Welche Technik wird benötigt?",
-        a: "Close-Up braucht gar keine Technik. Für die Bühnenshow genügen ein Mikrofon (Headset oder Handsender) und ein Bühnenlicht; Soundeinspieler sind optional.",
-      },
-      {
-        q: "Bietest du die Show auch auf Englisch an?",
-        a: "Ja, auf Anfrage komplett auf Englisch oder zweisprachig — empfohlen bei internationalen Gästen.",
-      },
-    ],
-  },
-  "/presse": {
-    h1: "Presse & Downloads",
-    lead: "Pressematerial von Emilian Leber: Fotos, Texte und Eckdaten für Medien und Veranstalter. Professioneller Zauberkünstler aus Regensburg, bekannt aus Greatest Talent, Talents of Magic und dem TVA.",
-    sections: [
-      {
-        h2: "Für Redaktionen und Veranstalter",
-        body: "Auf Anfrage stelle ich hochauflösende Pressefotos, eine Kurzvita und ein Showreel bereit. Für Ankündigungen findest du Eckdaten zu Auszeichnungen, Formaten und Referenzkunden gebündelt.",
-      },
-      {
-        h2: "Eckdaten auf einen Blick",
-        bullets: [
-          "Name: Emilian Leber — Zauberkünstler & Mentalist aus Regensburg",
-          "Aktiv seit 2016, über zweihundert Events deutschlandweit",
-          "Auszeichnungen: Greatest Talent (Finalist), Talents of Magic (Finalist + Kreativpreis), TV-Auftritt im TVA",
-          "Formate: Bühnenshow, Close-Up, Magic Dinner, Comedy-Zauberei, Moderation",
-          "Bewertung: 5,0 Sterne bei 16 Google-Rezensionen und 4,97 von 5 auf ProvenExpert",
-        ],
-      },
-      {
-        h2: "Kontakt für Medienanfragen",
-        body: "Medienvertreter und Veranstalter erreichen mich direkt per E-Mail an el@magicel.de. Interview-Anfragen, Foto-Freigaben und Auftritts-Termine beantworte ich in der Regel innerhalb eines Werktags.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
-  "/blog": {
-    h1: "Magazin — Wissen rund um Zauberkunst & Events",
-    lead: "Artikel aus über zehn Jahren Erfahrung: wie man einen Hochzeitszauberer auswählt, was ein Magic Dinner ausmacht, wie Firmenfeier-Magie funktioniert und worauf es bei der Bühnenshow ankommt.",
-    sections: [
-      {
-        h2: "Worüber ich schreibe",
-        body: "Das Magazin bündelt praktische Leitfäden und Hintergründe zu allen Formaten — Close-Up, Bühnenshow und Magic Dinner — sowie zu Anlässen wie Hochzeit, Firmenfeier und Geburtstag. Jeder Artikel basiert auf echten Engagements.",
-      },
-    ],
-    faqs: GENERIC_FAQ,
-  },
+const SERVICE_NAMEN = {
+  "/messe-magier": { name: "Zauberer für Messen", serviceType: "Messe-Entertainment" },
+  "/moderation": { name: "Moderation mit Zauberei", serviceType: "Moderation" },
+  "/comedy-zauberei": { name: "Comedy-Zauberei", serviceType: "Comedy-Zaubershow" },
+};
+const FORMAT_H1 = {
+  "/messe-magier": "Zauberer für Messen: Close-up am Messestand",
+  "/moderation": "Moderator und Zauberer für Veranstaltungen",
+  "/comedy-zauberei": "Comedy-Zauberei: Bühnenshow mit Emilian Leber",
+};
+
+/** Rechtstexte: nur ein neutraler Hinweis, der Wortlaut steht auf der Seite. */
+const RECHT = {
   "/datenschutz": {
     h1: "Datenschutzerklärung",
-    lead: "Datenschutzerklärung von Emilian Leber — Zauberer & Showkünstler aus Regensburg. Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
-    sections: [
-      {
-        h2: "Verantwortlicher",
-        body: "Verantwortlich für die Datenverarbeitung auf dieser Website ist Emilian Leber, Regensburg. Bei Fragen zum Datenschutz erreichst du mich unter el@magicel.de.",
-      },
-    ],
+    lead: "Datenschutzerklärung von Emilian Leber, Zauberkünstler aus Regensburg: Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
+    sections: [{ h2: "Verantwortlicher", body: "Verantwortlich für die Datenverarbeitung auf dieser Website ist Emilian Leber, Reichsstiftstraße 18, 93055 Regensburg. Fragen zum Datenschutz beantwortet er per E-Mail an el@magicel.de." }],
   },
   "/impressum": {
     h1: "Impressum",
-    lead: "Impressum und rechtliche Angaben von Emilian Leber — Zauberer & Showkünstler aus Regensburg, Bayern.",
-    sections: [
-      {
-        h2: "Angaben gemäß § 5 TMG",
-        body: "Emilian Leber, Zauberkünstler, Regensburg. Kontakt: el@magicel.de. Vollständige Angaben findest du auf der gerenderten Impressums-Seite.",
-      },
-    ],
+    lead: "Impressum und rechtliche Angaben von Emilian Leber, Zauberkünstler aus Regensburg.",
+    sections: [{ h2: "Angaben gemäß § 5 TMG", body: "Emilian Leber, MagicEL Entertainment, Reichsstiftstraße 18, 93055 Regensburg. Kontakt: el@magicel.de. Kleinunternehmer im Sinne von § 19 UStG." }],
   },
   "/agb": {
     h1: "Allgemeine Geschäftsbedingungen",
-    lead: "Allgemeine Geschäftsbedingungen von Emilian Leber — Zauberer & Showkünstler. Regelungen zu Buchung, Leistungen, Stornierung und Zahlung.",
-    sections: [
-      {
-        h2: "Geltungsbereich",
-        body: "Diese AGB gelten für alle Buchungen von Showleistungen bei Emilian Leber. Details zu Ablauf, Stornofristen und Zahlungsbedingungen findest du auf der gerenderten Seite.",
-      },
-    ],
+    lead: "Allgemeine Geschäftsbedingungen von Emilian Leber für Auftritte, Shows und Moderationen: Vertragsschluss, Leistung, Zahlung und Stornierung.",
+    sections: [{ h2: "Geltungsbereich", body: "Die Bedingungen gelten für alle Verträge zwischen Emilian Leber und seinen Auftraggebern über künstlerische Leistungen. Der vollständige Wortlaut steht auf dieser Seite." }],
   },
 };
+
+/** Liefert { h1, lead, sections, faqs, service } für einen statischen Pfad. */
+function staticContent(path) {
+  if (TXT.vorab[path]) return TXT.vorab[path];
+  if (RECHT[path]) return RECHT[path];
+
+  const f = TXT.formate[path];
+  if (f) {
+    return {
+      h1: FORMAT_H1[path],
+      lead: f.heldText,
+      sections: [
+        ...f.kurz.map((body, i) => ({ h2: i === 0 ? f.kurzTitel : undefined, body })),
+        { h2: f.nutzenTitel, bullets: f.nutzen.map((n) => `${n.t}: ${n.text}`) },
+        { h2: f.ablaufTitel, bullets: f.ablauf.map((a) => `${a.t}: ${a.text}`) },
+        { h2: f.passtTitel, bullets: f.passt },
+      ],
+      faqs: f.fragen,
+      service: SERVICE_NAMEN[path],
+    };
+  }
+
+  if (path === "/faq") {
+    return {
+      h1: "Häufige Fragen: Zauberer buchen",
+      lead: "Antworten auf die Fragen, die vor einer Buchung von Emilian Leber am häufigsten gestellt werden: Ablauf, Formate, Technik und Kosten.",
+      sections: [],
+      gruppen: TXT.fragen,
+      faqs: TXT.fragen.flatMap((g) => g.fragen),
+    };
+  }
+
+  if (path === "/referenzen") {
+    return {
+      h1: "Referenzen von Emilian Leber: Firmen, Städte und Veranstalter",
+      lead: "Eine Auswahl der Unternehmen, Städte und Veranstalter, für die Emilian Leber gezaubert hat, mit Anlass, Format und Stimmen aus Google-Rezensionen.",
+      sections: [
+        ...TXT.faelle.map((r) => ({
+          h2: `${r.name}: ${r.zeile}`,
+          body: [r.format ? `Format: ${r.format}.` : "", r.ort ? `Ort: ${r.ort}, ${r.jahr}.` : "", r.text].filter(Boolean).join(" "),
+          quote: r.zitat ? { text: r.zitat, von: r.zitatVon } : null,
+        })),
+        { h2: "Weitere Auftraggeber", bullets: TXT.weitere.map((r) => `${r.name}: ${r.zeile}`) },
+      ],
+      faqs: [],
+    };
+  }
+  return null;
+}
 
 /* ─────────────────────────────────────────────────────────────
    Render-Bausteine
@@ -766,6 +563,10 @@ function renderSections(sections) {
       if (s.h2) out += h2(s.h2);
       if (s.body) out += p(s.body);
       if (s.bullets) out += ul(s.bullets);
+      if (s.quote)
+        out += `<blockquote style="${S.quote}">${esc(s.quote.text)}${
+          s.quote.von ? ` (${esc(s.quote.von)})` : ""
+        }</blockquote>`;
       return out;
     })
     .join("");
@@ -792,97 +593,45 @@ function assemble({ inner, schemas }) {
    ───────────────────────────────────────────────────────────── */
 
 function renderHome() {
-  const faqs = [
-    GENERIC_FAQ[0],
-    {
-      q: "Welche Formate bietet Emilian Leber an?",
-      a: "Drei Hauptformate: eine Bühnenshow für alle gleichzeitig, Close-Up-Magie direkt am Tisch und in den Händen der Gäste, sowie das Magic Dinner als durchkomponierter Restaurant-Abend. Einzeln oder kombiniert.",
-    },
-    GENERIC_FAQ[2],
-  ];
-  const { html: faqHtml, schema: faqSchema } = faqSection(faqs);
+  const c = TXT.vorab["/"];
+  const { html: faqHtml, schema: faqSchema } = faqSection(c.faqs.length ? c.faqs : TXT.allgemein);
   const inner = [
-    `<h1 style="${S.h1}">Zauberer für Hochzeit, Firmenfeier & Magic Dinner — Emilian Leber</h1>`,
-    `<p style="${S.lead}">Emilian Leber ist Zauberkünstler und Mentalist aus Regensburg. Seit 2016 bundesweit auf der Bühne, am Tisch und im Restaurant — über zweihundert Events, 5,0 Sterne bei 16 Google-Rezensionen.</p>`,
-    h2("Drei Formate, ein Künstler"),
-    `<p style="${S.p}">Magie, die sich in euren Abend einfügt: eine ${ilink(
-      "/buehnenshow",
-      "Bühnenshow"
-    )} für alle gleichzeitig, ${ilink(
-      "/close-up",
-      "Close-Up"
-    )} direkt am Tisch und in den Händen eurer Gäste, oder das ${ilink(
-      "/magic-dinner",
-      "Magic Dinner"
-    )} als durchkomponierter Abend mit Walk-Around, Tisch-zu-Tisch und Bühnenfinale. Comedy gehört dazu — Lacher und Staunen passieren am selben Tisch.</p>`,
-    h2("Für jeden Anlass das passende Format"),
-    `<p style="${S.p}">Ob ${ilink("/hochzeit", "Hochzeit")}, ${ilink(
-      "/firmenfeiern",
-      "Firmenfeier"
-    )}, ${ilink(
-      "/geburtstage",
-      "runder Geburtstag"
-    )} oder Messe: Jeder Anlass hat seine eigene Dramaturgie. Aufgewachsen am Pass eines bayerischen Gasthauses, kenne ich Service-Takt und Abendregie aus erster Hand.</p>`,
-    h2("Bekannt aus TV & Wettbewerb"),
-    `<p style="${S.p}">Greatest-Talent-Finalist 2023, Talents-of-Magic-Finalist mit Kreativpreis 2024, Top 30 der Deutschen Jugendmeisterschaft Magie und ein TV-Auftritt im TVA 2025. Zu den Kunden zählen Versicherungskammer Bayern, STRABAG, XXXLutz, Sixt und die Stadt Regensburg — mehr unter ${ilink(
-      "/referenzen",
-      "Referenzen"
-    )}.</p>`,
+    `<h1 style="${S.h1}">${esc(c.h1)}</h1>`,
+    `<p style="${S.lead}">${esc(c.lead)}</p>`,
+    renderSections(c.sections),
     bioSection(),
     faqHtml,
-    internalLinksBlock([
-      ...FORMAT_LINKS,
-      ...OCCASION_LINKS,
-      ...TRUST_LINKS,
-    ]),
+    internalLinksBlock([...FORMAT_LINKS, ...OCCASION_LINKS, ...TRUST_LINKS]),
     externalLinksBlock(),
   ].join("");
   return assemble({
     inner,
-    schemas: [
-      personSchema(),
-      localBusinessSchema(),
-      webSiteSchema(),
-      faqSchema,
-    ],
+    schemas: [personSchema(), localBusinessSchema(), webSiteSchema(), faqSchema],
   });
 }
 
-const DETAIL_H1 = {
-  hochzeit: "Hochzeitszauberer — Emilian Leber",
-  firmenfeier: "Zauberer für Firmenfeiern — Emilian Leber",
-  "magic-dinner": "Magic Dinner — Close-Up am Tisch",
-  buehnenshow: "Bühnenshow & Zaubershow — Emilian Leber",
-  "close-up": "Close-Up Magie — Tischzauberei",
-};
-
 function renderServiceDetail(format, path, upcoming = []) {
   const url = `${SITE_URL}${path}`;
+  const c = TXT.vorab[path];
   const nextDinner = format.slug === "magic-dinner" ? upcoming[0] : null;
-  const { html: faqHtml, schema: faqSchema } = faqSection(format.faqGlobal);
-  const ablaufHtml = (format.ablauf || [])
-    .map((s) => `${h3(s.title)}${p(s.body)}`)
-    .join("");
+  const { html: faqHtml, schema: faqSchema } = faqSection(c.faqs);
   const otherFormats = FORMAT_LINKS.filter(([href]) => href !== format.detailHref);
   const inner = [
-    `<h1 style="${S.h1}">${esc(DETAIL_H1[format.slug] || format.name)}</h1>`,
-    `<p style="${S.lead}">${esc(format.intro)}</p>`,
+    `<h1 style="${S.h1}">${esc(c.h1)}</h1>`,
+    `<p style="${S.lead}">${esc(c.lead)}</p>`,
     nextDinner
       ? h2(`Nächster öffentlicher Termin: ${nextDinner.weekdayShort}`) +
         p(nextDinner.summary) +
-        `<p style="${S.p}">${ilink(nextDinner.path, "Alle Infos zum Magic Dinner")} &middot; ${xlink(nextDinner.ticketUrl, `Tickets bei ${nextDinner.ticketProvider}`)}</p>`
+        `<p style="${S.p}">${ilink(nextDinner.path, "Alles zum Abend")} &middot; ${xlink(nextDinner.ticketUrl, `Tickets bei ${nextDinner.ticketProvider}`)}</p>`
       : "",
-    h2("Ablauf"),
-    ablaufHtml,
-    h2("Das macht das Format aus"),
-    ul(format.highlights || []),
+    renderSections(c.sections),
     bioSection(),
     faqHtml,
     internalLinksBlock([
       ...otherFormats,
       ...OCCASION_LINKS,
       ["/referenzen", "Referenzen"],
-      ["/kontakt", "Kontakt & Anfrage"],
+      ["/kontakt", "Kontakt und Anfrage"],
     ]),
     externalLinksBlock(
       format.slug === "magic-dinner"
@@ -894,10 +643,10 @@ function renderServiceDetail(format, path, upcoming = []) {
     inner,
     schemas: [
       serviceSchema({
-        name: format.name,
-        description: format.intro,
+        name: (c.service && c.service.name) || format.name,
+        description: c.lead,
         url,
-        serviceType: format.name,
+        serviceType: (c.service && c.service.serviceType) || format.name,
       }),
       localBusinessSchema(),
       nextDinner ? eventSchema(nextDinner) : null,
@@ -912,31 +661,26 @@ function renderServiceDetail(format, path, upcoming = []) {
 
 function renderServiceCity(format, city, urlPath, upcoming = []) {
   const url = `${SITE_URL}${urlPath}`;
+  const d = TXT.formatStadt[format.slug];
+  if (!d) return EMPTY;
   const nextDinner = format.slug === "magic-dinner" ? upcoming[0] : null;
-  const h1 = `${format.hero.titlePrefix} ${city.name}`;
-  const faqs = [...(format.faqGlobal || [])];
-  if (city.faq && city.faq.length) faqs.push(city.faq[0]);
-  const { html: faqHtml, schema: faqSchema } = faqSection(faqs);
-  const ablaufHtml = (format.ablauf || [])
-    .map((s) => `${h3(s.title)}${p(s.body)}`)
-    .join("");
+  const { html: faqHtml, schema: faqSchema } = faqSection(d.fragen);
   const inner = [
-    `<h1 style="${S.h1}">${esc(h1)}</h1>`,
-    `<p style="${S.lead}">${esc(format.intro)}</p>`,
-    `<p style="${S.p}">Als ${esc(format.name)}-Künstler bin ich in ${esc(
-      city.name
-    )} (${esc(
-      city.region
-    )}) und Umgebung buchbar — für Hochzeiten, Firmenfeiern, Geburtstage und private Anlässe.</p>`,
+    `<h1 style="${S.h1}">${esc(`${d.heldTitel.replace(/\.$/, "")}: Zauberer Emilian Leber`)}</h1>`,
+    `<p style="${S.lead}">${esc(d.heldText)}</p>`,
     nextDinner
       ? h2(`Öffentliches Magic Dinner: ${nextDinner.weekdayShort}`) +
         p(nextDinner.summary) +
-        `<p style="${S.p}">${ilink(nextDinner.path, "Alle Infos zum Abend")} &middot; ${xlink(nextDinner.ticketUrl, `Tickets bei ${nextDinner.ticketProvider}`)}</p>`
+        `<p style="${S.p}">${ilink(nextDinner.path, "Alles zum Abend")} &middot; ${xlink(nextDinner.ticketUrl, `Tickets bei ${nextDinner.ticketProvider}`)}</p>`
       : "",
-    h2("Ablauf"),
-    ablaufHtml,
-    h2("Das macht das Format aus"),
-    ul(format.highlights || []),
+    h2(d.kurzTitel),
+    ...d.kurz.map(p),
+    h2(d.punkteTitel),
+    ...d.punkte.map((x) => `${h3(x.t)}${p(x.text)}`),
+    h2(d.ablaufTitel),
+    ...d.ablauf.map((x) => `${h3(x.t)}${p(x.text)}`),
+    h2(d.ortTitel),
+    ...d.ort.map(p),
     faqHtml,
     internalLinksBlock([
       [format.detailHref, `${format.name} im Detail`],
@@ -955,7 +699,7 @@ function renderServiceCity(format, city, urlPath, upcoming = []) {
     schemas: [
       serviceSchema({
         name: `${format.name} in ${city.name}`,
-        description: format.intro,
+        description: d.heldText,
         url,
         serviceType: format.name,
         areaServed: [city.name, city.region],
@@ -974,18 +718,20 @@ function renderServiceCity(format, city, urlPath, upcoming = []) {
 
 function renderCity(city, serviceCitySlugs = []) {
   const url = `${SITE_URL}/zauberer/${city.slug}`;
+  const t = TXT.stadt[city.slug];
+  if (!t) return EMPTY;
   // Format×Stadt-Seiten gibt es nur fuer SERVICE_STADT_SLUGS — sonst auf die
   // allgemeinen Format-/Anlass-Seiten verlinken (keine Links auf Redirects).
   const hasServicePages = serviceCitySlugs.includes(city.slug);
-  const faqs = city.faq && city.faq.length ? city.faq : GENERIC_FAQ;
+  const faqs = t.faq && t.faq.length ? t.faq : TXT.allgemein;
   const { html: faqHtml, schema: faqSchema } = faqSection(faqs);
 
   const parts = [
-    `<h1 style="${S.h1}">Zauberer in ${esc(city.name)}</h1>`,
-    `<p style="${S.lead}">${esc(city.intro)}</p>`,
+    `<h1 style="${S.h1}">Zauberer in ${esc(city.name)}: Emilian Leber</h1>`,
+    `<p style="${S.lead}">${esc(t.einleitung)}</p>`,
+    p(t.besonderheit),
   ];
-  if (city.highlight) parts.push(p(city.highlight));
-  parts.push(h2(`Formate für dein Event in ${city.name}`));
+  parts.push(h2(`Formate für Ihre Feier in ${city.name}`));
   const L = hasServicePages
     ? {
         dinner: `/magic-dinner-${city.slug}`,
@@ -1002,30 +748,24 @@ function renderCity(city, serviceCitySlugs = []) {
         firma: "/firmenfeiern",
       };
   parts.push(
-    `<p style="${S.p}">Drei Formate, einzeln oder kombiniert: ${ilink(
+    `<p style="${S.p}">Emilian Leber zeigt ${ilink(
       L.closeup,
-      "Close-Up am Tisch"
-    )} (Pakete ab 395 €), eine ${ilink(L.show, "Bühnenshow")} von 15 bis 60 Minuten oder ein ${ilink(
+      "Close-up direkt bei den Gästen"
+    )} und eine ${ilink(L.show, "Bühnenshow")} mit 15, 30 oder 45 Minuten, einzeln oder kombiniert. Sein eigenes ${ilink(
       L.dinner,
       "Magic Dinner"
-    )} mit Magie zwischen den Gängen. Mehr zu den Anlässen: ${ilink(
+    )} veranstaltet er im Restaurant Wald & Wiese in Sinzing bei Regensburg. Mehr zu den Anlässen: ${ilink(
       L.hochzeit,
       "Zauberer für die Hochzeit"
     )} und ${ilink(L.firma, "Zauberer für die Firmenfeier")}.</p>`
   );
-  if (city.seoText) parts.push(p(city.seoText));
-  if (city.langText) {
-    parts.push(h2(`${city.name}: Anlässe, Formate und Kosten`));
-    city.langText
-      .split("\n\n")
-      .filter(Boolean)
-      .forEach((para) => parts.push(p(para)));
-  }
+  parts.push(h2(`${city.name}: Anlässe, Anfahrt und Ablauf`));
+  t.absaetze.forEach((para) => parts.push(p(para)));
   if (city.bekannteLocations && city.bekannteLocations.length) {
     parts.push(h3(`Bekannte Veranstaltungsorte in ${city.name}`));
     parts.push(
       p(
-        `Zur Orientierung — ich komme zu jeder Location in ${city.name} und Umgebung.`
+        `Die Namen dienen nur der Orientierung. Emilian Leber kommt zu jedem Veranstaltungsort in ${city.name} und Umgebung.`
       )
     );
     parts.push(ul(city.bekannteLocations));
@@ -1042,7 +782,7 @@ function renderCity(city, serviceCitySlugs = []) {
       localBusinessSchema([city.name, "Bayern"]),
       serviceSchema({
         name: `Zauberer in ${city.name}`,
-        description: city.intro,
+        description: t.einleitung,
         url,
         serviceType: "Zauberkünstler",
         areaServed: [city.name, city.region],
@@ -1107,7 +847,7 @@ function renderBlogSections(sections) {
       if (s.type === "list") return ul(s.items || []);
       if (s.type === "quote")
         return `<blockquote style="${S.quote}">${esc(s.text)}${
-          s.attribution ? ` — ${esc(s.attribution)}` : ""
+          s.attribution ? ` (${esc(s.attribution)})` : ""
         }</blockquote>`;
       if (s.type === "callout") return `${h3(s.eyebrow)}${p(s.text)}`;
       return "";
@@ -1156,13 +896,13 @@ const eventFacts = (e) => [
   `Datum: ${e.dateLabel}`,
   `Einlass: ${e.doorLabel} · Beginn: ${e.startLabel}`,
   `Ort: ${e.venue.name}, ${e.venue.street}, ${e.venue.postalCode} ${e.venue.city} (${e.venue.regionHint})`,
-  `Preis: ${e.priceLabel} pro Person — ${e.priceIncludes}`,
+  `Preis: ${e.priceLabel} pro Person, darin enthalten: ${e.priceIncludes}`,
   e.soldOut
     ? "Tickets: ausverkauft"
     : new Date(e.salesStart) <= new Date()
       ? `Tickets: online bei ${e.ticketProvider}`
       : `Vorverkauf: ab ${e.salesStartLabel} online bei ${e.ticketProvider}`,
-  "Künstler: Emilian Leber — Zauberkünstler & Mentalist aus Regensburg",
+  "Künstler: Emilian Leber, Zauberkünstler aus Regensburg",
 ];
 
 function renderTickets(upcoming, bookable = upcoming.filter((e) => !e.soldOut)) {
@@ -1170,31 +910,31 @@ function renderTickets(upcoming, bookable = upcoming.filter((e) => !e.soldOut)) 
   const faqs = next
     ? [
         { q: "Wann ist der nächste öffentliche Termin?", a: `${next.name}: ${next.dateLabel} im ${next.venue.name}, ${next.venue.street}, ${next.venue.postalCode} ${next.venue.city}. Einlass ${next.doorLabel}, Beginn ${next.startLabel}.` },
-        { q: "Was kostet ein Ticket?", a: `${next.priceLabel} pro Person — ${next.priceIncludes}.` },
-        { q: "Wo und ab wann gibt es Tickets?", a: new Date(next.salesStart) <= new Date() ? `Online bei ${next.ticketProvider} — der Vorverkauf läuft.` : `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.` },
-        GENERIC_FAQ[0],
+        { q: "Was kostet ein Ticket?", a: `${next.priceLabel} pro Person, darin enthalten: ${next.priceIncludes}.` },
+        { q: "Wo und ab wann gibt es Tickets?", a: new Date(next.salesStart) <= new Date() ? `Online bei ${next.ticketProvider}, der Vorverkauf läuft.` : `Online bei ${next.ticketProvider}. Der Vorverkauf startet am ${next.salesStartLabel}.` },
+        { q: "Lässt sich Emilian auch für eine eigene Feier buchen?", a: "Ja, unabhängig von den öffentlichen Terminen: für Hochzeiten, Firmenfeiern, Weihnachtsfeiern und private Feiern. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden auf eine Anfrage." },
       ]
-    : GENERIC_FAQ;
+    : TXT.allgemein;
   const { html: faqHtml, schema: faqSchema } = faqSection(faqs);
   const eventsHtml = upcoming.length
     ? upcoming
         .map(
           (e) =>
-            h3(`${e.name} — ${e.weekdayShort}, ${e.venue.regionHint}${e.soldOut ? " (ausverkauft)" : ""}`) +
+            h3(`${e.name}: ${e.weekdayShort}, ${e.venue.regionHint}${e.soldOut ? " (ausverkauft)" : ""}`) +
             p(e.summary) +
             ul(eventFacts(e)) +
-            `<p style="${S.p}">${ilink(e.path, "Alle Infos zum Magic Dinner")}${e.soldOut ? "" : ` &middot; ${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider}`)}`}</p>`
+            `<p style="${S.p}">${ilink(e.path, "Alles zum Abend")}${e.soldOut ? "" : ` &middot; ${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider}`)}`}</p>`
         )
         .join("")
-    : p("Derzeit steht kein öffentlicher Termin an. Sobald wieder ein Abend feststeht, wird er auf dieser Seite veröffentlicht. Private und geschäftliche Buchungen sind davon unabhängig jederzeit möglich.");
+    : p("Derzeit steht kein öffentlicher Termin an. Sobald wieder ein Abend feststeht, erscheint er auf dieser Seite. Für eine eigene Feier lässt sich Emilian Leber unabhängig davon jederzeit anfragen.");
   const inner = [
-    `<h1 style="${S.h1}">${esc(next ? "Tickets & Termine — Magic Dinner bei Regensburg" : "Tickets & Termine — aktuell keine Events")}</h1>`,
+    `<h1 style="${S.h1}">${esc(next ? "Tickets und Termine: Magic Dinner bei Regensburg" : "Tickets und Termine: aktuell kein öffentlicher Abend")}</h1>`,
     `<p style="${S.lead}">${esc(
       next
         ? `Nächster öffentlicher Abend mit Zauberkünstler Emilian Leber: ${next.summary}`
         : "Aktuell sind keine öffentlichen Veranstaltungen geplant. Neue Termine von Emilian Leber erscheinen zuerst hier."
     )}</p>`,
-    h2("Anstehende Events"),
+    h2("Die nächsten Abende"),
     eventsHtml,
     bioSection(),
     faqHtml,
@@ -1220,28 +960,28 @@ function renderEvent(e) {
   const { html: faqHtml, schema: faqSchema } = faqSection(e.faqs);
   const inner = [
     `<p style="${S.p}">${ilink("/", "Start")} › ${ilink("/tickets", "Tickets")} › Magic Dinner ${esc(e.weekdayShort)}</p>`,
-    `<h1 style="${S.h1}">${esc(`Magic Dinner — Eine Show in 3 Gängen · ${e.weekdayShort}, ${e.venue.regionHint}`)}</h1>`,
+    `<h1 style="${S.h1}">${esc(`Magic Dinner: Eine Show in 3 Gängen, ${e.weekdayShort}, ${e.venue.regionHint}`)}</h1>`,
     `<p style="${S.lead}">${esc(e.summary)}</p>`,
     e.soldOut
       ? `<p style="${S.p}"><strong>Ausverkauft.</strong> ${ilink("/tickets", "Zusatztermin und alle Termine")}</p>`
-      : `<p style="${S.p}"><strong>${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider} — ${e.priceLabel} pro Person`)}</strong></p>`,
+      : `<p style="${S.p}"><strong>${xlink(e.ticketUrl, `Tickets bei ${e.ticketProvider}, ${e.priceLabel} pro Person`)}</strong></p>`,
     h2("Alle Fakten auf einen Blick"),
     ul(eventFacts(e)),
     h2("Der Abend"),
     ...e.description.map(p),
-    h2("Das erwartet euch"),
+    h2("Das erwartet Sie"),
     ul(e.highlights),
-    h2(`Location: ${e.venue.name}`),
-    `<p style="${S.p}">${esc(`${e.venue.street}, ${e.venue.postalCode} ${e.venue.city} — im Landkreis Regensburg, direkt vor den Toren der Stadt. Das Wald & Wiese ist Emilian Lebers Hauspartner für das Magic Dinner.`)} ${xlink(e.venue.url, "Website des Restaurants")}</p>`,
+    h2(`Der Ort: ${e.venue.name}`),
+    `<p style="${S.p}">${esc(`${e.venue.street}, ${e.venue.postalCode} ${e.venue.city}, im Landkreis Regensburg direkt neben der Stadt. Im Wald & Wiese veranstaltet Emilian Leber sein eigenes Magic Dinner.`)} ${xlink(e.venue.url, "Website des Restaurants")}</p>`,
     e.video ? h2("Trailer") : "",
     e.video ? p(e.video.description) : "",
     e.video ? `<p style="${S.p}">${xlink(`${SITE_URL}${e.video.wide}`, "Trailer ansehen (MP4, 42 Sekunden)")}</p>` : "",
     h2("Was Gastgeber sagen"),
-    `<blockquote style="${S.quote}">„Die Show war professionell, unterhaltsam und bei unseren Gästen durchweg sehr gut angekommen." — Restaurant-Partner, Magic Dinner im Wald & Wiese (ProvenExpert)</blockquote>`,
+    `<blockquote style="${S.quote}">„Die Show war professionell, unterhaltsam und bei unseren Gästen durchweg sehr gut angekommen." (Restaurant-Partner, Magic Dinner im Wald & Wiese, ProvenExpert)</blockquote>`,
     bioSection(),
     faqHtml,
-    h2("Magic Dinner privat buchen"),
-    `<p style="${S.p}">Das Format gibt es auch für eure eigene Feier — ${ilink("/firmenfeiern", "Firmenfeier")}, ${ilink("/zauberer-weihnachtsfeier", "Weihnachtsfeier")}, ${ilink("/geburtstage", "Geburtstag")} oder ${ilink("/hochzeit", "Hochzeit")}. Mehr unter ${ilink("/magic-dinner", "Magic Dinner")} und ${ilink("/magic-dinner-regensburg", "Magic Dinner in Regensburg")}, Anfrage über ${ilink("/buchung", "Buchung")}.</p>`,
+    h2("Emilian Leber für die eigene Feier"),
+    `<p style="${S.p}">Emilian Leber zaubert auch auf Ihrer eigenen Feier: ${ilink("/firmenfeiern", "Firmenfeier")}, ${ilink("/zauberer-weihnachtsfeier", "Weihnachtsfeier")}, ${ilink("/geburtstage", "Geburtstag")} oder ${ilink("/hochzeit", "Hochzeit")}. Mehr unter ${ilink("/magic-dinner", "Magic Dinner")} und ${ilink("/magic-dinner-regensburg", "Magic Dinner in Regensburg")}, Anfrage über ${ilink("/buchung", "das Formular")}.</p>`,
     internalLinksBlock([["/tickets", "Alle Termine"], ...FORMAT_LINKS, ...TRUST_LINKS]),
     externalLinksBlock([[RESTAURANT_WALDWIESE, "Restaurant Wald & Wiese"], ...(e.soldOut ? [] : [[e.ticketUrl, `Tickets bei ${e.ticketProvider}`]])]),
   ].join("");
@@ -1261,7 +1001,7 @@ function renderEvent(e) {
 }
 
 function renderStatic(path, route) {
-  const c = STATIC_CONTENT[path];
+  const c = staticContent(path);
   // Fallback für nicht gepflegte statische Routen: Titel/Description nutzen.
   if (!c) {
     const cleanTitle = (route.ogTitle || route.title || "Emilian Leber")
@@ -1270,32 +1010,32 @@ function renderStatic(path, route) {
       `<h1 style="${S.h1}">${esc(cleanTitle)}</h1>`,
       `<p style="${S.lead}">${esc(route.description || "")}</p>`,
       h2("Mehr von Emilian Leber"),
-      `<p style="${S.p}">Zauberkünstler und Mentalist aus Regensburg — Bühnenshow, Close-Up und Magic Dinner für Hochzeiten, Firmenfeiern und Events. Über 200 Events seit 2016, 5,0 Sterne bei 16 Google-Rezensionen.</p>`,
+      `<p style="${S.p}">${esc(TXT.bio)}</p>`,
       internalLinksBlock([...FORMAT_LINKS, ...OCCASION_LINKS, ...TRUST_LINKS]),
       externalLinksBlock(),
     ].join("");
     return assemble({ inner, schemas: [localBusinessSchema()] });
   }
 
-  const { html: faqHtml, schema: faqSchema } = faqSection(c.faqs);
+  const { html: faqHtml, schema: faqSchema } = c.gruppen ? faqGruppen(c.gruppen) : faqSection(c.faqs);
   const inner = [
     `<h1 style="${S.h1}">${esc(c.h1)}</h1>`,
     `<p style="${S.lead}">${esc(c.lead)}</p>`,
     renderSections(c.sections),
-    bioSection(),
+    RECHT[path] ? "" : bioSection(),
     faqHtml,
     internalLinksBlock([...FORMAT_LINKS, ...OCCASION_LINKS, ...TRUST_LINKS]),
     externalLinksBlock(),
   ].join("");
 
   const schemas = [localBusinessSchema()];
-  if (c.schema && c.schema.service) {
+  if (c.service) {
     schemas.push(
       serviceSchema({
-        name: c.schema.service.name,
+        name: c.service.name,
         description: c.lead,
         url: `${SITE_URL}${path}`,
-        serviceType: c.schema.service.serviceType,
+        serviceType: c.service.serviceType,
       })
     );
   }

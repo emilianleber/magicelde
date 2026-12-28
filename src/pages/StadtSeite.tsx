@@ -193,7 +193,7 @@ const TrustStripSection = ({ data }: { data: Stadt }) => (
 const AuszeichnungenSection = ({ data }: { data: Stadt }) => {
   const CREDS = [
     { Icon: Sparkles, title: "200+ Events seit 2016", body: "Hochzeiten, Firmenfeiern und Galas in Regensburg & ganz Bayern." },
-    { Icon: Wand2, title: "3x TV-Finalist", body: "Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis." },
+    { Icon: Wand2, title: "2x TV-Finalist", body: "Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis." },
     { Icon: GraduationCap, title: "Dt. Jugendmeisterschaft 2024", body: "Top 30 bundesweit — Auszeichnung im Wettbewerb." },
     { Icon: Building2, title: "TVA TV-Auftritt 2025", body: "Im Fernsehen zu sehen — als Zauberer und Mentalist." },
     { Icon: Heart, title: "5,0★ bei Google", body: "16 Google-Rezensionen, dazu 4,97 von 5 auf ProvenExpert." },

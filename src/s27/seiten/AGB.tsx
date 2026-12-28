@@ -1,0 +1,192 @@
+import Rechtstext from "@/s27/Rechtstext";
+
+/** /agb: Wortlaut unverändert aus der bisherigen Seite übernommen. */
+export default function AGB() {
+  return (
+    <Rechtstext
+      pfad="/agb"
+      titel="AGB | Emilian Leber Zauberer"
+      beschreibung="Allgemeine Geschäftsbedingungen — Emilian Leber Zauberkünstler, MagicEL Entertainment. Gilt für alle Verträge über künstlerische Dienstleistungen."
+      ueberschrift="AGB"
+      stand="Stand: Dezember 2026"
+    >
+      <div>
+        <h2>
+          § 1 Geltungsbereich
+        </h2>
+        <p>
+          Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle
+          Verträge zwischen Emilian Leber (im Folgenden „Künstler") und
+          dem Auftraggeber (im Folgenden „Kunde") über die Erbringung
+          von künstlerischen Dienstleistungen (Auftritte, Shows,
+          Performances). Mit Erteilung des Auftrags erkennt der Kunde
+          diese AGB an.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 2 Vertragsschluss
+        </h2>
+        <p>
+          Angebote des Künstlers sind freibleibend. Der Vertrag kommt
+          durch Bestätigung des Künstlers in Textform zustande, etwa
+          per E-Mail, Auftragsbestätigung, Abschlagsrechnung oder
+          unterzeichnetem Auftragsformular. Mündliche Absprachen sind
+          erst mit dieser Bestätigung verbindlich. Der Vertrag enthält die genauen
+          Konditionen (Termin, Ort, Format, Dauer, Honorar, Anfahrt,
+          Technik).
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 3 Leistungen
+        </h2>
+        <p>
+          Der Künstler erbringt die im Vertrag vereinbarten
+          künstlerischen Leistungen (z. B. Close-Up-Magie, Bühnenshow,
+          Magic Dinner, Moderation). Programm-Inhalte, Dauer und
+          Tonalität werden vorab in einem Briefing-Call abgestimmt.
+          Künstlerische Ausgestaltung erfolgt nach professionellem
+          Ermessen des Künstlers.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 4 Honorar und Zahlung
+        </h2>
+        <p>
+          Der Künstler ist Kleinunternehmer im Sinne von § 19 UStG. Das
+          vereinbarte Honorar ist ein Endpreis, Umsatzsteuer wird nicht
+          ausgewiesen. Anfahrt innerhalb des Stadtgebiets
+          Regensburg ist im Honorar enthalten, soweit nicht anders
+          vereinbart; darüber hinaus werden Anfahrt und gegebenenfalls
+          Übernachtung im Angebot gesondert ausgewiesen. Zur verbindlichen
+          Reservierung des Termins wird nach der Buchung eine Anzahlung von 50 % des
+          Honorars fällig, der Restbetrag nach der Veranstaltung.
+          Rechnungen und Anzahlungen sind innerhalb von 5 Tagen nach
+          Rechnungsdatum ohne Abzug fällig.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 5 Stornierung
+        </h2>
+        <p>
+          Sollte der Kunde den Auftrag stornieren, fallen folgende
+          Stornogebühren an, sofern keine abweichende vertragliche
+          Regelung getroffen wurde:
+        </p>
+        <ul>
+          <li>Bis 30 Tage vor Termin: 50 % des Honorars</li>
+          <li>Ab 30 Tage bis 2 Wochen vor Termin: 75 % des Honorars</li>
+          <li>Ab 2 Wochen vor Termin: 100 % des Honorars</li>
+        </ul>
+        <p>
+          Dem Kunden bleibt der Nachweis gestattet, dass dem Künstler
+          kein oder ein wesentlich geringerer Schaden entstanden ist.
+        </p>
+        <p>
+          Bei Stornierung durch den Künstler aus von ihm zu
+          vertretenden Gründen wird ein bereits gezahltes Honorar
+          vollständig zurückerstattet.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 6 Höhere Gewalt
+        </h2>
+        <p>
+          Bei Verhinderung des Auftritts durch höhere Gewalt
+          (Krankheit, Unfall, behördliche Anordnungen, Naturereignisse
+          etc.) entfallen beidseitige Leistungspflichten. Bereits
+          gezahlte Anzahlungen werden zurückerstattet, sofern nicht
+          ein Ersatztermin vereinbart werden kann. Bei kurzfristiger
+          Erkrankung des Künstlers wird nach Möglichkeit ein
+          qualifizierter Ersatz organisiert.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 7 Technische Voraussetzungen
+        </h2>
+        <p>
+          Der Kunde stellt die im Tech-Rider beschriebenen Voraussetzungen
+          (Bühne, Strom, Sound, Licht, Garderobe etc.) bereit. Der
+          Tech-Rider wird vor Vertragsschluss übermittelt. Abweichungen
+          bedürfen schriftlicher Vereinbarung.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 8 Aufzeichnung und Veröffentlichung
+        </h2>
+        <p>
+          Bild- und Tonaufzeichnungen des Auftritts durch den Kunden
+          oder Dritte bedürfen der vorherigen schriftlichen Zustimmung
+          des Künstlers. Der Künstler darf während des Auftritts
+          entstandene Fotos und Videos im Rahmen seiner eigenen
+          Marketing-Aktivitäten verwenden, soweit dem keine berechtigten
+          Interessen des Kunden entgegenstehen. Auf Wunsch wird Diskretion
+          gewahrt.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 9 Versicherung
+        </h2>
+        <p>
+          Der Künstler verfügt über eine Berufshaftpflichtversicherung
+          für Künstler. Ein Versicherungsnachweis kann auf Anfrage
+          vorgelegt werden.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 10 Urheberrecht
+        </h2>
+        <p>
+          Alle vom Künstler entwickelten Routinen, Programme,
+          Konzeptbeschreibungen, Skripte und sonstige urheberrechtlich
+          geschützte Werke verbleiben Eigentum des Künstlers. Eine
+          Weitergabe an Dritte oder Nachahmung ist ohne schriftliche
+          Zustimmung untersagt.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 11 Datenschutz
+        </h2>
+        <p>
+          Der Künstler verarbeitet personenbezogene Daten des Kunden
+          ausschließlich im Rahmen der Auftragsabwicklung und gemäß den
+          Bestimmungen der Datenschutzerklärung von magicel.de.
+        </p>
+      </div>
+
+      <div>
+        <h2>
+          § 12 Schlussbestimmungen
+        </h2>
+        <p>
+          Sollten einzelne Bestimmungen dieser AGB ganz oder teilweise
+          unwirksam sein, berührt dies die Wirksamkeit der übrigen
+          Bestimmungen nicht. Anstelle der unwirksamen Bestimmung gilt
+          eine wirksame Bestimmung, die dem wirtschaftlichen Zweck am
+          nächsten kommt. Es gilt das Recht der Bundesrepublik
+          Deutschland. Gerichtsstand ist, soweit gesetzlich zulässig,
+          Regensburg.
+        </p>
+      </div>
+    </Rechtstext>
+  );
+}

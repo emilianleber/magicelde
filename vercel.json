@@ -1200,7 +1200,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/danke",
       "destination": "/index.html"
     }
   ]

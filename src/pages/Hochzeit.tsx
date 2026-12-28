@@ -40,7 +40,7 @@ export default function Hochzeit() {
         items={[
           { v: "200+", l: "Events seit 2016" },
           { v: "100+", l: "Hochzeiten begleitet" },
-          { v: "3x", l: "TV-Finalist (2023–2025)" },
+          { v: "2x", l: "TV-Finalist (2023 + 2024)" },
           { v: "5,0★", l: "16 Google-Rezensionen" },
         ]}
       />

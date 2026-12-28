@@ -14,7 +14,7 @@ export default function DemoUeber() {
   return (
     <VoltageShell
       title="DEMO · Über Emilian Leber — Comedy-Zauberer aus Regensburg"
-      description="Comedy-Zauberer aus Regensburg, aufgewachsen am Pass eines bayerischen Gasthauses. Stand-Up trifft Mentalmagie. 3× TV-Finalist, 200+ Events seit 2016, 5,0★ bei Google."
+      description="Comedy-Zauberer aus Regensburg, aufgewachsen am Pass eines bayerischen Gasthauses. Stand-Up trifft Mentalmagie. 2× TV-Finalist, 200+ Events seit 2016, 5,0★ bei Google."
       path="/demo/ueber"
     >
       <SubHero
@@ -23,7 +23,7 @@ export default function DemoUeber() {
         sub="Aufgewachsen am Pass eines bayerischen Gasthauses — Service-Takt und Abendregie aus erster Hand. Magie genau dort, wo sie wirkt: zwischen Menschen."
         image={heroImg}
         imageAlt="Emilian Leber, Comedy-Zauberer"
-        badge="3× TV-Finalist · 200+ Events seit 2016"
+        badge="2× TV-Finalist · 200+ Events seit 2016"
         primary={{ label: "Kennenlernen", href: "/demo/kontakt" }}
       />
 
@@ -54,7 +54,7 @@ export default function DemoUeber() {
         title={<>Sechs Gründe, warum man mich <span style={{ color: COBALT }}>wieder</span> bucht.</>}
         cards={[
           { kind: "photo", image: carA, chip: "Greatest Talent 2023", title: "Finalist vor TV-Publikum", text: "Auf der großen Bühne wie im kleinen Rahmen — vor Kameras genauso ruhig.", pos: "top" },
-          { kind: "stat", v: "3×", l: "TV-Finalist", text: "Greatest Talent 2023, Talents of Magic 2024, TVA-Porträt 2025." },
+          { kind: "stat", v: "2×", l: "TV-Finalist", text: "Greatest Talent 2023, Talents of Magic 2024, TVA-Porträt 2025." },
           { kind: "feature", Icon: Tv, title: "Im Fernsehen erprobt", text: "Was vor Kameras und Live-Publikum funktioniert, funktioniert auch bei euch." },
           { kind: "photo", image: carB, chip: "Echte Reaktionen", title: "Staunen und Lachen", text: "Comedy gehört zur Magie — die Gäste lachen mit, nie über jemanden.", pos: "center" },
           { kind: "review", review: REAL_REVIEWS.rass },

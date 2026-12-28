@@ -1,10 +1,9 @@
 /** VOLTAGE Shell — Lenis + Helmet(SEO) + Header + Footer. Jede /demo/* Seite nutzt das. */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import Lenis from "lenis";
 import { INK, WHITE, SANS, SITE_URL, VoltageGlobalStyle } from "./theme";
-import VoltageHeader from "./VoltageHeader";
-import VoltageFooter from "./VoltageFooter";
+import { Kopf27, Fuss27 } from "@/s27/Rahmen";
 import Chatbot from "@/components/landing/Chatbot";
 import SEO_META from "@/data/seoMeta.json";
 
@@ -25,8 +24,7 @@ export default function VoltageShell({ title: titleProp, description: descriptio
   const meta = (SEO_META.pages as SeoPages)[path];
   const title = meta?.title ?? titleProp;
   const description = meta?.description ?? descriptionProp;
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
+    useEffect(() => {
     const lenis = new Lenis({
       duration: 1.05,
       smoothWheel: true,
@@ -35,7 +33,6 @@ export default function VoltageShell({ title: titleProp, description: descriptio
         !!(node as HTMLElement).closest?.('[role="dialog"], [data-lenis-prevent], [aria-modal="true"]'),
     });
     (window as unknown as { __lenis?: unknown }).__lenis = lenis;
-    lenis.on("scroll", (e: { scroll: number }) => setScrolled(e.scroll > 40));
     let raf = 0;
     const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
@@ -55,7 +52,6 @@ export default function VoltageShell({ title: titleProp, description: descriptio
         <meta property="og:description" content={description} />
         {image && <meta property="og:image" content={image.startsWith("http") ? image : `${SITE_URL}${image}`} />}
         {image && <meta name="twitter:image" content={image.startsWith("http") ? image : `${SITE_URL}${image}`} />}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" />
       </Helmet>
       <VoltageGlobalStyle />
 
@@ -63,9 +59,10 @@ export default function VoltageShell({ title: titleProp, description: descriptio
         <div className="fixed bottom-4 left-4 z-[60] text-[10px] tracking-[0.16em] uppercase font-bold px-3 py-1.5 rounded-full" style={{ background: INK, color: WHITE }}>Demo · nicht live</div>
       )}
 
-      <VoltageHeader scrolled={scrolled} />
+      {/* Design 2027: neuer Kopf und Fuß, Inhalt der Seite noch im alten Aufbau */}
+      <Kopf27 />
       <main>{children}</main>
-      <VoltageFooter />
+      <Fuss27 />
       <Chatbot />
     </div>
   );

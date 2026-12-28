@@ -65,6 +65,9 @@ const staticRoutes = [
     description: '',
     ogTitle: '',
   },
+  // Design 2027: neue Seiten (Titel/Beschreibung aus seoMeta.json)
+  { path: '/zauberer-sommerfest', title: 'Zauberer fürs Sommerfest | Emilian Leber', description: '', ogTitle: '' },
+  { path: '/show-planer', title: 'Show-Planer | Emilian Leber', description: '', ogTitle: '' },
   {
     path: '/magic-dinner',
     title: '★ Magic Dinner — Emilian Leber · Close-Up am Tisch',
@@ -161,15 +164,15 @@ const staticRoutes = [
   },
   {
     path: '/presse',
-    title: 'Presse – Emilian Leber | Pressematerial & Downloads',
-    description: 'Pressematerial von Emilian Leber: Fotos, Texte und Informationen für Medien und Veranstalter. Professioneller Zauberer aus Regensburg.',
-    ogTitle: 'Presse – Emilian Leber',
+    title: 'Presse: Fotos, Texte und Fakten | Emilian Leber',
+    description: 'Pressematerial zu Emilian Leber, Zauberkünstler aus Regensburg: Fotos, Biografie in drei Längen und Fakten für Medien und Veranstalter.',
+    ogTitle: '',
   },
   {
     path: '/blog',
-    title: 'Magazin – Emilian Leber | Wissen rund um Zauberkunst & Events',
-    description: 'Das Magazin von Emilian Leber: Artikel zu Hochzeitszauberer, Firmenfeier-Magie, Magic Dinner und Bühnenshow — aus 10+ Jahren Erfahrung.',
-    ogTitle: 'Magazin – Emilian Leber',
+    title: 'Magazin: Zauberer buchen, Hochzeit, Firmenfeier | Emilian Leber',
+    description: 'Das Magazin von Emilian Leber: Artikel zu Zauberei auf Hochzeit, Firmenfeier und Weihnachtsfeier, zum Magic Dinner und zur Bühnenshow.',
+    ogTitle: '',
   },
   {
     path: '/faq',
@@ -179,21 +182,21 @@ const staticRoutes = [
   },
   {
     path: '/datenschutz',
-    title: 'Datenschutz – Emilian Leber',
-    description: 'Datenschutzerklärung von Emilian Leber — Zauberer & Showkünstler.',
-    ogTitle: 'Datenschutz – Emilian Leber',
+    title: 'Datenschutz | Emilian Leber',
+    description: 'Datenschutzerklärung von Emilian Leber, Zauberkünstler aus Regensburg.',
+    ogTitle: '',
   },
   {
     path: '/impressum',
-    title: 'Impressum – Emilian Leber',
-    description: 'Impressum & rechtliche Angaben von Emilian Leber — Zauberer & Showkünstler aus Regensburg.',
-    ogTitle: 'Impressum – Emilian Leber',
+    title: 'Impressum | Emilian Leber',
+    description: 'Impressum und rechtliche Angaben von Emilian Leber, Zauberkünstler aus Regensburg.',
+    ogTitle: '',
   },
   {
     path: '/agb',
-    title: 'AGB – Emilian Leber',
-    description: 'Allgemeine Geschäftsbedingungen von Emilian Leber — Zauberer & Showkünstler.',
-    ogTitle: 'AGB – Emilian Leber',
+    title: 'AGB | Emilian Leber',
+    description: 'Allgemeine Geschäftsbedingungen von Emilian Leber für Auftritte, Shows und Moderationen.',
+    ogTitle: '',
   },
 ];
 
@@ -281,7 +284,7 @@ let count = 0;
 // 1) Statische Hauptseiten (23)
 for (const route of staticRoutes) {
   const m = SEO_META.pages[route.path];
-  const r = m ? { ...route, title: m.title, description: m.description, ogTitle: route.ogTitle || m.title } : route;
+  const r = m ? { ...route, title: m.title, description: m.description, ogTitle: m.title } : route;
   const canonical = `${BASE}${r.path}`;
   const html = injectMeta(baseHtml, { ...r, canonical });
   const injection =
@@ -338,7 +341,7 @@ const posts = renderer.data.blog;
 if (posts.length === 0) throw new Error('inject-meta: keine Blog-Posts aus blogPosts.ts geladen');
 for (const p of posts) {
   const canonical = `${BASE}/blog/${p.slug}`;
-  const title = `${p.title} – Magazin | Emilian Leber`;
+  const title = p.title.length > 44 ? p.title : `${p.title} | Emilian Leber`;
   const ogTitle = p.title;
   const html = injectMeta(baseHtml, { title, description: p.excerpt, canonical, ogTitle });
   const injection = renderer.render({ kind: 'blog', slug: p.slug });
@@ -361,5 +364,16 @@ for (const w of topics) {
   writeRoute(`/wissen/${w.slug}`, injectStatic(html, injection));
   count++;
 }
+
+// 6) 404.html — Vercel liefert sie mit echtem Status 404 aus, wenn keine Datei
+// und kein Rewrite passt. Inhalt ist die normale App-Hülle (zeigt NotFound).
+// Neue Routen brauchen deshalb eine vorgerenderte Seite oben ODER einen
+// eigenen Rewrite in vercel.json (wie /danke).
+writeFileSync(
+  join(DIST, '404.html'),
+  baseHtml
+    .replace(/<title>[^<]*<\/title>/, '<title>Seite nicht gefunden | Emilian Leber</title>')
+    .replace(/\s*<link\s+rel="canonical"[^>]*>/, '\n    <meta name="robots" content="noindex, follow" />'),
+);
 
 console.log(`✓ Prerendered ${count} routes (${staticRoutes.length} static + ${cities.length} cities + ${formats.length * serviceCities.length} service-cities + ${posts.length} blog + ${topics.length} wissen)`);

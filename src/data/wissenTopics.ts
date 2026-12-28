@@ -1,7 +1,7 @@
 /**
  * Wissens-/Glossar-Themen für /wissen/{slug}.
  *
- * Zweck: Definition-Pages für AEO (Answer Engine Optimization) —
+ * Zweck: Definition-Pages für AEO (Answer Engine Optimization),
  * Pages die genau eine Frage ("Was ist X?") in vollständigen Sätzen
  * direkt am Anfang beantworten. Featured-Snippet-tauglich.
  */
@@ -15,7 +15,7 @@ export interface WissenSection {
 export interface WissenTopic {
   slug: string;
   title: string;
-  shortDefinition: string; // 1-2 Sätze, direkt am Anfang — Featured-Snippet-Antwort
+  shortDefinition: string; // 1-2 Sätze, direkt am Anfang, Featured-Snippet-Antwort
   metaTitle: string;
   metaDescription: string;
   sections: WissenSection[];
@@ -28,10 +28,10 @@ export const wissenTopics: WissenTopic[] = [
     slug: "magic-dinner",
     title: "Was ist ein Magic Dinner?",
     shortDefinition:
-      "Ein Magic Dinner ist ein gastronomisches Format, bei dem ein Magier während eines Restaurant-Abends die Tafeln der Gäste besucht und Close-Up-Magie direkt am Tisch vorführt. Es gibt keine zentrale Bühne — die Magie kommt zum Tisch, eingebettet in den Service-Rhythmus eines Mehrgänge-Menüs.",
-    metaTitle: "Was ist ein Magic Dinner? — Definition & Ablauf | Emilian Leber",
+      "Ein Magic Dinner ist ein Abend im Restaurant, der ein Menü mit einer Zaubershow verbindet. Bei Emilian Leber ist es ein eigener Abend im Restaurant Wald & Wiese in Sinzing bei Regensburg: ein Menü mit drei Gängen und Showblöcke zwischen den Gängen.",
+    metaTitle: "Was ist ein Magic Dinner? Definition und Ablauf | Emilian Leber",
     metaDescription:
-      "Magic Dinner einfach erklärt: Restaurant-Abend mit Close-Up-Magie am Tisch. Definition, Ablauf, Unterschied zur Bühnenshow, typische Locations. Spezialgebiet von Emilian Leber seit 2023.",
+      "Magic Dinner einfach erklärt: ein Abend im Restaurant mit Menü und Zaubershow. Definition, Ablauf, Unterschied zur Bühnenshow und der Ort in Sinzing bei Regensburg.",
     sections: [
       {
         type: "heading",
@@ -40,16 +40,16 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Ein Magic Dinner ist ein gastronomisches Veranstaltungsformat, bei dem ein professioneller Magier während eines Restaurant-Abends durch die Räume geht und an jeder Tafel persönlich Close-Up-Magie aufführt. Die Performance ist in den normalen Service-Ablauf eingebettet — zwischen Vorspeise und Hauptgang, zwischen Hauptgang und Dessert. Keine zentrale Show, keine Bühne, keine Programm-Zeiten.",
+          "Ein Magic Dinner verbindet ein Abendessen im Restaurant mit einer Zaubershow. Die Gäste kaufen eine Karte, die Menü und Show enthält. Das Magic Dinner von Emilian Leber ist sein eigener Abend im Restaurant Wald & Wiese in Sinzing bei Regensburg. Die Küche serviert ein Menü mit drei Gängen, zwischen den Gängen zeigt Emilian Showblöcke für den ganzen Raum.",
       },
       {
         type: "heading",
-        text: "Wie unterscheidet sich Magic Dinner von einer Bühnenshow?",
+        text: "Wie unterscheidet sich ein Magic Dinner von einer Bühnenshow?",
       },
       {
         type: "paragraph",
         text:
-          "Bei einer klassischen Bühnenshow sitzt das Publikum im Saal und schaut zum Künstler. Beim Magic Dinner ist es umgekehrt: der Künstler kommt zu jeder Tafel und führt 5-7 Minuten Magie für 4-12 Personen pro Tisch vor. Die Performance ist intimer, persönlicher und an die Restaurant-Atmosphäre angepasst.",
+          "Eine Bühnenshow ist ein einzelner Programmpunkt auf einer Feier, die jemand anderes ausrichtet. Beim Magic Dinner ist der ganze Abend das Programm. Die Show ist in mehrere Blöcke geteilt und wechselt sich mit den Gängen ab. Die Gäste bleiben an ihren Tischen sitzen und haben zwischen den Blöcken Zeit zum Essen und Reden.",
       },
       {
         type: "heading",
@@ -58,21 +58,21 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "list",
         items: [
-          "Ankunft der Gäste, Aperitif im Restaurant",
-          "Vorspeise wird serviert",
-          "Magier beginnt seine Tour durch die Tafeln — meist parallel zum Hauptgang-Service",
-          "Zwischen den Gängen Tisch-zu-Tisch-Magie, 5-7 Min pro Tafel",
-          "Dessert und Bar bis zum Abend-Ende",
+          "Einlass und Ankunft der Gäste im Restaurant",
+          "Die Küche serviert ein Menü mit drei Gängen",
+          "Zwischen den Gängen gibt es drei Showblöcke mit Zauberei, Mentalmagie und Comedy",
+          "Die Showblöcke sind für den ganzen Raum gedacht, niemand muss den Platz wechseln",
+          "Nach der Show mischt sich Emilian unter die Gäste",
         ],
       },
       {
         type: "heading",
-        text: "Wo finden Magic Dinners statt?",
+        text: "Wo findet das Magic Dinner statt?",
       },
       {
         type: "paragraph",
         text:
-          "Magic Dinners brauchen Tafel-Bestuhlung (keine Theater-Reihen) und genug Platz zwischen den Tischen damit der Magier zu jeder Gruppe kommt. Restaurants mit kleinen Sälen (40-80 Gäste) eignen sich am besten. In Bayern ist der Hauspartner von Emilian Leber das Restaurant Wald & Wiese in Sinzing bei Regensburg.",
+          "Das Magic Dinner findet im Restaurant Wald & Wiese in Sinzing bei Regensburg statt. Das Restaurant ist Emilians fester Partner für dieses Format. Die öffentlichen Termine und der Kartenverkauf stehen auf der Ticketseite. Privat gebucht kommt das Magic Dinner auch an den eigenen Veranstaltungsort.",
       },
       {
         type: "heading",
@@ -81,22 +81,22 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Magic Dinners funktionieren für gemischte Restaurant-Abende (öffentliches Magic-Dinner-Format, jede Tafel separat reserviert), aber auch für private Anlässe — Geburtstage, kleine Hochzeiten, Geschäftsabende, Jubiläen. Pro Tafel 2-12 Gäste, gesamt 20-50 Personen pro Abend.",
+          "Das Magic Dinner ist ein öffentlicher Abend mit Kartenverkauf. Es passt für Paare, Familien, Freundeskreise und kleine Gruppen von Kollegen, die gemeinsam essen gehen und dabei eine Show sehen möchten. Für eine eigene Feier lässt sich das Magic Dinner auch privat buchen: als geschlossene Gesellschaft im Wald & Wiese oder am eigenen Veranstaltungsort, etwa für eine Firmenfeier, eine Weihnachtsfeier oder einen Geburtstag.",
       },
     ],
     relatedTopics: ["close-up-magie", "mentalmagie"],
     relatedPages: [
-      { title: "Magic Dinner Format-Seite", href: "/magic-dinner" },
+      { title: "Magic Dinner", href: "/magic-dinner" },
     ],
   },
   {
     slug: "close-up-magie",
-    title: "Was ist Close-Up-Magie?",
+    title: "Was ist Close-up?",
     shortDefinition:
-      "Close-Up-Magie ist die intimste Form der Zauberkunst — Karten, Münzen und kleine Objekte werden direkt vor und in den Händen des Publikums manipuliert. Der Abstand zum Effekt beträgt 30-50 Zentimeter, keine Bühne, keine Distanz.",
-    metaTitle: "Was ist Close-Up-Magie? — Definition & Anwendungen | Emilian Leber",
+      "Close-up ist Zauberei direkt bei den Gästen, von Gruppe zu Gruppe, ohne Bühne und ohne Technik. Karten, Münzen und kleine Gegenstände werden unmittelbar vor den Augen und oft in den Händen der Zuschauer verwendet.",
+    metaTitle: "Was ist Close-up? Definition und Einsatz | Emilian Leber",
     metaDescription:
-      "Close-Up-Magie erklärt: Karten, Münzen, Mentaleffekte direkt am Tisch. Was funktioniert, wo es eingesetzt wird, Unterschied zur Bühnenshow. Praxis aus 100+ Auftritten.",
+      "Close-up erklärt: Zauberei mit Karten, Münzen und Gedanken direkt bei den Gästen. Was gezeigt wird, wo es passt und wie es sich von der Bühnenshow unterscheidet.",
     sections: [
       {
         type: "heading",
@@ -105,16 +105,16 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Close-Up-Magie (auch Mikromagie oder Tischzauberei genannt) bezeichnet alle Zauber-Routinen, die in unmittelbarer Nähe zum Publikum aufgeführt werden — meist mit Karten, Münzen, kleinen Alltagsgegenständen. Die Distanz beträgt typischerweise 30-50 Zentimeter, also Hand- oder Tischbreite.",
+          "Close-up, auch Tischzauberei genannt, bezeichnet Zauberei in unmittelbarer Nähe zum Publikum. Verwendet werden meist Karten, Münzen und kleine Alltagsgegenstände. Die Zuschauer stehen oder sitzen auf Armlänge und sehen alles aus nächster Nähe.",
       },
       {
         type: "heading",
-        text: "Was unterscheidet Close-Up von Bühnenmagie?",
+        text: "Was unterscheidet Close-up von der Bühnenshow?",
       },
       {
         type: "paragraph",
         text:
-          "Bühnenmagie nutzt große Apparate, Licht-Effekte und arbeitet aus mehreren Metern Entfernung. Close-Up dagegen funktioniert mit kleinen, oft geliehenen Objekten — und genau dort, wo der Zuschauer alles genau sieht. Es gibt keinen \"sicheren Abstand\" hinter dem sich etwas verstecken lässt.",
+          "Eine Bühnenshow richtet sich an den ganzen Raum und hat einen festen Zeitpunkt im Ablauf. Close-up kommt mit kleinen, oft geliehenen Gegenständen aus und findet dort statt, wo die Gäste gerade stehen oder sitzen. Der Zauberer geht von Gruppe zu Gruppe, eine Bühne und Technik braucht es nicht.",
       },
       {
         type: "heading",
@@ -123,34 +123,34 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "list",
         items: [
-          "Kartenmagie — vom verschwundenen Ass bis zur Mentalvorhersage mit gewählter Karte",
-          "Münzen-Effekte — Münzen wandern, verschwinden, verwandeln sich",
-          "Borrowed-Object-Routinen — geliehener Ring, Schlüssel oder Geldschein",
-          "Mentaleffekte — der Magier errät Gedanken, Vorhersagen, Persönlichkeitszüge",
+          "Kartenzauberei, zum Beispiel mit einer frei gewählten Karte",
+          "Zauberei mit Münzen, die wandern, verschwinden oder sich verwandeln",
+          "Zauberei mit geliehenen Gegenständen wie Ring, Schlüssel oder Geldschein",
+          "Mentalmagie, bei der der Zauberer scheinbar Gedanken errät oder eine Wahl vorhersagt",
         ],
       },
       {
         type: "heading",
-        text: "Wo wird Close-Up eingesetzt?",
+        text: "Wo wird Close-up eingesetzt?",
       },
       {
         type: "paragraph",
         text:
-          "Klassische Einsatzorte: Hochzeits-Sektempfänge, Firmen-Empfänge, Vorstandsdinner, Magic-Dinner-Abende, private Geburtstage. Walk-Around-Format: der Magier geht von Gruppe zu Gruppe. Tisch-zu-Tisch-Format: feste Tafel-Rotation während des Dinners.",
+          "Typische Anlässe sind der Sektempfang einer Hochzeit, der Empfang einer Firmenfeier, ein Abendessen im kleinen Kreis und private Geburtstage. Beim Empfang geht der Zauberer von Gruppe zu Gruppe. Während des Essens kommt er zwischen den Gängen an die Tische.",
       },
       {
         type: "heading",
-        text: "Wie viele Gäste schaffen 60 Min Close-Up?",
+        text: "Wie viele Gäste erreicht eine Stunde Close-up?",
       },
       {
         type: "paragraph",
         text:
-          "Bei 5-7 Minuten Routinen pro Tafel/Gruppe schafft ein Profi-Künstler in einer Stunde ca. 8-10 Gruppen, also 40-100 Gäste. Mehr Gäste über 90+ Minuten verteilen, oder zwei Künstler parallel einsetzen.",
+          "Emilian bleibt etwa 5 bis 7 Minuten bei einer Gruppe oder an einem Tisch. In einer Stunde sind das rund 8 bis 10 Gruppen. Wie viele Gäste er damit erreicht, hängt von der Größe der Gruppen ab. Bei vielen Gästen wird mehr Zeit eingeplant. Die passende Dauer klärt Emilian im Erstgespräch.",
       },
     ],
     relatedTopics: ["magic-dinner", "mentalmagie"],
     relatedPages: [
-      { title: "Close-Up Format-Seite", href: "/close-up" },
+      { title: "Close-up", href: "/close-up" },
       { title: "Hochzeitszauberer", href: "/hochzeit" },
     ],
   },
@@ -158,10 +158,10 @@ export const wissenTopics: WissenTopic[] = [
     slug: "mentalmagie",
     title: "Was ist Mentalmagie?",
     shortDefinition:
-      "Mentalmagie ist die Disziplin der Zauberkunst, die mit dem Geist arbeitet — Vorhersagen, scheinbares Gedankenlesen, Beeinflussung von Entscheidungen. Statt Karten und Münzen sind die Effekte gedanklicher Natur und wirken oft echter als klassische Magie.",
-    metaTitle: "Was ist Mentalmagie? — Definition & Effekte | Emilian Leber",
+      "Mentalmagie ist der Teil der Zauberkunst, der mit Gedanken arbeitet: Vorhersagen, scheinbares Gedankenlesen und beeinflusste Entscheidungen. Es handelt sich um eine Illusion und nicht um übernatürliche Fähigkeiten.",
+    metaTitle: "Was ist Mentalmagie? Definition und Effekte | Emilian Leber",
     metaDescription:
-      "Mentalmagie erklärt: Definition, typische Effekte, Unterschied zu Hellsehen oder Hypnose. Warum Mentalmagie auf Galas und Vorstandsdinner besonders wirksam ist.",
+      "Mentalmagie erklärt: Definition, typische Effekte und der Unterschied zu Hypnose und Hellsehen. Warum Vorhersagen und scheinbares Gedankenlesen so persönlich wirken.",
     sections: [
       {
         type: "heading",
@@ -170,7 +170,7 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Mentalmagie (englisch: Mentalism) ist die Zauber-Disziplin, die mit Eindrücken von Telepathie, Vorhersage und Gedankenkontrolle arbeitet. Der Mentalist führt Effekte vor, die wie echte parapsychologische Fähigkeiten wirken — ohne diese Fähigkeit zu beanspruchen.",
+          "Mentalmagie, englisch Mentalism, ist die Richtung der Zauberkunst, die den Eindruck von Telepathie, Vorhersage und Gedankenkontrolle erzeugt. Die Effekte wirken wie übersinnliche Fähigkeiten. Ein seriöser Mentalist behauptet aber nicht, solche Fähigkeiten zu besitzen.",
       },
       {
         type: "heading",
@@ -179,7 +179,7 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Mentalmagier nutzen eine Mischung aus Psychologie, Beobachtung, Suggestion und klassischer Magie-Technik. Es geht nicht um echtes Gedankenlesen, sondern um eine perfekt orchestrierte Illusion davon. Der Mentalist weiß was du wählen wirst, weil er dir die Wahl subtil vorgegeben hat.",
+          "Mentalmagier verbinden Psychologie, Beobachtung und Suggestion mit klassischer Zaubertechnik. Es geht nicht um echtes Gedankenlesen, sondern um die sorgfältig aufgebaute Illusion davon. Der Zuschauer hat das Gefühl, frei zu entscheiden. Tatsächlich wurde seine Wahl unauffällig gelenkt.",
       },
       {
         type: "heading",
@@ -188,10 +188,10 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "list",
         items: [
-          "Vorhersage — der Mentalist schreibt eine Auswahl auf, bevor der Zuschauer wählt",
-          "Buchprobe — die Vorhersage einer Buchseite die der Zuschauer zufällig wählt",
-          "Persönlichkeits-Effekte — der Mentalist beschreibt einen Fremden präzise",
-          "Zahlen- und Wort-Vorhersagen — am Anfang verschlossen, am Ende offen",
+          "Vorhersage: Der Mentalist schreibt etwas auf, bevor der Zuschauer seine Wahl trifft",
+          "Buchtest: Der Zuschauer wählt eine Seite in einem Buch, der Mentalist nennt ein Wort daraus",
+          "Beschreibung einer Person: Der Mentalist beschreibt jemanden treffend, den er nicht kennt",
+          "Zahlen und Wörter: Eine Vorhersage liegt von Beginn an verschlossen bereit und wird am Ende geöffnet",
         ],
       },
       {
@@ -201,32 +201,32 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Klassische Magie wird oft als \"Trick\" wahrgenommen — Mentalmagie wirkt persönlich, weil der Effekt im eigenen Kopf stattzufinden scheint. Drei Sekunden Stille nach der Auflösung ist das eigentliche Produkt eines Mentaleffekts. Vorstandsdinner, B2B-Galas und Premium-Hochzeiten setzen besonders auf Mentalmagie.",
+          "Klassische Zauberei wird oft als Trick wahrgenommen. Mentalmagie wirkt persönlicher, weil der Effekt scheinbar im eigenen Kopf stattfindet. Es geht um eine Zahl, einen Namen oder einen Gedanken, den nur der Zuschauer selbst kennen kann. Darum passt Mentalmagie gut zu Firmenfeiern, Abendessen im kleinen Kreis und Hochzeiten.",
       },
       {
         type: "heading",
-        text: "Mentalmagie vs. Hypnose vs. Hellsehen",
+        text: "Mentalmagie, Hypnose und Hellsehen im Vergleich",
       },
       {
         type: "paragraph",
         text:
-          "Hypnose erzeugt einen veränderten Bewusstseinszustand, Hellsehen behauptet echte parapsychologische Fähigkeiten. Mentalmagie tut beides nicht — sie nutzt Theater und Technik um den Eindruck zu erzeugen, dass etwas Übernatürliches passiert.",
+          "Hypnose versetzt Menschen in einen veränderten Bewusstseinszustand. Hellseher behaupten, echte übersinnliche Fähigkeiten zu haben. Mentalmagie tut beides nicht. Sie nutzt Technik und Darstellung, um den Eindruck zu erzeugen, dass etwas Unerklärliches geschieht.",
       },
     ],
     relatedTopics: ["close-up-magie", "buehnenshow"],
     relatedPages: [
-      { title: "Bühnenshow-Format", href: "/buehnenshow" },
-      { title: "Über mich", href: "/ueber-mich" },
+      { title: "Bühnenshow", href: "/buehnenshow" },
+      { title: "Über Emilian", href: "/ueber-mich" },
     ],
   },
   {
     slug: "buehnenshow",
     title: "Was ist eine Bühnenshow (Zauber)?",
     shortDefinition:
-      "Eine Bühnen-Zaubershow ist ein 15-60 Minuten durchkomponiertes Programm aus Magie, Comedy und Mentaleffekten, das vor einem sitzenden Publikum aufgeführt wird. Die Show hat dramatischen Aufbau, Pointen und ein finales Highlight — wie ein Theaterstück mit interaktiven Elementen.",
-    metaTitle: "Was ist eine Bühnen-Zaubershow? — Aufbau & Länge | Emilian Leber",
+      "Eine Bühnenshow ist ein zusammenhängendes Zauberprogramm, das für den ganzen Raum gespielt wird und alle Gäste gleichzeitig erreicht. Bei Emilian Leber dauert sie 15, 30 oder 45 Minuten und verbindet Zauberei, Mentalmagie und Comedy.",
+    metaTitle: "Was ist eine Bühnenshow? Aufbau und Dauer | Emilian Leber",
     metaDescription:
-      "Bühnen-Zaubershow erklärt: Definition, Aufbau, typische Längen (15-60 Min), Unterschied zu Close-Up, Technik-Anforderungen. Für Galas, Firmenfeiern, Theater-Slots.",
+      "Bühnenshow erklärt: Definition, Aufbau, Dauer von 15, 30 oder 45 Minuten, Unterschied zu Close-up und was der Raum braucht. Für Firmenfeiern, Hochzeiten und Galas.",
     sections: [
       {
         type: "heading",
@@ -235,7 +235,7 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Eine Bühnen-Zaubershow ist die klassische Form der Magie-Performance: der Künstler steht auf einer Bühne, das Publikum sitzt im Saal. Anders als Close-Up-Magie funktioniert die Show aus Distanz (5-20 Meter) und setzt auf größere visuelle Effekte, dramaturgischen Aufbau und oft Comedy-Elemente.",
+          "Bei einer Bühnenshow steht der Künstler vorn und das Publikum schaut gemeinsam zu. Anders als Close-up richtet sich die Show an alle Gäste gleichzeitig. Sie hat einen festen Aufbau mit Anfang, Steigerung und Finale. Gäste dürfen mitmachen, niemand muss.",
       },
       {
         type: "heading",
@@ -244,47 +244,47 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "list",
         items: [
-          "15 Min — Showblock zwischen anderen Programmpunkten",
-          "30 Min — Highlight-Show als Hauptauftritt",
-          "45-60 Min — abendfüllende Show für Theater und Galas",
+          "15 Minuten: ein kurzer Showblock zwischen anderen Programmpunkten",
+          "30 Minuten: die Show als eigener Programmpunkt des Abends",
+          "45 Minuten: die lange Fassung, wenn die Show im Mittelpunkt des Abends steht",
         ],
       },
       {
         type: "heading",
-        text: "Aufbau einer 30-Min-Show",
+        text: "Aufbau einer Show mit 30 Minuten",
       },
       {
         type: "list",
         items: [
-          "Min 1-3 — Hook: ein kurzer starker Effekt der das Publikum sofort hereinholt",
-          "Min 4-10 — Mentaleffekt mit Publikumsbeteiligung",
-          "Min 11-20 — Karten- oder Bühnen-Routine mit Comedy-Aufbau",
-          "Min 21-27 — längere Mentalmagie mit Saal-Beteiligung",
-          "Min 28-30 — Finale + Standing-Ovation-Moment",
+          "Einstieg: ein kurzer, klarer Effekt, der die Aufmerksamkeit im Raum bündelt",
+          "Mentalmagie mit Beteiligung einzelner Gäste",
+          "Eine Routine mit Karten oder anderen Gegenständen, die auf Comedy setzt",
+          "Ein längerer Teil mit Mentalmagie, an dem der ganze Saal beteiligt ist",
+          "Finale als Abschluss, auf den die Show hinläuft",
         ],
       },
       {
         type: "heading",
-        text: "Technik-Anforderungen",
+        text: "Was der Raum braucht",
       },
       {
         type: "paragraph",
         text:
-          "Standard: Mikrofon (Headset oder Handsender), Bühnenlicht (Frontspot reicht), bei größerem Setting Sound-Anlage für Einspieler. Bühne ab 2×1,5 m. Bei kleineren Settings (Restaurant-Saal, Hochzeit) auch ohne Bühne möglich.",
+          "Für die Bühnenshow reichen ein Mikrofon und ein paar Meter Platz, den alle gut sehen. Ist keine Bühne vorhanden, genügt eine freie Fläche im Saal. Ab etwa 80 Gästen ist ein Mikrofon nötig. Raum und Technik bespricht Emilian vorab im Erstgespräch am Telefon.",
       },
       {
         type: "heading",
-        text: "Wo wird Bühnenshow eingesetzt?",
+        text: "Wo wird eine Bühnenshow eingesetzt?",
       },
       {
         type: "paragraph",
         text:
-          "Klassisch: Galas, Firmen-Events, Hochzeiten als Übergang zum Tanz, Theater-Slots, Award-Shows, TV-Produktionen. Auch in Restaurant-Sälen mit erhöhter Plattform funktioniert eine kompakte Show.",
+          "Typische Anlässe sind Firmenfeiern, Weihnachtsfeiern, Galas und Hochzeiten, dort zum Beispiel vor der Eröffnung der Tanzfläche. Auch im Saal eines Restaurants funktioniert eine kurze Show. Ein guter Zeitpunkt ist nach dem Hauptgang, wenn die Gäste noch sitzen.",
       },
     ],
     relatedTopics: ["close-up-magie", "mentalmagie"],
     relatedPages: [
-      { title: "Bühnenshow-Format", href: "/buehnenshow" },
+      { title: "Bühnenshow", href: "/buehnenshow" },
       { title: "Firmenfeiern", href: "/firmenfeiern" },
     ],
   },
@@ -292,10 +292,10 @@ export const wissenTopics: WissenTopic[] = [
     slug: "zauberer-buchen",
     title: "Was kostet ein Zauberer?",
     shortDefinition:
-      "Die Kosten für einen professionellen Zauberer in Deutschland liegen je nach Format und Aufwand zwischen 500 € und 5000 €. Close-Up bei einem privaten Event startet im mittleren dreistelligen Bereich, Bühnenshows für Galas oder Firmenfeiern bewegen sich im vier- bis fünfstelligen Bereich.",
-    metaTitle: "Was kostet ein Zauberer? — Preise & Honorare 2026 | Emilian Leber",
+      "Was ein Zauberer kostet, hängt von Format, Dauer, Gästezahl, Anfahrt sowie Wochentag und Saison ab. Bei Emilian Leber gibt es nach einem kostenlosen Erstgespräch am Telefon ein schriftliches Angebot mit festem Preis.",
+    metaTitle: "Was kostet ein Zauberer? Wovon der Preis abhängt | Emilian Leber",
     metaDescription:
-      "Was kostet ein Zauberer? Realistische Preise für Close-Up, Bühnenshow, Magic Dinner und Hochzeitszauber. Was den Preis bestimmt und worauf man bei der Buchung achtet.",
+      "Was kostet ein Zauberer? Wovon der Preis abhängt, wie ein Angebot entsteht und woran Sie einen seriösen Anbieter erkennen. Mit kostenlosem Erstgespräch am Telefon.",
     sections: [
       {
         type: "heading",
@@ -304,54 +304,54 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "list",
         items: [
-          "Format: Close-Up ist günstiger als abendfüllende Bühnenshow",
-          "Dauer: 15 Min Showblock kostet weniger als 60 Min abendfüllend",
-          "Anfahrt: lokal günstiger als deutschlandweite Reise mit Übernachtung",
-          "Saison: Hochsaison (Mai-September, Dezember) teurer als Nebensaison",
-          "Briefing-Aufwand: personalisierte Routinen für Vorstandsdinner aufwändiger als Standard-Set",
-          "Erfahrung des Künstlers: Top-30-Prozent zahlen sich aus durch Verlässlichkeit",
+          "Format: Close-up, Bühnenshow oder eine Kombination aus beidem",
+          "Dauer: wie lange der Auftritt insgesamt geht",
+          "Gästezahl: wie viele Menschen an dem Abend erreicht werden sollen",
+          "Anfahrt: die Entfernung zum Veranstaltungsort, Emilian tritt in ganz Bayern auf",
+          "Wochentag und Saison: Wochenenden im Sommer und im Dezember sind besonders gefragt",
+          "Vorbereitung: Inhalte, die eigens auf den Anlass zugeschnitten werden, brauchen mehr Vorlauf",
         ],
       },
       {
         type: "heading",
-        text: "Realistische Preisspannen",
+        text: "Wie entsteht das Angebot?",
       },
       {
         type: "list",
         items: [
-          "60 Min Close-Up bei lokalem Event: 500-900 €",
-          "30 Min Bühnenshow in Bayern: 800-1.500 €",
-          "60 Min abendfüllende Show: 1.500-3.500 €",
-          "Magic Dinner privat (3-4h, 30-50 Gäste): 1.500-4.000 € + Anfahrt",
-          "Hochzeit komplett (Empfang + Dinner + Bühne): 2.000-5.000 €",
+          "Die Anfrage läuft über das Formular, das Büro Emilian Leber meldet sich innerhalb von 24 Stunden",
+          "Es folgt ein Erstgespräch am Telefon, etwa 20 Minuten lang und kostenlos",
+          "Im Gespräch geht es um Anlass, Ablauf, Raum und Gästezahl",
+          "Danach erhalten Sie ein schriftliches Angebot mit festem Preis",
+          "Eine pauschale Preisliste gibt es nicht, weil jede Feier andere Voraussetzungen hat",
         ],
       },
       {
         type: "heading",
-        text: "Was kommt zusätzlich?",
+        text: "Was gehört außerdem ins Angebot?",
       },
       {
         type: "list",
         items: [
-          "Anfahrt: km-Pauschale oder Spesen-Inklusivvereinbarung",
-          "Übernachtung bei Auswärts-Engagements: 3-4-Sterne-Hotel",
-          "Mehrwertsteuer (19%) bei gewerblichen Anbietern",
-          "Optional: Soundtechniker, Lichtdesigner, zweiter Künstler für große Empfänge",
+          "Anfahrt: Sie richtet sich nach der Entfernung und steht im Angebot",
+          "Übernachtung: Sie kann bei weiter Anreise und spätem Ende nötig sein",
+          "Umsatzsteuer: Emilian ist Kleinunternehmer nach § 19 UStG, im Angebot wird keine Umsatzsteuer berechnet",
+          "Technik: Mikrofon und Ton für die Bühnenshow, falls der Veranstaltungsort nichts stellt",
         ],
       },
       {
         type: "heading",
-        text: "Was unterscheidet einen seriösen Anbieter?",
+        text: "Woran erkennen Sie einen seriösen Anbieter?",
       },
       {
         type: "list",
         items: [
-          "Transparentes Angebot mit allen Positionen ausgewiesen",
-          "Schriftlicher Vertrag mit Storno-Regelung",
-          "Klare Briefing-Phase vor dem Event (kostenloses Vorgespräch)",
-          "Realistische Referenzen mit Telefonnummern (auf Anfrage)",
-          "GoBD-konforme Rechnung mit MwSt",
-          "Versicherung (Berufshaftpflicht)",
+          "Ein verständliches Angebot, in dem alle Positionen aufgeführt sind",
+          "Ein schriftlicher Vertrag mit einer Regelung zur Stornierung",
+          "Ein kostenloses Erstgespräch vor der Buchung",
+          "Nachprüfbare Bewertungen, bei Emilian sind es 5,0 Sterne bei Google",
+          "Eine ordnungsgemäße Rechnung mit allen Pflichtangaben",
+          "Eine Berufshaftpflichtversicherung",
         ],
       },
     ],
@@ -365,11 +365,11 @@ export const wissenTopics: WissenTopic[] = [
     slug: "hochzeitszauberer",
     title: "Was ist ein Hochzeitszauberer?",
     shortDefinition:
-      "Ein Hochzeitszauberer ist ein professioneller Magier, der speziell auf Hochzeiten auftritt und die typischen Wartezeiten — Sektempfang nach Trauung, Pausen zwischen den Gängen, Zeit vor dem Tanz — mit Close-Up-Magie und einer Bühnenshow überbrückt. Funktion: Eisbrecher zwischen verschiedenen Gästegruppen.",
+      "Ein Hochzeitszauberer ist ein Zauberkünstler, der auf Hochzeiten auftritt und die typischen Wartezeiten füllt: den Sektempfang nach der Trauung, die Pausen zwischen den Gängen und die Zeit vor dem Tanz. Mit Close-up und einer Bühnenshow bringt er Gäste ins Gespräch, die sich vorher nicht kannten.",
     metaTitle:
-      "Was ist ein Hochzeitszauberer? — Aufgaben & Slots | Emilian Leber",
+      "Was ist ein Hochzeitszauberer? Aufgaben und Zeitpunkte | Emilian Leber",
     metaDescription:
-      "Hochzeitszauberer erklärt: Was er macht, an welchen Slots der Auftritt sinnvoll ist (Sektempfang, Dinner, vor Tanz), wie er Familien-Eisbrecher wird. Über 100 Hochzeiten Erfahrung.",
+      "Hochzeitszauberer erklärt: was er macht, wann der Auftritt passt (Sektempfang, Essen, vor dem Tanz) und worauf Sie bei der Auswahl achten sollten.",
     sections: [
       {
         type: "heading",
@@ -378,18 +378,18 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Ein Hochzeitszauberer überbrückt die drei klassischen Wartezeiten einer Hochzeit: Sektempfang nach der Trauung, Pausen zwischen den Gängen, Zeit vor dem Tanz. Mit Close-Up-Magie wandert er zwischen den Gästegruppen und sorgt dafür, dass aus Wartezeit Programm wird.",
+          "Ein Hochzeitszauberer füllt die drei typischen Wartezeiten einer Hochzeit: den Sektempfang nach der Trauung, die Pausen zwischen den Gängen und die Zeit vor dem Tanz. Mit Close-up geht er von Gruppe zu Gruppe. Die Gäste haben in dieser Zeit etwas zu erleben, während das Brautpaar zum Beispiel beim Fotografen ist.",
       },
       {
         type: "heading",
-        text: "An welchen Slots sinnvoll?",
+        text: "Zu welchen Zeitpunkten ist der Auftritt sinnvoll?",
       },
       {
         type: "list",
         items: [
-          "Sektempfang (nach Trauung): 45-60 Min Close-Up als Eisbrecher zwischen Familien-Zweigen",
-          "Dinner (zwischen Vorspeise und Hauptgang): Tisch-zu-Tisch, 5-7 Min pro Tafel",
-          "Vor dem Tanz: 20-Min-Bühnen-Highlight als emotionaler Höhepunkt",
+          "Sektempfang nach der Trauung: 45 bis 60 Minuten Close-up, von Gruppe zu Gruppe",
+          "Essen: Zauberei an den Tischen zwischen den Gängen, 5 bis 7 Minuten pro Tisch",
+          "Vor dem Tanz: eine Bühnenshow mit 15, 30 oder 45 Minuten für alle Gäste gemeinsam",
         ],
       },
       {
@@ -399,20 +399,20 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Hochzeiten haben zwei Probleme: lange Wartezeiten zwischen Programmpunkten und Gäste die sich nicht kennen (Familie Bräutigam vs. Familie Braut vs. Freundeskreis). Ein Hochzeitszauberer löst beides — er füllt die Wartezeit mit Programm und ist sozialer Eisbrecher zwischen den Gruppen.",
+          "Auf Hochzeiten gibt es lange Pausen zwischen den Programmpunkten. Dazu kommen Gäste, die sich untereinander nicht kennen: die Familie der Braut, die Familie des Bräutigams und die Freundeskreise. Zauberei hilft bei beidem. Sie füllt die Wartezeit, und wer zusammen staunt, kommt danach leichter ins Gespräch.",
       },
       {
         type: "heading",
-        text: "Worauf achten bei der Auswahl?",
+        text: "Worauf sollten Sie bei der Auswahl achten?",
       },
       {
         type: "list",
         items: [
-          "Erfahrung speziell mit Hochzeiten (min. 20 Auftritte)",
-          "Persönlichkeit passt zum Brautpaar (Tonalität: elegant vs. comedy-lastig)",
-          "Vorgespräch kostenlos (Briefing über Trauzeugen, Anekdoten, Tabus)",
-          "Schriftlicher Vertrag mit Anzahlung + Storno-Regelung",
-          "Echte Referenzen von anderen Hochzeiten (auf Anfrage)",
+          "Erfahrung mit Hochzeiten und ihrem Ablauf",
+          "Eine Art, die zum Brautpaar passt, eher elegant oder eher humorvoll",
+          "Ein kostenloses Erstgespräch, in dem Ablauf, Wünsche und Tabus besprochen werden",
+          "Ein schriftlicher Vertrag mit klarer Regelung zu Anzahlung und Stornierung",
+          "Nachprüfbare Bewertungen anderer Brautpaare",
         ],
       },
       {
@@ -422,12 +422,12 @@ export const wissenTopics: WissenTopic[] = [
       {
         type: "paragraph",
         text:
-          "Reines Close-Up beim Sektempfang startet im mittleren dreistelligen Bereich. Voller Tag (Empfang + Dinner + Bühne) liegt im vier- bis fünfstelligen Bereich. Anfahrt und Übernachtung kommen je nach Entfernung dazu.",
+          "Der Preis hängt von Format, Dauer, Gästezahl, Anfahrt sowie Wochentag und Saison ab. Close-up nur beim Sektempfang ist ein kleinerer Umfang als eine Begleitung über Empfang, Essen und Bühnenshow. Nach dem Erstgespräch am Telefon erhalten Sie von Emilian ein schriftliches Angebot mit festem Preis.",
       },
     ],
     relatedTopics: ["close-up-magie", "zauberer-buchen"],
     relatedPages: [
-      { title: "Hochzeit Format-Seite", href: "/hochzeit" },
+      { title: "Zauberer für die Hochzeit", href: "/hochzeit" },
       { title: "Hochzeitszauberer Regensburg", href: "/zauberer-hochzeit/regensburg" },
     ],
   },

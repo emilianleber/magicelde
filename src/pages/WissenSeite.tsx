@@ -224,7 +224,7 @@ const Inner = ({ topic }: { topic: WissenTopic }) => {
       <FinalCTA
         title={
           <>
-            Bereit fuer dein Event? <span style={{ color: MAGENTA }}>Magisch.</span>
+            Bereit für dein Event? <span style={{ color: MAGENTA }}>Magisch.</span>
           </>
         }
         sub="Schick mir Datum, Anlass, Gästezahl und Location — Antwort innerhalb 24 Stunden mit Konzept-Vorschlag und Angebot."

@@ -51,7 +51,7 @@ export default function Weihnachtsfeier() {
         items={[
           { v: "200+", l: "Events seit 2016" },
           { v: "100+", l: "Firmen-Events — vom Team-Abend bis zur Gala" },
-          { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024)" },
+          { v: "2x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024)" },
           { v: "ab 395 €", l: "Transparentes Angebot binnen 24 Stunden" },
         ]}
       />

@@ -172,7 +172,6 @@ const StartDemo = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Emilian Leber — Comedy-Zauberer aus Regensburg" />
         <meta property="og:description" content="Bühnenshow, Close-Up und Magic Dinner für Hochzeiten, Firmenfeiern und Events. Deutschlandweit." />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" />
       </Helmet>
 
       <style>{`

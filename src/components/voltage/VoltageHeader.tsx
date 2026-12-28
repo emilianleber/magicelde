@@ -54,7 +54,7 @@ export default function VoltageHeader({ scrolled }: { scrolled: boolean }) {
           <a href={EMAIL_HREF} className="hover:text-white inline-flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> el@magicel.de</a>
           <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Regensburg & deutschlandweit</span>
         </div>
-        <span className="inline-flex items-center gap-2" style={{ color: WHITE }}><span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: COBALT }} /> Termine 2026 frei</span>
+        <span className="inline-flex items-center gap-2" style={{ color: WHITE }}><span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: COBALT }} /> Termine 2027 frei</span>
       </div>
 
       {/* Sticky-Nav */}

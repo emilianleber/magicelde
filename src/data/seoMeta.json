@@ -2,88 +2,96 @@
   "_hinweis": "Single Source fuer <title> + meta description. Gelesen von VoltageShell (Browser) UND scripts/inject-meta.mjs (vorgerendertes HTML fuer Google). Vorher standen dort zwei verschiedene Titel pro Seite. Regeln: Titel max. 60 Zeichen, Beschreibung 120-155 Zeichen (mit laengstem Stadtnamen), Keyword + Region vorne, Aufruf am Ende. Pruefung: node scripts/check-seo-meta.mjs",
   "pages": {
     "/": {
-      "title": "Zauberer Regensburg & Bayern — Emilian Leber | Comedy-Magie",
-      "description": "Emilian Leber, Zauberer aus Regensburg: Close-Up, Comedy-Show & Magic Dinner für Firmenfeier, Weihnachtsfeier & Hochzeit in Bayern. Jetzt anfragen."
+      "title": "Zauberer Regensburg und Bayern: Emilian Leber",
+      "description": "Emilian Leber, Zauberer aus Regensburg: Close-up bei den Gästen und Bühnenshow für Hochzeit, Firmenfeier und Weihnachtsfeier in Bayern. 5,0 Sterne bei Google."
     },
     "/hochzeit": {
-      "title": "Zauberer für Hochzeit in Bayern — Emilian Leber",
-      "description": "Hochzeitszauberer aus Regensburg: Close-Up beim Sektempfang, Magie am Tisch, Show vor dem Tanz. 100+ Hochzeiten, 5,0★ bei Google. Jetzt anfragen."
+      "title": "Zauberer für die Hochzeit in Bayern | Emilian Leber",
+      "description": "Hochzeitszauberer aus Regensburg: Close-up beim Sektempfang und eine Show für alle Gäste. Mit Erstgespräch am Telefon. 5,0 Sterne bei Google."
     },
     "/firmenfeiern": {
-      "title": "Zauberer für Firmenfeier in Bayern — Emilian Leber",
-      "description": "Zauberer für Firmenfeier, Weihnachtsfeier & Gala in Regensburg, München, Nürnberg: Close-Up & Comedy-Show, auf eure Firma zugeschnitten. Jetzt anfragen."
+      "title": "Zauberer für die Firmenfeier in Bayern | Emilian Leber",
+      "description": "Showact für Firmenfeier, Kundenabend und Jubiläum: Close-up beim Empfang und Bühnenshow mit 15, 30 oder 45 Minuten. Zauberer Emilian Leber aus Regensburg."
     },
     "/zauberer-weihnachtsfeier": {
-      "title": "Zauberer Weihnachtsfeier — Regensburg & Bayern | Emilian Leber",
-      "description": "Zauberer für eure Weihnachtsfeier in Regensburg, München & Nürnberg: Close-Up, Bühnenshow oder Magic Dinner. Ab 395 €. Jetzt Dezember-Termin sichern."
+      "title": "Zauberer für die Weihnachtsfeier in Bayern | Emilian Leber",
+      "description": "Showact für die Weihnachtsfeier: Close-up an den Tischen und Bühnenshow zwischen den Gängen. Emilian Leber aus Regensburg. Dezembertermine früh anfragen."
+    },
+    "/zauberer-sommerfest": {
+      "title": "Zauberer fürs Sommerfest in Bayern | Emilian Leber",
+      "description": "Showact fürs Sommerfest: Emilian Leber zaubert im Freien von Gruppe zu Gruppe und als Programmpunkt am Abend. Für Firmen und Vereine in Regensburg und Bayern."
     },
     "/magic-dinner": {
-      "title": "Magic Dinner Regensburg & Bayern — Zauberer Emilian Leber",
-      "description": "Magic Dinner: Mehrgänge-Menü mit Zauberei direkt am Tisch und Show zwischen den Gängen. Für Firmen & private Feiern in Bayern. 5,0★ bei Google. Jetzt anfragen."
+      "title": "Magic Dinner Regensburg: Menü und Zaubershow | Emilian Leber",
+      "description": "Magic Dinner im Restaurant Wald & Wiese in Sinzing bei Regensburg: Menü mit drei Gängen und Zaubershow mit Emilian Leber. Termine und Karten."
     },
     "/buehnenshow": {
-      "title": "Zaubershow buchen — Comedy & Mentalmagie | Emilian Leber",
-      "description": "Zaubershow für Firmenfeier, Gala & Weihnachtsfeier: 15–60 Min Comedy und Mentalmagie vom Greatest-Talent-Finalisten. Aus Regensburg. Jetzt anfragen."
+      "title": "Zaubershow buchen: 15, 30 oder 45 Minuten | Emilian Leber",
+      "description": "Bühnenshow mit Zauberei, Mentalmagie und Humor für Firmenfeier, Gala und Hochzeit. Emilian Leber, Finalist bei Greatest Talent, aus Regensburg."
     },
     "/close-up": {
-      "title": "Close-Up Zauberer — Tischzauberei & Walk-Around | Emilian Leber",
-      "description": "Close-Up Magie direkt am Tisch: Karten, Münzen und Mentaleffekte beim Empfang und zwischen den Gängen. Zauberer aus Regensburg, 5,0★ bei Google. Jetzt anfragen."
+      "title": "Close-up-Zauberer: Zauberei bei den Gästen | Emilian Leber",
+      "description": "Close-up beim Empfang und an den Tischen: Zauberei aus nächster Nähe, ohne Bühne und ohne Technik. Emilian Leber aus Regensburg. 5,0 Sterne bei Google."
     },
     "/geburtstage": {
-      "title": "Zauberer für Geburtstag & Jubiläum — Emilian Leber",
-      "description": "Zauberer für runde Geburtstage & Jubiläen: Close-Up am Tisch und Comedy-Show für Erwachsene. 80+ Feiern begleitet, aus Regensburg. Jetzt anfragen."
+      "title": "Zauberer für Geburtstag und Jubiläum | Emilian Leber",
+      "description": "Zauberer für runde Geburtstage und Jubiläen: Close-up bei den Gästen und eine Show für alle. Emilian Leber aus Regensburg, Auftritte in ganz Bayern."
     },
     "/comedy-zauberei": {
-      "title": "Comedy-Zauberer buchen — Emilian Leber | Magie mit Pointe",
-      "description": "Comedy-Zauberei, bei der gestaunt und gelacht wird: für Firmenfeier, Gala & Weihnachtsfeier in Bayern. Zauberer aus Regensburg. Jetzt anfragen."
+      "title": "Comedy-Zauberer buchen: Show mit Humor | Emilian Leber",
+      "description": "Comedy-Zauberei, bei der gestaunt und gelacht wird: Bühnenshow für Firmenfeier, Gala und Weihnachtsfeier in Bayern. Emilian Leber aus Regensburg."
     },
     "/moderation": {
-      "title": "Moderator & Zauberer für Events — Emilian Leber",
-      "description": "Event-Moderation mit magischen Elementen: Emilian Leber führt durch Firmenfeier, Gala und Preisverleihung — mit Magie zwischen den Programmpunkten."
+      "title": "Moderator und Zauberer für Veranstaltungen | Emilian Leber",
+      "description": "Moderation mit Zauberei: Emilian Leber führt durch Firmenfeier, Gala und Preisverleihung und zaubert zwischen den Programmpunkten."
     },
     "/event-agenturen": {
-      "title": "Zauberer für Event-Agenturen — Emilian Leber | Showact",
-      "description": "Verlässlicher Showact für Event-Agenturen: Pressekit, Tech-Rider, Antwort in 24 Stunden. Über 100 Firmen-Events, aus Regensburg bayernweit buchbar."
+      "title": "Zauberer für Eventagenturen: Showact | Emilian Leber",
+      "description": "Showact für Eventagenturen: Close-up und Bühnenshow, klare Absprachen, Unterlagen für die Planung. Emilian Leber aus Regensburg, Auftritte in ganz Bayern."
     },
     "/messe-magier": {
-      "title": "Messe-Zauberer — Standmagie & Leads | Emilian Leber",
-      "description": "Messe-Zauberer Emilian Leber: Standmagie, die Besucher anzieht und Gespräche eröffnet. Routinen mit eurem Produkt, professioneller Auftritt."
+      "title": "Zauberer für die Messe: Close-up am Stand | Emilian Leber",
+      "description": "Zauberer am Messestand: Emilian Leber bringt Besucher zum Stehenbleiben und eröffnet Gespräche für Ihr Standteam. Aus Regensburg, Messen in ganz Bayern."
     },
     "/referenzen": {
-      "title": "Referenzen & Bewertungen — Zauberer Emilian Leber",
-      "description": "VKB, STRABAG, XXXLutz, Sparkasse, Stadt Regensburg und mehr: Referenzen mit Anlass, Konzept und Kundenstimmen. 5,0★ bei 16 Google-Rezensionen."
+      "title": "Referenzen: Firmen, Städte und Veranstalter | Emilian Leber",
+      "description": "Für wen Emilian Leber gezaubert hat: Unternehmen, Städte und Veranstalter mit Anlass, Format und Stimmen. 5,0 Sterne bei Google."
     },
     "/ueber-mich": {
-      "title": "Über Emilian Leber — Zauberer & Mentalist aus Regensburg",
-      "description": "Emilian Leber, Zauberer & Mentalist aus Regensburg: seit 2016 über 200 Events, dreifacher TV-Finalist. Comedy-Magie für Firmen, Hochzeiten & Feiern."
+      "title": "Über Emilian Leber: Zauberer aus Regensburg",
+      "description": "Emilian Leber, Zauberkünstler aus Regensburg: Finalist bei Greatest Talent und Talents of Magic, eigenes Magic Dinner, Auftritte für Firmen und Hochzeiten."
     },
     "/kontakt": {
-      "title": "Kontakt — Zauberer Emilian Leber anfragen",
-      "description": "Zauberer Emilian Leber unverbindlich anfragen: Datum, Ort und Anlass genügen. Antwort mit Angebot innerhalb von 24 Stunden. Aus Regensburg, bayernweit."
+      "title": "Kontakt: Zauberer Emilian Leber anfragen",
+      "description": "Emilian Leber unverbindlich anfragen: Datum, Ort und Anlass genügen. Das Büro meldet sich innerhalb von 24 Stunden und vereinbart das Erstgespräch."
     },
     "/buchung": {
-      "title": "Zauberer buchen — unverbindlich anfragen | Emilian Leber",
-      "description": "Zauberer buchen für Firmenfeier, Weihnachtsfeier, Hochzeit oder Geburtstag: kurz anfragen, Angebot binnen 24 Stunden. Emilian Leber aus Regensburg."
+      "title": "Zauberer buchen: unverbindlich anfragen | Emilian Leber",
+      "description": "Zauberer für Hochzeit, Firmenfeier oder Weihnachtsfeier anfragen: kurzes Formular, Rückmeldung innerhalb von 24 Stunden, Erstgespräch am Telefon."
+    },
+    "/show-planer": {
+      "title": "Show-Planer: Welche Zaubershow passt? | Emilian Leber",
+      "description": "Drei Fragen, ein Vorschlag: Der Show-Planer zeigt, ob Close-up am Tisch, eine Bühnenshow oder beides zu Anlass und Gästezahl passt. Kostenlos und unverbindlich."
     },
     "/faq": {
-      "title": "FAQ — Zauberer buchen: Kosten & Ablauf | Emilian Leber",
-      "description": "Was kostet ein Zauberer, wie läuft der Abend ab, welches Format passt? Antworten zu Close-Up, Bühnenshow und Magic Dinner von Emilian Leber."
+      "title": "Zauberer buchen: häufige Fragen | Emilian Leber",
+      "description": "Wie läuft die Buchung ab, welches Format passt, was braucht es vor Ort? Antworten zu Close-up, Bühnenshow und Magic Dinner mit Emilian Leber."
     },
     "/tickets": {
-      "title": "Tickets & Termine 2027: Magic Dinner | Emilian Leber",
-      "description": "Zusatztermin: Magic Dinner am Sa 27.02.2027 im Wald & Wiese, Sinzing bei Regensburg — 3-Gänge-Menü + Show für 89,90 €. Der 20.02. ist ausverkauft."
+      "title": "Tickets und Termine 2027: Magic Dinner | Emilian Leber",
+      "description": "Zusatztermin: Magic Dinner am Sa 27.02.2027 im Wald & Wiese, Sinzing bei Regensburg, 3-Gänge-Menü und Show für 89,90 €. Der 20.02. ist ausverkauft."
     },
     "/tickets/magic-dinner-regensburg-sinzing-2027": {
-      "title": "Magic Dinner bei Regensburg: 20.02.2027 – ausverkauft",
-      "description": "Dinnershow im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü + Zauberei, Mentalmagie & Comedy mit Emilian Leber. Sa 20.02.2027 ist ausverkauft — Zusatztermin am 27.02.2027."
+      "title": "Magic Dinner bei Regensburg: 20.02.2027, ausverkauft",
+      "description": "Dinnershow im Wald & Wiese, Sinzing bei Regensburg: Menü mit drei Gängen und Zaubershow mit Emilian Leber. 20.02.2027 ausverkauft, Zusatztermin am 27.02."
     },
     "/tickets/magic-dinner-regensburg-sinzing-2027-02-27": {
-      "title": "Magic Dinner bei Regensburg: 27.02.2027 – Tickets",
-      "description": "Zusatztermin im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü + Zauberei, Mentalmagie & Comedy mit Emilian Leber. Sa 27.02.2027, 89,90 € p. P."
+      "title": "Magic Dinner bei Regensburg: 27.02.2027: Tickets",
+      "description": "Zusatztermin im Wald & Wiese, Sinzing bei Regensburg: 3-Gänge-Menü und Zauberei, Mentalmagie & Comedy mit Emilian Leber. Sa 27.02.2027, 89,90 € pro Person"
     }
   },
   "city": {
-    "title": "Zauberer {stadt} buchen — Emilian Leber",
-    "description": "Zauberer für {stadt}: Close-Up, Comedy-Show & Magic Dinner für Firmenfeier, Weihnachtsfeier, Hochzeit. 200+ Events, 5,0★ bei Google."
+    "title": "Zauberer {stadt} buchen | Emilian Leber",
+    "description": "Zauberer für {stadt}: Close-up und Bühnenshow für Firmenfeier, Weihnachtsfeier und Hochzeit. Emilian Leber, 5,0 Sterne bei Google."
   }
 }

@@ -180,30 +180,6 @@ const EngagementPopup = () => {
       }
     };
 
-    // 3) Visibility-change (tab switch / mobile background)
-    let visibilityArmed = false;
-    const armVisibility = setTimeout(() => {
-      visibilityArmed = true;
-    }, 5000);
-    const handleVisibility = () => {
-      if (triggered.current || !visibilityArmed) return;
-      if (document.visibilityState === "hidden") {
-        if (DEBUG) console.log("[Popup] visibility hidden");
-        trigger();
-      }
-    };
-
-    // 4) Window blur — losing focus to other window
-    let blurArmed = false;
-    const armBlur = setTimeout(() => {
-      blurArmed = true;
-    }, 5000);
-    const handleBlur = () => {
-      if (triggered.current || !blurArmed) return;
-      if (DEBUG) console.log("[Popup] window blur");
-      trigger();
-    };
-
     // 5) beforeunload as fallback (some browsers cancel the popup but it covers some)
     const handleBeforeUnload = () => {
       // We can't actually show the popup here, but mark intent so on next page-show it shows
@@ -214,19 +190,13 @@ const EngagementPopup = () => {
     html.addEventListener("mouseleave", handleHtmlMouseLeave);
     document.addEventListener("mouseout", handleDocMouseOut);
     document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("visibilitychange", handleVisibility);
-    window.addEventListener("blur", handleBlur);
     window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
       clearTimeout(timer);
-      clearTimeout(armVisibility);
-      clearTimeout(armBlur);
       html.removeEventListener("mouseleave", handleHtmlMouseLeave);
       document.removeEventListener("mouseout", handleDocMouseOut);
       document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("visibilitychange", handleVisibility);
-      window.removeEventListener("blur", handleBlur);
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

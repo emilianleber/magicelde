@@ -45,7 +45,7 @@ export default function Geburtstage() {
       <Stats
         items={[
           { v: "200+", l: "Events seit 2016" },
-          { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
+          { v: "2x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
           { v: "Top 30", l: "Dt. Jugendmeisterschaft der Zauberkunst 2024" },
           { v: "TVA 2025", l: "TV-Auftritt im regionalen Fernsehen" },
           { v: "5,0★", l: "16 Google-Rezensionen" },
@@ -135,7 +135,7 @@ export default function Geburtstage() {
           { q: "Geht die Show auch auf Englisch?", a: "Ja, ich spiele auf Deutsch und Englisch. Bei internationalen Gästen oder gemischten Familien passe ich die Show entsprechend an, ohne dass der Humor verloren geht." },
           { q: "Wie weit reist du an und wie individuell ist die Show?", a: "Basis ist Bayern rund um Regensburg, ich bin aber deutschlandweit unterwegs — seit 2016 mit über 200 Events. Ich arbeite persönliche Insider zum Jubilar ein, sodass die Show genau auf eure Feier zugeschnitten ist." },
           { q: "Eignet sich die Show auch für runde Geburtstage und eine Goldene Hochzeit?", a: "Ja, genau dafür ist sie gemacht. Vom runden 50er und 60er bis zur Goldenen Hochzeit und zum großen Familienjubiläum binde ich Anekdoten zum Jubelpaar oder Jubilar ein. Über 100 Hochzeiten und Feiern habe ich seit 2016 begleitet, mit 5,0 Sternen bei 16 Google-Rezensionen." },
-          { q: "Was unterscheidet dich von anderen Geburtstags-Zauberern?", a: "Ich bin dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inklusive Kreativpreis), stand 2024 bei der Deutschen Jugendmeisterschaft der Zauberkunst unter den Top 30 und war 2025 im TVA-Fernsehen zu sehen. Diese Bühnen-Routine fließt direkt in eure Feier ein — comedy-lastig, herzlich und mit echten Insidern." },
+          { q: "Was unterscheidet dich von anderen Geburtstags-Zauberern?", a: "Ich bin zweifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 inklusive Kreativpreis), stand 2024 bei der Deutschen Jugendmeisterschaft der Zauberkunst unter den Top 30 und war 2025 im TVA-Fernsehen zu sehen. Diese Bühnen-Routine fließt direkt in eure Feier ein — comedy-lastig, herzlich und mit echten Insidern." },
         ]}
       />
 

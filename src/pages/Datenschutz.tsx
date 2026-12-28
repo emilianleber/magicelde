@@ -152,9 +152,8 @@ const Datenschutz = () => (
                 .
               </p>
               <p className="mt-3">
-                Schriftarten werden von Google Fonts geladen. Beim ersten
-                Laden der Seite wird eine Verbindung zu Google-Servern
-                hergestellt.
+                Die Schriftarten liegen auf dem eigenen Server. Beim Laden der
+                Seite wird dafür keine Verbindung zu Google hergestellt.
               </p>
             </div>
 

@@ -1,6 +1,5 @@
 import Chatbot from "./Chatbot";
-import VoltageHeader from "@/components/voltage/VoltageHeader";
-import VoltageFooter from "@/components/voltage/VoltageFooter";
+import { Kopf27, Fuss27 } from "@/s27/Rahmen";
 import { VoltageGlobalStyle, WHITE, INK, SANS } from "@/components/voltage/theme";
 
 interface PageLayoutProps {
@@ -18,10 +17,10 @@ const PageLayout = ({ children }: PageLayoutProps) => {
     <div className="voltage-root" style={{ background: WHITE, color: INK, fontFamily: SANS }}>
       <VoltageGlobalStyle />
       <div className="fixed top-0 left-0 right-0 z-50">
-        <VoltageHeader scrolled={true} />
+        <Kopf27 />
       </div>
       <main>{children}</main>
-      <VoltageFooter />
+      <Fuss27 />
       <Chatbot />
     </div>
   );

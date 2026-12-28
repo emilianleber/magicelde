@@ -32,7 +32,7 @@ export default function Firmenfeiern() {
       <Stats
         items={[
           { v: "200+", l: "Events seit 2016" },
-          { v: "3x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
+          { v: "2x", l: "TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 + Kreativpreis)" },
           { v: "Top 30", l: "Dt. Jugendmeisterschaft 2024 · TVA TV-Auftritt 2025" },
           { v: "5,0★", l: "16 Google-Rezensionen · 100+ Hochzeiten begleitet" },
         ]}
@@ -143,7 +143,7 @@ export default function Firmenfeiern() {
           },
           {
             q: "Welche Erfahrung und Auszeichnungen bringt Emilian mit?",
-            a: "Über 200 Events seit 2016 und mehr als 100 begleitete Hochzeiten. Dreifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 plus Kreativpreis), Top 30 bei der Deutschen Jugendmeisterschaft 2024 und TV-Auftritt bei TVA 2025. Bewertet mit 5,0 Sternen bei 16 Google-Rezensionen — Erfahrung, die euch Sicherheit für euren Firmenanlass gibt.",
+            a: "Über 200 Events seit 2016 und mehr als 100 begleitete Hochzeiten. Zweifacher TV-Finalist (Greatest Talent 2023, Talents of Magic 2024 plus Kreativpreis), Top 30 bei der Deutschen Jugendmeisterschaft 2024 und TV-Auftritt bei TVA 2025. Bewertet mit 5,0 Sternen bei 16 Google-Rezensionen — Erfahrung, die euch Sicherheit für euren Firmenanlass gibt.",
           },
           {
             q: "Was ist im Preis enthalten und gibt es versteckte Kosten?",

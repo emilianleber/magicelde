@@ -86,13 +86,13 @@ export default function DemoBuehnenshow() {
         eyebrow="Kein Risiko"
         title={<>Routine, die euch <span style={{ color: COBALT }}>Sicherheit</span> gibt.</>}
         paras={[
-          "Über 200 Events seit 2016 — von der Hochzeit bis zur TV-Bühne. 3× TV-Finalist, dabei jeder Auftritt vorbereitet und auf euren Anlass abgestimmt.",
+          "Über 200 Events seit 2016 — von der Hochzeit bis zur TV-Bühne. 2× TV-Finalist, dabei jeder Auftritt vorbereitet und auf euren Anlass abgestimmt.",
           "Headset und Ton sind inklusive, die Bühne braucht nur 2 × 1,5 m. Tech-Rider auf Anfrage. Ihr müsst euch um nichts kümmern.",
         ]}
         image={darkImg}
         imageAlt="Emilian Leber auf der Bühne mit Mikrofon"
         imgPos="center"
-        badge="3× TV-Finalist"
+        badge="2× TV-Finalist"
       />
 
       <PullQuote review={REAL_REVIEWS.lehmann} />
@@ -123,7 +123,7 @@ export default function DemoBuehnenshow() {
           },
           {
             q: "Wie individuell lässt sich die Show anpassen?",
-            a: "Jeder Auftritt wird auf euren Anlass abgestimmt - Länge, Tonalität von Premium bis Comedy und der Einbau ins Programm. Mit über 200 Events seit 2016 und 3x TV-Finalist-Erfahrung passt die Drama-Kurve auf Hochzeit, Firmenfeier oder Gala.",
+            a: "Jeder Auftritt wird auf euren Anlass abgestimmt - Länge, Tonalität von Premium bis Comedy und der Einbau ins Programm. Mit über 200 Events seit 2016 und 2x TV-Finalist-Erfahrung passt die Drama-Kurve auf Hochzeit, Firmenfeier oder Gala.",
           },
         ]}
       />
