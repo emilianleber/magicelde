@@ -46,6 +46,39 @@ export default function Seite({ pfad, farbe = "#2438ff", titel, beschreibung, no
     return () => document.removeEventListener("click", klick);
   }, []);
 
+  // Ersatz für Browser ohne scrollgesteuerte CSS-Animationen (Firefox, ältere
+  // Safari-/iOS-Versionen): .rv-Elemente blenden per IntersectionObserver ein.
+  // Die Klasse "nt" schaltet das Ausgangsbild erst ein, wenn das Skript läuft,
+  // ohne JavaScript bleibt alles sichtbar.
+  useEffect(() => {
+    if (typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: view()")) return;
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wurzel = document.querySelector<HTMLElement>(".s27");
+    if (!wurzel) return;
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("da");
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+    );
+    const melde = () => wurzel.querySelectorAll(".rv:not(.da)").forEach((el) => io.observe(el));
+    wurzel.classList.add("nt");
+    melde();
+    // Nachgeladene Abschnitte (lazy) ebenfalls erfassen.
+    const mo = new MutationObserver(melde);
+    mo.observe(wurzel, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      wurzel.classList.remove("nt");
+    };
+  }, [pfad]);
+
   return (
     <div className={`s27 ${pfad === "/" ? "start" : "unter"}`} style={{ "--f": farbe } as CSSProperties}>
       <Helmet>

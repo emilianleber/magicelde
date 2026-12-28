@@ -57,3 +57,9 @@
 .s27 .recht ul { margin: 0; padding-left: 1.2em; }
 .s27 .recht li + li { margin-top: 6px; }
 .s27 .recht a { color: var(--f); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* Ersatz-Einblendung für Browser ohne animation-timeline (siehe Seite.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .s27.nt .rv { opacity: 0; transform: translateY(40px); transition: opacity .7s cubic-bezier(.23, 1, .32, 1), transform .7s cubic-bezier(.23, 1, .32, 1); }
+  .s27.nt .rv.da { opacity: 1; transform: none; }
+}
