@@ -34,6 +34,13 @@ const REGELN: Regel[] = [
       { clipPath: "inset(-10% 0 -10% 0)", translate: "0 0" },
     ],
   },
+  {
+    sel: "main :is(h2, h3, blockquote, details, figure, ul, ol, table)",
+    nicht: ".rv, .rv *, .hp *, li *, details *, figure *, dialog *, form *, .nv, .nv *, :has(.rv)",
+    bereich: eintritt(0, 0.45),
+    frames: [{ opacity: 0, transform: "translateY(50px)" }, { opacity: 1, transform: "translateY(0)" }],
+  },
+  { sel: ".zv img", bereich: ganz, frames: [{ translate: "0 -5%" }, { translate: "0 5%" }] },
   { sel: ".zv img", bereich: eintrittBisDecke(0, 0.6), frames: [{ transform: "scale(1.18)" }, { transform: "scale(1)" }] },
   {
     sel: ".vr",

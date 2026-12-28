@@ -6,6 +6,8 @@ import "./extra.css";
 import SEO_META from "@/data/seoMeta.json";
 import Kopf from "./Kopf";
 import Fuss from "./Fuss";
+import Abschied from "./teile/Abschied";
+import Zeiger from "./teile/Zeiger";
 import { waehleAnlass } from "./anlass";
 import { kannScrollAnimation, starteScrollErsatz } from "./scrollErsatz";
 
@@ -69,10 +71,13 @@ export default function Seite({ pfad, farbe = "#2438ff", titel, beschreibung, no
         <meta property="og:title" content={t} />
         {b && <meta property="og:description" content={b} />}
       </Helmet>
+      <div className="sf" aria-hidden="true" />
       <Kopf />
       {/* display: contents, damit die Abschnitte Geschwister von #top bleiben (der Hero bleibt stehen, der Rest schiebt sich darüber). */}
       <main style={{ display: "contents" }}>{children}</main>
       <Fuss />
+      <Abschied />
+      <Zeiger />
     </div>
   );
 }

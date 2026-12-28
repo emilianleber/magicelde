@@ -1,5 +1,6 @@
 /* Gemeinsamer Abschnitt, steht auf: v6, hochzeit, firmenfeier, weihnachtsfeier, zauberer-regensburg, geburtstag, close-up, buehnenshow, ueber-mich */
 import { st } from "@/s27/st";
+import Zahl from "@/s27/teile/Zahl";
 
 export default function Kuenstler({ nr }: { nr?: string }) {
   return (
@@ -31,15 +32,15 @@ export default function Kuenstler({ nr }: { nr?: string }) {
           {" "}
           <dl style={st("margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px clamp(16px, 3vw, 40px); max-width: 36em")}>
             <div>
-              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}>5,0</dd>
+              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}><Zahl wert={5} nach={1} /></dd>
               <dt style={st("margin-top: 8px; font-size: 15px; font-weight: 650")}>Sterne bei Google</dt>
             </div>
             <div>
-              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}>2×</dd>
+              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}><Zahl wert={2} hinten="×" /></dd>
               <dt style={st("margin-top: 8px; font-size: 15px; font-weight: 650")}>TV-Finalist</dt>
             </div>
             <div>
-              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}>300</dd>
+              <dd className="x" style={st("margin: 0; font-size: clamp(3rem, 5.4vw, 5rem); color: var(--f)")}><Zahl wert={300} /></dd>
               <dt style={st("margin-top: 8px; font-size: 15px; font-weight: 650")}>ausverkaufte Plätze im eigenen Magic Dinner</dt>
             </div>
           </dl>

@@ -1,6 +1,6 @@
 /* Gemeinsamer Abschnitt, steht auf: v6, hochzeit, firmenfeier, weihnachtsfeier, zauberer-regensburg, close-up, buehnenshow, ueber-mich */
 import { st } from "@/s27/st";
-import TvVideo from "@/s27/teile/TvVideo";
+import Imagefilm from "@/s27/teile/Imagefilm";
 
 export default function Eindruecke({ nr }: { nr?: string }) {
   return (
@@ -17,9 +17,12 @@ export default function Eindruecke({ nr }: { nr?: string }) {
       </div>
       {" "}
       <div className="w" style={st("margin-top: clamp(28px, 4vw, 56px)")}>
-        <TvVideo />
+        <Imagefilm />
         {" "}
-        <p style={st("margin: 26px 0 0; max-width: 34em")}>Der Fernsehbeitrag von TVA über Emilian Leber. Ein Klick spielt ihn hier ab.</p>
+        <p style={st("margin: 26px 0 0; max-width: 34em")}>
+          Am Tisch, auf der Bühne oder beides: der Film zeigt es in 25 Sekunden. Den{" "}
+          <a href="https://youtu.be/R0_mXGxzC9E" target="_blank" rel="noopener noreferrer" style={st("color: #ffd23f")}>Fernsehbeitrag von TVA</a> gibt es auf YouTube.
+        </p>
         {" "}
         <div className="eg">
           <div className="ph zv" style={st("aspect-ratio: 4 / 3; border-radius: 14px")}>

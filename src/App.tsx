@@ -161,7 +161,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true }}>
         <ScrollToTop />
         <Suspense
           fallback={<div style={{ minHeight: "100vh", background: "#f4efe4" }} aria-busy="true" />}

@@ -35,13 +35,30 @@ const SPALTEN: Spalte[] = [
     ["/kontakt", "Kontakt"],
     ["/tickets", "Tickets und Termine"],
     ["/faq", "Häufige Fragen"],
+    ["/agb", "AGB"],
+  ]],
+  ["In Regensburg", [
+    ["/zauberer/regensburg", "Zauberer Regensburg"],
+    ["/zauberer-hochzeit/regensburg", "Hochzeit in Regensburg"],
+    ["/zauberer-firmenfeier/regensburg", "Firmenfeier in Regensburg"],
+    ["/zauberer-close-up/regensburg", "Close-up in Regensburg"],
+    ["/zaubershow-regensburg", "Zaubershow Regensburg"],
+    ["/magic-dinner-regensburg", "Magic Dinner Regensburg"],
+  ]],
+  ["Wissen", [
+    ["/wissen/zauberer-buchen", "Was kostet ein Zauberer?"],
+    ["/wissen/hochzeitszauberer", "Was ist ein Hochzeitszauberer?"],
+    ["/wissen/magic-dinner", "Was ist ein Magic Dinner?"],
+    ["/wissen/close-up-magie", "Was ist Close-up?"],
+    ["/wissen/buehnenshow", "Was ist eine Bühnenshow?"],
+    ["/wissen/mentalmagie", "Was ist Mentalmagie?"],
   ]],
 ];
 
 /** Seitenfuß: Logo, Kurztext, Büro-Kontakt und alle Seiten. */
 export default function Fuss() {
   return (
-  <footer style={st("position: relative; z-index: 1; background: #111; color: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(28px, 3vw, 44px)")}>
+  <footer className="fu" style={st("position: relative; z-index: 1; background: #111; color: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(28px, 3vw, 44px)")}>
     <div className="w">
       <div style={st("display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 7vw, 120px)")}>
         <div style={st("flex: 1 1 300px; max-width: 400px")}>
@@ -92,7 +109,10 @@ export default function Fuss() {
           ))}
         </ul>
       </div>
-      <p style={st("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin: clamp(56px, 7vw, 100px) 0 0; font-size: 15px; opacity: .7")}>
+      <div aria-hidden="true" style={st("overflow: clip; margin-top: clamp(48px, 6vw, 90px)")}>
+        <p className="x fw fwm">Emilian Leber</p>
+      </div>
+      <p style={st("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin: clamp(20px, 3vw, 40px) 0 0; font-size: 15px; opacity: .7")}>
         <span>© 2027 Emilian Leber, Regensburg</span>
         <span>
           <Link to="/impressum" style={st("display: inline-flex; align-items: center; min-height: 38px; text-decoration: none")}>Impressum</Link>

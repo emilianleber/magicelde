@@ -98,15 +98,6 @@ export default function Kopf() {
     else zu.current = window.setTimeout(() => setGruppe(null), 140);
   };
 
-  // Zum Formular auf der Seite; gibt es dort keines, zur Buchungsseite.
-  const zurAnfrage = (e: MouseEvent) => {
-    e.preventDefault();
-    setOffen(false);
-    const ziel = document.getElementById("anfrage");
-    if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
-    else navigate("/buchung");
-  };
-
   return (
     <header style={st("position: sticky; top: 0; z-index: 20; background: #f4efe4; color: #111")}>
       <nav className="w" aria-label="Hauptmenü" style={st("display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px")}>
@@ -146,10 +137,10 @@ export default function Kopf() {
           ))}
         </div>
         <div style={st("display: flex; align-items: center; gap: 6px")}>
-          <a className="b" href="/buchung" onClick={zurAnfrage} style={st("min-height: 42px; padding: 0 20px; font-size: 15px; background: #111; color: #fff")}>
+          <Link className="b" to="/buchung" style={st("min-height: 42px; padding: 0 20px; font-size: 15px; background: #111; color: #fff")}>
             Termin anfragen
             <Pfeil />
-          </a>
+          </Link>
           <button type="button" className="mk" aria-label="Menü öffnen" aria-expanded={offen} onClick={() => setOffen(true)}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
               <path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" strokeWidth="2.2" />
@@ -180,10 +171,10 @@ export default function Kopf() {
             </div>
           ))}
           <div style={st("margin-top: auto; padding-top: 28px")}>
-            <a className="b" href="/buchung" onClick={zurAnfrage} style={st("width: 100%; background: #ffd23f; color: #111")}>
+            <Link className="b" to="/buchung" style={st("width: 100%; background: #ffd23f; color: #111")}>
               Termin anfragen
               <Pfeil />
-            </a>
+            </Link>
             <p style={st("margin: 18px 0 0; font-size: 16px; opacity: .8")}>
               Büro Emilian Leber · <a href="tel:+4915563744696">+49 155 63744696</a>
             </p>

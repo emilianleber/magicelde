@@ -85,3 +85,103 @@
   .s27.start .b, .s27.unter .b, .s27.start .b svg, .s27.unter .b svg { transition: background-color .2s ease, color .2s ease; }
   .s27.start .b:hover, .s27.unter .b:hover, .s27.start .b:active, .s27.unter .b:active { transform: none; }
 }
+
+/* Hinweis beim Verlassen (Abschied.tsx). */
+.s27 dialog.ab { width: min(640px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 22px; background: #ffd23f; color: #111; overflow: hidden; }
+.s27 dialog.ab::backdrop { background: rgba(17, 17, 17, .55); }
+.s27 dialog.ab[open] { animation: abauf .26s cubic-bezier(.23, 1, .32, 1) both; }
+.s27 dialog.ab[open]::backdrop { animation: abhinten .26s ease both; }
+@keyframes abauf { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes abhinten { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s27 dialog.ab[open] { animation: abhinten .2s ease both; } }
+
+/* Seitenwechsel: die alte Seite bleibt stehen, bis die neue geladen ist (App.tsx),
+   dann blendet die neue kurz ein. Nur Deckkraft, keine Verschiebung. */
+@media (prefers-reduced-motion: no-preference) {
+  .s27 main > :not(.hp) { animation: seitein .38s cubic-bezier(.23, 1, .32, 1) backwards; }
+  .s27 main > .hp > * { animation: seitein .38s cubic-bezier(.23, 1, .32, 1) backwards; }
+  @keyframes seitein { from { opacity: 0; } }
+}
+
+/* Karten mit Link: heben sich leicht, geben beim Drücken nach. */
+.s27 a.mz { transition: transform .28s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .s27 a.mz:hover { transform: translateY(-3px); } }
+.s27 a.mz:active { transform: scale(.985); transition-duration: .12s; }
+@media (prefers-reduced-motion: reduce) { .s27 a.mz, .s27 a.mz:hover, .s27 a.mz:active { transform: none; transition: none; } }
+
+/* Bildverschiebung: Bilder in Rahmen wandern beim Scrollen leicht gegen die Seite. */
+@media (prefers-reduced-motion: no-preference) {
+  .s27 .zv img { scale: 1.12; }
+  @supports (animation-timeline: view()) {
+    .s27 .zv img {
+      animation-name: zoom, schweb !important;
+      animation-timeline: view(), view() !important;
+      animation-range: entry 0% cover 60%, entry 0% exit 100% !important;
+      animation-timing-function: linear !important;
+      animation-fill-mode: both !important;
+    }
+  }
+  @keyframes schweb { from { translate: 0 -5%; } to { translate: 0 5%; } }
+}
+
+/* Kopf: Menüpunkte bekommen beim Überfahren einen Strich, der von links aufzieht. */
+.s27 .nk { position: relative; transition: background-color .2s ease, color .2s ease; }
+.s27 .nk::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 7px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
+.s27 .nk[aria-current] { text-decoration: none; }
+.s27 .nk[aria-current]::after { transform: scaleX(1); }
+.s27 .nk[aria-expanded="true"]::after { transform: scaleX(0); }
+.s27 .nk svg { transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+.s27 .nk[aria-expanded="true"] svg { transform: rotate(180deg); }
+.s27 .ne b, .s27 .ne span { transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .s27 .nk:hover { background: transparent; }
+  .s27 .nk:hover::after { transform: scaleX(1); }
+  .s27 .nk[aria-expanded="true"]:hover::after { transform: scaleX(0); }
+  .s27 .ne:hover b, .s27 .ne:hover span { transform: translateX(5px); }
+  .s27 .ne:hover b { color: #ffd23f; }
+}
+
+/* Fuß: Links unterstreichen sich weich von links. */
+.s27 .fu a:not(.b) { background: linear-gradient(currentColor, currentColor) 0 calc(50% + .72em) / 0 1.5px no-repeat; transition: background-size .3s cubic-bezier(.23, 1, .32, 1), color .2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .s27 .fu a:not(.b):hover { background-size: 100% 1.5px; color: #ffd23f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s27 .nk::after, .s27 .nk svg, .s27 .ne b, .s27 .ne span, .s27 .fu a:not(.b) { transition: none; }
+}
+
+/* Seiten ohne eigene Einblend-Klassen (Ratgeber, Wissen, Rechtstexte, Formatseiten):
+   Überschriften, Listen, Zitate und Aufklapper kommen beim Scrollen herein. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .s27 main :is(h2, h3, blockquote, details, figure, ul, ol, table):not(.rv, .rv *, .hp *, li *, details *, figure *, dialog *, form *, .nv, .nv *):not(:has(.rv)) {
+      animation: rein linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; animation-duration: 1ms;
+    }
+  }
+}
+.s27 .nk, .s27 header .b { white-space: nowrap; }
+
+/* Fortschrittsleiste oben: wächst mit dem Scrollen. */
+.s27 .sf { display: none; }
+/* Großer Schriftzug im Fuß, steigt beim Hereinscrollen auf. */
+.s27 .fwm { font-size: clamp(3.4rem, 16.4vw, 19rem); line-height: .86; white-space: nowrap; text-align: center; color: #ffd23f; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .s27 .sf { display: block; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 4px; background: var(--f, #2438ff); transform-origin: 0 50%; animation: sflauf 1ms linear both; animation-timeline: scroll(root); }
+    @keyframes sflauf { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* Bildvorhang: eine gelbe Fläche gibt das Bild beim Hereinscrollen frei. */
+    /* clip statt hidden: sonst wäre der Rahmen selbst der Scrollbereich und die Animation stünde still. */
+    .s27 .zv, .s27 .ph { position: relative; overflow: clip !important; }
+    .s27 .zv::after { content: ""; position: absolute; inset: 0; background: #ffd23f; transform-origin: 50% 0; pointer-events: none; animation: vorhang 1ms cubic-bezier(.77, 0, .175, 1) both; animation-timeline: view(); animation-range: entry 15% entry 85%; }
+    @keyframes vorhang { to { transform: scaleY(0); } }
+  }
+}
+
+/* Zeiger-Begleiter (Zeiger.tsx). */
+.s27 .zg { position: fixed; z-index: 70; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.s27 .zg[data-da] { opacity: 1; }
+.s27 .zg i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ffd23f; border: 0 solid #ffd23f; display: grid; place-items: center; font: 800 12px/1 'Archivo Variable', system-ui, sans-serif; font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #111; transition: width .3s cubic-bezier(.23, 1, .32, 1), height .3s cubic-bezier(.23, 1, .32, 1), left .3s cubic-bezier(.23, 1, .32, 1), top .3s cubic-bezier(.23, 1, .32, 1), background-color .2s ease, border-width .2s ease; }
+.s27 .zg[data-art="ring"] i { left: -22px; top: -22px; width: 44px; height: 44px; background: transparent; border-width: 2px; }
+.s27 .zg[data-art="wort"] i { left: -44px; top: -44px; width: 88px; height: 88px; }
+.s27 .zg[data-art="wort"] i::after { content: attr(data-w); }
