@@ -236,7 +236,7 @@ export const FRAGEN: FragenGruppe[] = [
       },
       {
         q: "Wo tritt Emilian auf?",
-        a: "Emilian ist in Regensburg zu Hause und in ganz Bayern unterwegs, etwa in München, Nürnberg, Augsburg, Ingolstadt, Passau und Landshut. Weiter entfernte Orte sind auf Anfrage möglich. Anfahrt und eine mögliche Übernachtung werden dann offen kalkuliert.",
+        a: "Emilian ist in Regensburg zu Hause und in ganz Deutschland unterwegs, etwa in München, Nürnberg, Augsburg, Ingolstadt, Passau und Landshut. Weiter entfernte Orte sind auf Anfrage möglich. Anfahrt und eine mögliche Übernachtung werden dann offen kalkuliert.",
       },
       {
         q: "Tritt Emilian auch auf Englisch auf?",

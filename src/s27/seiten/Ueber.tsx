@@ -419,7 +419,7 @@ export default function Ueber() {
                 </svg>
               </summary>
               <p style={st("margin: 0; padding: 0 40px 24px 0; max-width: 38em")}>
-                Ein Zauberer und Showact aus Regensburg. Er tritt auf Hochzeiten, Firmenfeiern und privaten Festen in ganz Bayern auf und veranstaltet sein eigenes Magic Dinner.
+                Ein Zauberer und Showact aus Regensburg. Er tritt auf Hochzeiten, Firmenfeiern und privaten Festen in ganz Deutschland auf und veranstaltet sein eigenes Magic Dinner.
               </p>
             </details>
             {" "}

@@ -66,7 +66,7 @@ export default function Kuenstler({ nr }: { nr?: string }) {
       </div>
       {" "}
       <div className="w">
-        <ol style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(36px, 5vw, 72px) clamp(12px, 2vw, 28px); background: #111; color: #fff; border-radius: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: clamp(20px, 2vw, 28px)")}>
+        <ol className="aw" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(36px, 5vw, 72px) clamp(12px, 2vw, 28px); background: #111; color: #fff; border-radius: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: clamp(20px, 2vw, 28px)")}>
           <li className="rv" style={st("position: relative; aspect-ratio: 300 / 256; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24%")}>
             <svg aria-hidden="true" viewBox="0 0 300 256" fill="currentColor" style={st("position: absolute; inset: 0; width: 100%; height: 100%; color: #ffd23f")}>
               <g>

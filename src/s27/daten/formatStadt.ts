@@ -106,7 +106,7 @@ export const FORMAT_STADT: Record<string, FormatStadtText> = {
       },
       {
         q: "Kommt Emilian auch zu Hochzeiten außerhalb von Regensburg?",
-        a: "Ja. Er ist in Regensburg zu Hause und tritt in ganz Bayern auf. Bei längeren Strecken steht die Anfahrt als eigene Position im Angebot, bei einem späten Ende kann eine Übernachtung dazukommen.",
+        a: "Ja. Er ist in Regensburg zu Hause und tritt in ganz Deutschland auf. Bei längeren Strecken steht die Anfahrt als eigene Position im Angebot, bei einem späten Ende kann eine Übernachtung dazukommen.",
       },
     ],
     anfrageTitel: "Wann heiraten Sie?",

@@ -28,7 +28,7 @@ export const ALLGEMEINE_FRAGEN: { q: string; a: string }[] = [
   },
   {
     q: "Wo tritt Emilian Leber auf?",
-    a: "Emilian Leber tritt in Regensburg und in ganz Bayern auf, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte sind auf Anfrage möglich.",
+    a: "Emilian Leber tritt in Regensburg und in ganz Deutschland auf, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte sind auf Anfrage möglich.",
   },
 ];
 
@@ -44,7 +44,7 @@ const BUEHNE = {
 
 const WO = {
   q: "Wo tritt Emilian auf?",
-  a: "In Regensburg und in ganz Bayern, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte gern auf Anfrage.",
+  a: "In Regensburg und in ganz Deutschland, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte gern auf Anfrage.",
 };
 
 const ABLAUF_BUCHUNG: string[] = [
@@ -118,7 +118,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/hochzeit": {
     h1: "Zauberer für die Hochzeit in Regensburg und ganz Bayern: Emilian Leber",
-    lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Hochzeiten in ganz Bayern auf. Er zaubert beim Sektempfang direkt zwischen den Gästen und am Abend als Show für die ganze Gesellschaft. Bei Google ist er mit 5,0 Sternen bewertet.",
+    lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Hochzeiten in ganz Deutschland auf. Er zaubert beim Sektempfang direkt zwischen den Gästen und am Abend als Show für die ganze Gesellschaft. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
         h2: "Wofür Paare einen Zauberer zur Hochzeit buchen",
@@ -156,7 +156,7 @@ export const VORAB: Record<string, VorabSeite> = {
         bullets: ABLAUF_BUCHUNG,
       },
       {
-        h2: "Hochzeiten in ganz Bayern",
+        h2: "Hochzeiten in ganz Deutschland",
         body: "Emilian Leber kommt aus Regensburg und fährt zur Location des Brautpaars, egal ob Schloss, Stadel oder Wirtshaus. Zu seinen Einsatzorten gehören " + STAEDTE + ".",
       },
     ],
@@ -197,7 +197,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/firmenfeiern": {
     h1: "Zauberer für Firmenfeier, Sommerfest und Jubiläum in Bayern: Emilian Leber",
-    lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Für Unternehmen in ganz Bayern zaubert er direkt an den Tischen und als Show auf der Bühne, mit 15, 30 oder 45 Minuten. Bei Google ist er mit 5,0 Sternen bewertet.",
+    lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Für Unternehmen in ganz Deutschland zaubert er direkt an den Tischen und als Show auf der Bühne, mit 15, 30 oder 45 Minuten. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
         h2: "Warum Unternehmen einen Zauberer zur Firmenfeier buchen",
@@ -235,7 +235,7 @@ export const VORAB: Record<string, VorabSeite> = {
         bullets: ABLAUF_BUCHUNG,
       },
       {
-        h2: "Firmenfeiern in ganz Bayern",
+        h2: "Firmenfeiern in ganz Deutschland",
         body: "Emilian Leber kommt aus Regensburg und fährt zur Location des Unternehmens, vom Besprechungsraum bis zum Festsaal. Zu seinen Einsatzorten gehören " + STAEDTE + ".",
       },
     ],
@@ -273,7 +273,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/zauberer-weihnachtsfeier": {
     h1: "Zauberer für die Weihnachtsfeier in Regensburg und Bayern: Emilian Leber",
-    lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Auf Weihnachtsfeiern in ganz Bayern zaubert er direkt an den Tischen und als Show für das ganze Team. Die Dezembertermine sind zuerst vergeben, wer früh anfragt, hat die Wahl.",
+    lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Auf Weihnachtsfeiern in ganz Deutschland zaubert er direkt an den Tischen und als Show für das ganze Team. Die Dezembertermine sind zuerst vergeben, wer früh anfragt, hat die Wahl.",
     sections: [
       {
         h2: "Warum Unternehmen Emilian Leber zur Weihnachtsfeier holen",
@@ -311,7 +311,7 @@ export const VORAB: Record<string, VorabSeite> = {
         bullets: ABLAUF_BUCHUNG,
       },
       {
-        h2: "Weihnachtsfeiern in ganz Bayern",
+        h2: "Weihnachtsfeiern in ganz Deutschland",
         body: "Emilian Leber kommt aus Regensburg und fährt zur Feier, ins Restaurant genauso wie in die Firma. Zu seinen Einsatzorten gehören " + STAEDTE + ". Bei Google ist Emilian Leber mit 5,0 Sternen bewertet.",
       },
     ],
@@ -352,7 +352,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/zauberer-sommerfest": {
     h1: "Zauberer für das Sommerfest in Bayern: Emilian Leber, Showact ohne Bühne und Technik",
-    lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Sommerfesten in ganz Bayern auf. Er zaubert draußen zwischen den Gästen, am Stehtisch, an der Bierbank und auf der Wiese. Bei Google ist er mit 5,0 Sternen bewertet.",
+    lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Sommerfesten in ganz Deutschland auf. Er zaubert draußen zwischen den Gästen, am Stehtisch, an der Bierbank und auf der Wiese. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
         h2: "Warum Close-up zum Sommerfest passt",
@@ -400,7 +400,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/geburtstage": {
     h1: "Zauberer für Geburtstag und private Feier in Bayern: Emilian Leber",
-    lead: "Emilian Leber ist Zauberer aus Regensburg. Auf runden Geburtstagen, Jubiläen und Familienfesten in ganz Bayern zaubert er direkt zwischen den Gästen und auf Wunsch als kurze Show für alle. Bei Google ist er mit 5,0 Sternen bewertet.",
+    lead: "Emilian Leber ist Zauberer aus Regensburg. Auf runden Geburtstagen, Jubiläen und Familienfesten in ganz Deutschland zaubert er direkt zwischen den Gästen und auf Wunsch als kurze Show für alle. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
         h2: "Zauberei für die Feier zuhause, im Wirtshaus oder im Saal",
@@ -428,7 +428,7 @@ export const VORAB: Record<string, VorabSeite> = {
         bullets: ABLAUF_BUCHUNG,
       },
       {
-        h2: "Private Feiern in ganz Bayern",
+        h2: "Private Feiern in ganz Deutschland",
         body: "Emilian Leber kommt aus Regensburg und fährt zur Feier, ins Wohnzimmer genauso wie ins Wirtshaus. Zu seinen Einsatzorten gehören " + STAEDTE + ".",
       },
     ],
@@ -628,7 +628,7 @@ export const VORAB: Record<string, VorabSeite> = {
 
   "/event-agenturen": {
     h1: "Zauberer für Eventagenturen und Planer in Bayern: Emilian Leber als verlässlich buchbarer Showact",
-    lead: "Emilian Leber arbeitet mit Eventagenturen, Hochzeitsplanern und Locations zusammen. Agenturen buchen ihn als Showact für Firmenfeiern, Galas und Hochzeiten in ganz Bayern. Es gibt feste Formate, klare Absprachen und einen Ansprechpartner.",
+    lead: "Emilian Leber arbeitet mit Eventagenturen, Hochzeitsplanern und Locations zusammen. Agenturen buchen ihn als Showact für Firmenfeiern, Galas und Hochzeiten in ganz Deutschland. Es gibt feste Formate, klare Absprachen und einen Ansprechpartner.",
     sections: [
       {
         h2: "Verlässlichkeit für Planer",
@@ -657,7 +657,7 @@ export const VORAB: Record<string, VorabSeite> = {
       },
       {
         h2: "Einsatzgebiet ganz Bayern",
-        body: "Das Einsatzgebiet von Emilian Leber ist ganz Bayern, darunter " + STAEDTE + ". Weitere Orte sind auf Anfrage möglich.",
+        body: "Das Einsatzgebiet von Emilian Leber ist ganz Deutschland mit Schwerpunkt Bayern, darunter " + STAEDTE + ". Weitere Orte sind auf Anfrage möglich.",
       },
     ],
     faqs: [
@@ -715,7 +715,7 @@ export const VORAB: Record<string, VorabSeite> = {
     faqs: [
       {
         q: "Wer ist Emilian Leber?",
-        a: "Ein Zauberer und Showact aus Regensburg. Er tritt auf Hochzeiten, Firmenfeiern und privaten Festen in ganz Bayern auf und veranstaltet sein eigenes Magic Dinner.",
+        a: "Ein Zauberer und Showact aus Regensburg. Er tritt auf Hochzeiten, Firmenfeiern und privaten Festen in ganz Deutschland auf und veranstaltet sein eigenes Magic Dinner.",
       },
       KOSTEN,
       {
@@ -747,7 +747,7 @@ export const VORAB: Record<string, VorabSeite> = {
       },
       {
         h2: "Anschrift und Einsatzgebiet",
-        body: "Emilian Leber, Reichsstiftstraße 18, 93055 Regensburg. Emilian Leber tritt in ganz Bayern auf.",
+        body: "Emilian Leber, Reichsstiftstraße 18, 93055 Regensburg. Emilian Leber tritt in ganz Deutschland auf.",
       },
     ],
     faqs: [],

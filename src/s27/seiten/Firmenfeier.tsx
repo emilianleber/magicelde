@@ -312,7 +312,7 @@ export default function Firmenfeier() {
             <p className="e" style={st("color: var(--f)")}>Kurz gesagt</p>
             <h2 className="h" style={st("margin-top: 16px; font-size: clamp(2.1rem, 4.4vw, 3.8rem)")}>Zauberer für Firmenfeier, Sommerfest und Jubiläum in Bayern</h2>
             <p style={st("margin: 24px 0 0; max-width: 36em; font-size: 1.15rem")}>
-              Emilian Leber ist Zauberer und Showact aus Regensburg. Für Unternehmen in ganz Bayern zaubert er direkt an den Tischen und als Show auf der Bühne, mit 15, 30 oder 45 Minuten.
+              Emilian Leber ist Zauberer und Showact aus Regensburg. Für Unternehmen in ganz Deutschland zaubert er direkt an den Tischen und als Show auf der Bühne, mit 15, 30 oder 45 Minuten.
             </p>
             <p style={st("margin: 16px 0 0; max-width: 36em")}>
               Firmen buchen ihn, wenn ein Abend mehr sein soll als Essen und Reden. Seine Zauberei bringt Menschen ins Gespräch, die sonst nur E-Mails austauschen. Ablauf, Raum und Technik klärt er vorab am Telefon, damit am Abend niemand aus Ihrem Team etwas organisieren muss.
@@ -334,7 +334,7 @@ export default function Firmenfeier() {
             </div>
             <div>
               <dt className="e" style={st("color: #ffd23f")}>Wo</dt>
-              <dd className="x" style={st("margin: 8px 0 0; font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.08")}>Regensburg und ganz Bayern</dd>
+              <dd className="x" style={st("margin: 8px 0 0; font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.08")}>Bayern und deutschlandweit</dd>
             </div>
             <div>
               <dt className="e" style={st("color: #ffd23f")}>Technik</dt>
@@ -452,7 +452,7 @@ export default function Firmenfeier() {
           </div>
           {" "}
           <div style={st("display: flex; flex-wrap: wrap; gap: clamp(24px, 5vw, 80px); align-items: flex-end; margin-top: clamp(28px, 4vw, 56px)")}>
-            <h2 className="x rv" style={st("flex: 7 1 420px; font-size: clamp(3rem, 8.4vw, 8.4rem); color: var(--f)")}>Unterwegs in ganz Bayern</h2>
+            <h2 className="x rv" style={st("flex: 7 1 420px; font-size: clamp(3rem, 8.4vw, 8.4rem); color: var(--f)")}>Unterwegs in ganz Deutschland</h2>
             {" "}
             <p className="rv" style={st("flex: 4 1 300px; margin: 0; max-width: 26em; font-size: 1.15rem")}>
               Emilian kommt aus Regensburg und fährt zu Ihrer Location, vom Besprechungsraum bis zum Festsaal.
@@ -604,7 +604,7 @@ export default function Firmenfeier() {
                 </svg>
               </summary>
               <p style={st("margin: 0; padding: 0 40px 24px 0; max-width: 38em")}>
-                In Regensburg und in ganz Bayern, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte gern auf Anfrage.
+                In Regensburg und in ganz Deutschland, zum Beispiel in München, Nürnberg, Augsburg, Ingolstadt, Landshut, Passau und Straubing. Weitere Orte gern auf Anfrage.
               </p>
             </details>
             {" "}

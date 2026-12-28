@@ -492,7 +492,7 @@ export default function Start() {
           <div id="firma">
             <h2 className="x rv" style={st("font-size: clamp(3.6rem, 15.5vw, 15.5rem); color: var(--f)")}>Firmenfeier</h2>
             {" "}
-            <div style={st("display: flex; flex-wrap: wrap; flex-direction: row; gap: clamp(28px, 5vw, 80px); align-items: flex-start; margin-top: clamp(-70px, -4.5vw, -20px)")}>
+            <div className="ueb" style={st("display: flex; flex-wrap: wrap; flex-direction: row; gap: clamp(28px, 5vw, 80px); align-items: flex-start; margin-top: clamp(-70px, -4.5vw, -20px)")}>
               <div className="rv" style={st("flex: 6 1 400px; position: relative")}>
                 <div className="ph zv" style={st("aspect-ratio: 5 / 4")}>
                   <img src="/b27/firma.jpg" alt="Emilian Leber auf einer Bühne mit Traverse, ein Gast im Anzug sitzt am Tisch und schmunzelt" style={st("object-position: 50% 22%")} />
@@ -565,7 +565,7 @@ export default function Start() {
           <div id="hochzeit">
             <h2 className="x rv" style={st("font-size: clamp(3.6rem, 15.5vw, 15.5rem); color: var(--f)")}>Hochzeit</h2>
             {" "}
-            <div style={st("display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(28px, 5vw, 80px); align-items: flex-start; margin-top: clamp(-70px, -4.5vw, -20px)")}>
+            <div className="ueb" style={st("display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(28px, 5vw, 80px); align-items: flex-start; margin-top: clamp(-70px, -4.5vw, -20px)")}>
               <div className="rv" style={st("flex: 6 1 400px; position: relative")}>
                 <div className="ph zv" style={st("aspect-ratio: 5 / 4")}>
                   <img src="/b27/hochzeit.jpg" alt="Ein Brautpaar lacht ausgelassen, während weiße Flocken durch die Luft wirbeln" style={st("object-position: 50% 30%")} />

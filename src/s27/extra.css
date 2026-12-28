@@ -142,9 +142,9 @@
 }
 
 /* Fuß: Links unterstreichen sich weich von links. */
-.s27 .fu a:not(.b) { background: linear-gradient(currentColor, currentColor) 0 calc(50% + .72em) / 0 1.5px no-repeat; transition: background-size .3s cubic-bezier(.23, 1, .32, 1), color .2s ease; }
+.s27 .fu a:not(.b) { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: text-decoration-color .2s ease, color .2s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .s27 .fu a:not(.b):hover { background-size: 100% 1.5px; color: #ffd23f; }
+  .s27 .fu a:not(.b):hover { text-decoration-color: currentColor; color: #ffd23f; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s27 .nk::after, .s27 .nk svg, .s27 .ne b, .s27 .ne span, .s27 .fu a:not(.b) { transition: none; }
@@ -164,7 +164,12 @@
 /* Fortschrittsleiste oben: wächst mit dem Scrollen. */
 .s27 .sf { display: none; }
 /* Großer Schriftzug im Fuß, steigt beim Hereinscrollen auf. */
-.s27 .fwm { font-size: clamp(3.4rem, 16.4vw, 19rem); line-height: .86; white-space: nowrap; text-align: center; color: #ffd23f; }
+.s27 .fwk { container-type: inline-size; }
+.s27 .fwm { font-size: clamp(3rem, 14vw, 17rem); font-size: 17.6cqw; line-height: .86; white-space: nowrap; text-align: center; color: #ffd23f; }
+/* Fuß: Linkgruppen in gleichmäßigen Reihen (8 Gruppen: 4 × 2, 2 × 4, 1 × 8). */
+.s27 .fg { display: grid; grid-template-columns: 1fr; gap: 44px clamp(28px, 4vw, 64px); }
+@media (min-width: 560px) { .s27 .fg { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .s27 .fg { grid-template-columns: repeat(4, 1fr); } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .s27 .sf { display: block; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 4px; background: var(--f, #2438ff); transform-origin: 0 50%; animation: sflauf 1ms linear both; animation-timeline: scroll(root); }
@@ -185,3 +190,46 @@
 .s27 .zg[data-art="ring"] i { left: -22px; top: -22px; width: 44px; height: 44px; background: transparent; border-width: 2px; }
 .s27 .zg[data-art="wort"] i { left: -44px; top: -44px; width: 88px; height: 88px; }
 .s27 .zg[data-art="wort"] i::after { content: attr(data-w); }
+
+/* Handy: kleinere Schrift, mehr Rand, weniger Höhe. Die Größen stehen in den Seiten
+   als Inline-Stil, deshalb hier mit Vorrang. */
+@media (max-width: 640px) {
+  .s27.s27 { font-size: 16px; line-height: 1.6; }
+  .s27.s27 .w { padding-left: 24px; padding-right: 24px; }
+  .s27 h1.x, .s27 h2.x { font-size: clamp(2rem, 10vw, 2.5rem) !important; line-height: .96 !important; }
+  .s27 h3.x { font-size: clamp(1.7rem, 8vw, 2.1rem) !important; }
+  .s27 h2.h { font-size: 1.6rem !important; line-height: 1.12 !important; }
+  .s27 p.h { font-size: 1.3rem !important; line-height: 1.2 !important; }
+  .s27 section span.x { font-size: min(2.4rem, 11vw) !important; }
+  .s27 blockquote.x { font-size: 1.6rem !important; }
+  .s27.s27 .b { min-height: 50px; padding: 0 24px; font-size: 16px; }
+  .s27 section p { max-width: none; }
+  .s27.s27 .eg { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s27.s27 .eg > :first-child { grid-column: 1 / -1; }
+}
+/* Handy: Überschrift steht frei über dem Bild (am Laptop überlappt sie bewusst). */
+@media (max-width: 900px) { .s27 .ueb { margin-top: 16px !important; } }
+/* Handy: Titelbereich entschlackt, Auszeichnungen klein und nebeneinander. */
+@media (max-width: 640px) {
+  .s27 #top .hlb, .s27 #top a.b[href="#eindruecke"] { display: none !important; }
+  .s27.s27 .aw { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; padding: 18px 4px !important; border-radius: 20px !important; }
+  .s27 .aw li { padding: 0 14% !important; }
+  .s27 .aw h3.x { font-size: .8rem !important; }
+  .s27 .aw p { font-size: 8px !important; margin-top: 2px !important; }
+  .s27 .aw p span { display: none !important; }
+  .s27 .aw p.x { font-size: .8rem !important; margin-top: 2px !important; }
+}
+/* Handy, zweite Runde: Header mit Rand, kürzerer Titelbereich, Bilder ohne Zoom
+   (sonst werden Köpfe abgeschnitten), große Einzelwerte kleiner. */
+@media (max-width: 640px) {
+  .s27.s27 header nav { padding: 0 16px !important; }
+  .s27.s27 .hp { min-height: min(74vh, 600px); }
+  .s27 #top a.b ~ a.b { display: none !important; }
+  .s27.s27 .zv img { scale: 1 !important; translate: none !important; animation-name: none !important; }
+  .s27 summary.h { font-size: 1.1rem !important; line-height: 1.25 !important; }
+  .s27 dd.x[style*="clamp(3rem"] { font-size: 2.1rem !important; }
+  .s27 p.x[style*="clamp(4.6rem"] { font-size: 3rem !important; }
+  .s27 li.x { font-size: 1.6rem !important; }
+  .s27 a.h { font-size: 1.25rem !important; }
+  .s27 section p[style*="font-size: 1.15rem"], .s27 section p[style*="font-size: 1.2rem"], .s27 section p[style*="font-size: 1.1rem"] { font-size: 1rem !important; }
+}

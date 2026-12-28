@@ -89,7 +89,7 @@ export default function FormatStadt() {
             <span>Was Sie bekommen</span>
           </div>
           <h2 className="x rv" style={st("margin-top: clamp(28px, 4vw, 56px); font-size: clamp(3rem, 9.4vw, 9.4rem); color: #ffd23f")}>{d.punkteTitel}</h2>
-          <ul style={st("list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 96px)")}>
+          <ul style={st(`list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(${d.punkte.length % 3 === 0 ? 340 : 440}px, 100%), 1fr)); gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 96px)`)}>
             {d.punkte.map((n, k) => (
               <li key={n.t} className="rv" style={st("display: flex; gap: clamp(16px, 2vw, 28px); align-items: baseline")}>
                 <span className="x" style={st("flex: none; font-size: clamp(2.4rem, 4vw, 3.6rem); color: #ffd23f")}>{String(k + 1).padStart(2, "0")}</span>

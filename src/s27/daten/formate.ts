@@ -107,7 +107,7 @@ export const MESSE: FormatText = {
     },
     {
       q: "Kommt Emilian auch zu Messen außerhalb von Regensburg?",
-      a: "Emilian ist in Regensburg zu Hause und tritt in ganz Bayern auf. Weiter entfernte Messeorte und Auftritte über mehrere Tage sind auf Anfrage möglich. Anfahrt und eine mögliche Übernachtung stehen dann einzeln im Angebot.",
+      a: "Emilian ist in Regensburg zu Hause und tritt in ganz Deutschland auf. Weiter entfernte Messeorte und Auftritte über mehrere Tage sind auf Anfrage möglich. Anfahrt und eine mögliche Übernachtung stehen dann einzeln im Angebot.",
     },
   ],
   anfrageTitel: "Welche Messe steht an?",
@@ -193,7 +193,7 @@ export const MODERATION: FormatText = {
     },
     {
       q: "Wie läuft die Anfrage ab?",
-      a: "Sie stellen Ihre Anfrage über das Formular. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden. Danach folgt ein Erstgespräch am Telefon mit Emilian, etwa 20 Minuten und kostenlos, und im Anschluss das schriftliche Angebot. Emilian tritt in ganz Bayern auf.",
+      a: "Sie stellen Ihre Anfrage über das Formular. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden. Danach folgt ein Erstgespräch am Telefon mit Emilian, etwa 20 Minuten und kostenlos, und im Anschluss das schriftliche Angebot. Emilian tritt in ganz Deutschland auf.",
     },
   ],
   anfrageTitel: "Welchen Abend planen Sie?",
@@ -279,7 +279,7 @@ export const COMEDY: FormatText = {
     },
     {
       q: "Wie läuft die Anfrage ab?",
-      a: "Sie stellen Ihre Anfrage über das Formular und nennen Anlass, Datum und Gästezahl. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden. Danach folgt ein Erstgespräch am Telefon mit Emilian, etwa 20 Minuten und kostenlos, und im Anschluss das schriftliche Angebot. Emilian tritt in ganz Bayern auf.",
+      a: "Sie stellen Ihre Anfrage über das Formular und nennen Anlass, Datum und Gästezahl. Das Büro Emilian Leber meldet sich innerhalb von 24 Stunden. Danach folgt ein Erstgespräch am Telefon mit Emilian, etwa 20 Minuten und kostenlos, und im Anschluss das schriftliche Angebot. Emilian tritt in ganz Deutschland auf.",
     },
   ],
   anfrageTitel: "Wann soll gelacht werden?",

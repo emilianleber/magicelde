@@ -420,7 +420,7 @@ export default function Stadt() {
             <p className="rv" style={st("flex: 4 1 300px; margin: 0; max-width: 26em; font-size: 1.2rem")}>
               {heimat
                 ? "Ein Zauberer aus der eigenen Stadt: schnell abgesprochen, pünktlich da und mit Regensburger Publikum vertraut."
-                : "Ein Zauberer aus der Region: persönlich abgesprochen, pünktlich da und mit Publikum in ganz Bayern vertraut."}
+                : "Ein Zauberer aus der Region: persönlich abgesprochen, pünktlich da und mit Publikum in ganz Deutschland vertraut."}
             </p>
           </div>
           {" "}

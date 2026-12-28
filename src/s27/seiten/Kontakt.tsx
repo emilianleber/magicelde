@@ -41,7 +41,7 @@ export default function Kontakt() {
             ))}
           </ul>
           <p className="rv m" style={st("margin: clamp(36px, 5vw, 64px) 0 0; max-width: 40em; font-size: 16px")}>
-            Emilian Leber · Reichsstiftstraße 18 · 93055 Regensburg. Auftritte in ganz Bayern.
+            Emilian Leber · Reichsstiftstraße 18 · 93055 Regensburg. Auftritte in ganz Deutschland.
           </p>
         </div>
       </section>
