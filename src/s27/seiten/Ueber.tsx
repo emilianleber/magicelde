@@ -8,6 +8,7 @@ import Eindruecke from "@/s27/teile/Eindruecke";
 import Kuenstler from "@/s27/teile/Kuenstler";
 import Stimmen from "@/s27/teile/Stimmen";
 import Tape from "@/s27/teile/Tape";
+import Instagram from "@/s27/teile/Instagram";
 
 export default function Ueber() {
   return (
@@ -141,12 +142,12 @@ export default function Ueber() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Über</span>
-              <span style={st("display: block; color: #ffd23f")}>Emilian Leber.</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Über Emilian Leber</span>
+              <span style={st("display: block; color: #ffd23f")}>Er zaubert, seit er acht ist.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Zauberer aus Regensburg. Mit Humor, ohne Zylinder und immer mitten unter den Leuten.
+              Zauberer aus Regensburg. Zweimal im TV-Finale, mit Humor, ohne Zylinder und immer mitten unter den Leuten.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -323,7 +324,7 @@ export default function Ueber() {
             </div>
             <div>
               <dt className="e" style={st("color: #ffd23f")}>Zaubert seit</dt>
-              <dd className="x" style={st("margin: 8px 0 0; font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.08")}>dem siebten Lebensjahr</dd>
+              <dd className="x" style={st("margin: 8px 0 0; font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.08")}>er acht ist</dd>
             </div>
             <div>
               <dt className="e" style={st("color: #ffd23f")}>TV</dt>
@@ -345,7 +346,7 @@ export default function Ueber() {
         </div>
       </section>
       <Kuenstler nr="01" />
-      <Eindruecke nr="02" />
+      <Eindruecke nr="02" clips={["paris", "buehne", "verwandlung"]} />
       <section id="momente" style={st("padding-bottom: clamp(80px, 10vw, 150px); padding-top: clamp(56px, 7vw, 110px)")}>
         <div className="w">
           <div className="kap rv">
@@ -382,7 +383,7 @@ export default function Ueber() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/dinnerraum.jpg" alt="Emilian Leber steht zwischen den Tischen, die Gäste schauen ihm zu" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 35% 40%")} />
+                <img src="/b27/lachen.jpg" alt="Emilian Leber lacht im weinroten Anzug vor seinen Gästen" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 25%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -394,6 +395,7 @@ export default function Ueber() {
           </div>
         </div>
       </section>
+      <Instagram />
       <Stimmen nr="04" />
       <Buchung3 nr="05" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>

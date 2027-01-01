@@ -1,0 +1,103 @@
+/* Persoenliche Seiten /fuer/… : Showplakat nach dem Corporate Design 2027. */
+@font-face{font-family:Archivo;src:url(/fuer/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--papier:#f4efe4;--tinte:#111;--gelb:#ffd23f;--k:cubic-bezier(.23,1,.32,1);--r:clamp(18px,2vw,28px);--i:clamp(10px,1vw,14px);--s:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 clamp(1.06rem,.98rem + .35vw,1.3rem)/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;width:100%;object-fit:cover}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.x{font-stretch:62%;font-weight:850;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;word-spacing:.08em}
+.x span{display:block;overflow:clip;overflow-clip-margin:.06em}.x b{display:block;font-weight:inherit}
+.text{display:grid;gap:1em;max-width:34em}
+
+.held{height:100svh;min-height:540px;display:flex;flex-direction:column;padding:var(--i);gap:var(--i)}
+.held .bild{flex:1;min-height:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--tinte)}
+.held img{height:100%}
+.plakat{background:var(--f);color:var(--gelb);border-radius:var(--r);padding:clamp(18px,2.4vw,36px) clamp(18px,3vw,48px) clamp(20px,2.4vw,38px)}
+.plakat .zeile{color:#fff;font-weight:650;font-size:clamp(1.05rem,1.6vw,1.6rem);margin-bottom:.5em;line-height:1.25}
+.plakat h1{font-size:min(calc(84vw / var(--n) / .46),calc(33svh / var(--z)),17rem);hyphens:manual;overflow-wrap:break-word}
+
+.brief{padding:clamp(90px,13vw,200px) var(--s);max-width:1500px;margin:auto}
+.brief .anrede{font-weight:650;margin-bottom:1.1em}
+.brief .satz{font-stretch:78%;font-weight:720;font-size:clamp(1.75rem,4.3vw,4.1rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;max-width:21em}
+.brief .text{margin:clamp(34px,5vw,76px) 0 0 auto;width:min(100%,34em)}
+
+.stapel{padding:0 var(--i)}
+.stapel h2{font-size:clamp(3.2rem,11vw,11rem);padding:0 calc(var(--s) - var(--i)) clamp(26px,4vw,60px)}
+.karte{position:sticky;top:var(--i);height:min(86svh,820px);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:var(--i);background:var(--tinte);color:#fff}
+.karte>div{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.karte h3{font-size:clamp(3rem,8.2vw,8.6rem)}
+.karte p{max-width:23em;font-size:1.12em}
+.karte img{height:100%;min-height:0}
+.k1{background:var(--f)}.k1 h3,.k2 h3{color:var(--gelb)}
+.k3{background:var(--gelb);color:var(--tinte)}
+.k4{background:#fff;color:var(--tinte)}.k4 h3{color:var(--f)}
+
+.teilen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);padding:clamp(100px,14vw,220px) var(--s);max-width:1600px;margin:auto}
+.teilen h2{font-size:clamp(5rem,19vw,19rem);line-height:.86;color:var(--f)}
+.teilen div+div h2{color:var(--tinte)}
+.teilen li{font-size:clamp(1.15rem,1.9vw,1.9rem);font-weight:650;line-height:1.3;margin-top:.7em}
+.teilen ul{margin-top:clamp(20px,3vw,44px)}
+
+.gross{background:var(--tinte);color:#fff;margin:0 var(--i);border-radius:var(--r);padding:clamp(60px,9vw,150px) calc(var(--s) - var(--i))}
+.gross .x{color:var(--gelb);font-size:clamp(3.5rem,14.5vw,15.5rem);line-height:.94}
+.gross .text{margin:clamp(40px,6vw,90px) 0 0 auto;width:min(100%,34em)}
+
+.film{position:relative;margin:var(--i);border-radius:var(--r);overflow:hidden;background:var(--tinte);color:#fff}
+.film video{aspect-ratio:16/9;max-height:92svh}
+.film button{position:absolute;inset:0;width:100%;border:0;background:#1119;cursor:pointer;display:grid;place-items:center}
+.film i{width:clamp(84px,11vw,168px);aspect-ratio:1;border-radius:50%;background:var(--gelb);display:grid;place-items:center;transition:transform .3s var(--k)}
+.film i::after{content:"";width:28%;aspect-ratio:.86;background:var(--tinte);clip-path:polygon(0 0,100% 50%,0 100%);margin-left:8%}
+.film p{position:absolute;left:clamp(18px,3vw,48px);bottom:clamp(16px,2.6vw,42px);font-size:clamp(1.5rem,4.4vw,4.4rem);pointer-events:none;max-width:12em}
+.film.an button,.film.an p{display:none}
+
+.schluss{background:var(--f);color:#fff;margin:0 var(--i);border-radius:var(--r);padding:clamp(60px,9vw,150px) calc(var(--s) - var(--i))}
+.schluss h2{font-size:clamp(3.4rem,12vw,12.5rem);color:var(--gelb)}
+.schluss>p{max-width:30em;margin-top:clamp(26px,3.4vw,50px);font-size:1.12em}
+.tun{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.kn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--tinte);transition:transform .2s var(--k),background-color .2s ease}
+.kn.gelb{background:var(--gelb)}.kn.hell{background:#fff}.kn:active{transform:scale(.97)}
+.schluss .heft a{color:#fff;font-weight:650;text-underline-offset:.25em;display:inline-block;padding:10px 0}
+.schluss .sign{font-weight:650;margin-top:30px}
+body[style*="ff5a1f"] .k1,body[style*="ff5a1f"] .plakat .zeile,body[style*="ff5a1f"] .schluss,body[style*="ff5a1f"] .schluss a{color:var(--tinte)}
+body[style*="ff5a1f"] .plakat h1,body[style*="ff5a1f"] .k1 h3,body[style*="ff5a1f"] .schluss h2{color:var(--tinte)}
+
+footer{padding:clamp(60px,9vw,140px) var(--s) 40px}
+footer .x{font-size:clamp(4.6rem,23vw,26rem);line-height:.84}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:44px}
+footer a{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.fehlt main{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:28px;padding:var(--s)}
+.fehlt h1{font-size:clamp(4rem,15vw,15rem);hyphens:manual}
+
+@media(hover:hover) and (pointer:fine){.kn.gelb:hover{background:#ffdf73}.kn.hell:hover{background:var(--papier)}.film button:hover i{transform:scale(1.07)}}
+@media(max-width:760px){
+  .karte{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:min(80svh,640px)}
+  .karte>div{gap:14px;padding:24px 22px}
+  .teilen{gap:22px}
+  .plakat h1{font-size:min(calc(80vw / var(--n) / .46),6.4rem)}
+  .tun .kn{width:100%}
+}
+@media(max-height:520px){.karte{position:relative;height:auto;min-height:300px}}
+
+@media(prefers-reduced-motion:no-preference){
+  .vorhang::after{content:"";position:absolute;inset:0;background:var(--gelb);animation:vorhang 1s .1s cubic-bezier(.77,0,.175,1) both}
+  .vorhang img{animation:naeher 1.9s .2s var(--k) both}
+  .plakat h1 b{animation:wisch .9s .45s var(--k) both}.plakat h1 span:nth-child(2) b{animation-delay:.53s}.plakat h1 span:nth-child(3) b{animation-delay:.61s}
+  @supports (animation-timeline:view()){
+    .karte:not(:last-child){animation:ablegen linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%;transform-origin:50% 0}
+    .karte img{animation:naeher linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    .gross b{animation:wisch linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .teilen h2{animation:hoch linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+    .film{animation:oeffnen linear both;animation-timeline:view();animation-range:entry 10% cover 42%}
+    footer .x{animation:hoch linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  }
+}
+@keyframes vorhang{to{transform:translateY(101%)}}
+@keyframes naeher{from{transform:scale(1.18)}}
+@keyframes wisch{from{transform:translateY(106%)}}
+@keyframes hoch{from{translate:0 32%}}
+@keyframes ablegen{to{scale:.92}}
+@keyframes oeffnen{from{clip-path:inset(12% 16% 12% 16% round 28px)}to{clip-path:inset(0 round 28px)}}
+@media print{.film,.tun,footer{display:none}.held,.karte{height:auto}}

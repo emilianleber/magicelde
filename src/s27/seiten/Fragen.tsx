@@ -12,9 +12,9 @@ export default function Fragen() {
   return (
     <Seite pfad="/faq" farbe="#2438ff">
       <Held
-        bild="/b27/raum.jpg"
-        alt="Gäste an gedeckten Tischen während der Show"
-        titel="Häufige Fragen."
+        bild="/b27/mitmachen.jpg"
+        alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach"
+        titel="Erst fragen, dann feiern."
         text="Buchung, Formate, Technik und Kosten, kurz beantwortet. Alles Weitere klärt das Erstgespräch am Telefon."
         zweit={["/show-planer", "Show-Planer"]}
         stimmen="/referenzen"

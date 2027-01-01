@@ -139,7 +139,7 @@ export default function ShowPlaner() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(2.5rem, 4.5vw, 4.8rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Show-Planer von Emilian Leber</span>
               <span style={st("display: block; color: #ffd23f")}>Welche Show passt zu Ihrer Feier?</span>
             </h1>
             {" "}

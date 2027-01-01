@@ -18,6 +18,14 @@ import Tape from "@/s27/teile/Tape";
 /** Orte, die auf der Regensburg-Seite genannt werden (Heimat, ohne Anfahrt). */
 const ORTE_REGENSBURG = ["Marinaforum", "Kolpinghaus", "Leerer Beutel", "Wald & Wiese, Sinzing", "Altstadt", "Stadtamhof", "Landkreis Regensburg"];
 
+/** Titelbilder der Stadtseiten, reihum. */
+const HELDEN = [
+  { src: "dinnerraum", alt: "Emilian Leber steht zwischen den Tischen, die Gäste schauen ihm zu", lage: "--hl:26%;--hw:100%;--hp:50% 30%;--hpm:35% 30%" },
+  { src: "buehne2", alt: "Emilian Leber steht im Scheinwerferlicht auf einer Bühne", lage: "--hl:25%;--hw:100%;--hp:50% 20%;--hpm:50% 20%" },
+  { src: "dinner", alt: "Emilian Leber hält ein Heft und ein Stück Papier hoch, eine Zuschauerin lacht", lage: "--hl:22%;--hw:100%;--hp:60% 20%;--hpm:60% 20%" },
+  { src: "feier", alt: "Emilian Leber zaubert für zwei Gäste an einem Stehtisch", lage: "--hl:22%;--hw:100%;--hp:50% 25%;--hpm:40% 25%" },
+];
+
 /**
  * Stadtseite /zauberer/:stadt für alle Städte aus staedte.ts.
  * Aufbau aus dem Entwurf „Stadt Regensburg“; stadtspezifisch sind Anfahrt, Orte und die Texte aus staedte27.ts.
@@ -30,6 +38,10 @@ export default function Stadt() {
   const t = stadtTexte[s.slug];
   const weg = s.anfahrt || "eine kurze Fahrt";
   const orte = heimat ? ORTE_REGENSBURG : [...(s.bekannteLocations ?? []), `Umland von ${s.name}`];
+  // Jede Stadt bekommt eine eigene Auswahl an Bildern, innerhalb einer Seite kommt keines doppelt vor.
+  const n = staedte.indexOf(s);
+  const w = <T,>(l: readonly T[]) => l[n % l.length];
+  const held = w(HELDEN);
   return (
     <Seite
       pfad={`/zauberer/${s.slug}`}
@@ -39,7 +51,7 @@ export default function Stadt() {
     >
       <section id="top" style={st("padding: 10px clamp(8px, 1.4vw, 20px) 0")}>
         <div className="hp" style={st("position: relative; background: #0a0c22; color: #fff; border-radius: 28px; overflow: hidden")}>
-          <img className="hbg" src="/b27/dinnerraum.jpg" alt="Emilian Leber steht zwischen den Tischen, die Gäste schauen ihm zu" style={st("--hl:26%;--hw:100%;--hp:50% 30%;--hpm:35% 30%")} />
+          <img className="hbg" src={`/b27/${held.src}.jpg`} alt={held.alt} style={st(held.lage)} />
           {" "}
           <div className="hsc" aria-hidden="true" />
           {" "}
@@ -166,7 +178,7 @@ export default function Stadt() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zauberer Emilian Leber</span>
               <span style={st("display: block; color: #ffd23f")}>Zauberer in {s.name}.</span>
             </h1>
             {" "}
@@ -388,7 +400,7 @@ export default function Stadt() {
             </p>
           </div>
           {" "}
-          <ul className="rv" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
+          <ul className="rv orte" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
             {orte.map((o) => (
               <li key={o} className="h" style={st("display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border: 2px solid #111; border-radius: 999px; font-size: 1.25rem")}>
                 {o}
@@ -425,7 +437,7 @@ export default function Stadt() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: var(--f)")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -434,7 +446,7 @@ export default function Stadt() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -443,7 +455,7 @@ export default function Stadt() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -455,11 +467,11 @@ export default function Stadt() {
           </ol>
         </div>
       </section>
-      <Momente nr="03" />
+      <Momente nr="03" bilder={[w(["raum", "ballon"]), w(["runde", "mitmachen", "raten"]), w(["buehne", "zuruf", "zettel", "applaus", "tafel"])]} />
       <Angebot nr="04" />
-      <Eindruecke nr="05" />
+      <Eindruecke nr="05" clips={w([["buehne", "zahl", "verwandlung"], ["zahl", "paris", "buehne"], ["dinner", "verwandlung", "buehne"]])} />
       <Stimmen nr="06" />
-      <Kuenstler nr="07" />
+      <Kuenstler nr="07" bild={w(["lachen", "hocker", "lachen"])} />
       <Buchung nr="08" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

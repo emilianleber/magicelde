@@ -32,7 +32,16 @@ const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const PROVENEXPERT = "https://www.provenexpert.com/emilian-leber";
-const INSTAGRAM = "https://www.instagram.com/emilian.leber";
+const INSTAGRAM = "https://www.instagram.com/_magicel/";
+const GOOGLE_PROFIL = "https://www.google.com/maps?cid=3431118569872614898";
+/** Alle eigenen Profile. TikTok ergänzen, sobald der Link da ist (auch in src/s27/daten/kanaele.ts). */
+const KANAELE = [
+  INSTAGRAM,
+  "https://www.youtube.com/channel/UCDm5lC0Dq3b8vhJpwRJcXCA",
+  "https://www.facebook.com/people/Emilian-Leber-Zauberer-Mentalist/61582946450467/",
+  "https://de.linkedin.com/in/emilian-leber-3b3414369",
+  PROVENEXPERT,
+];
 // Echte, verifizierte externe Zitations-Quellen (AEO: external citation links).
 const YOUTUBE_TVA = "https://youtu.be/R0_mXGxzC9E"; // TV-Auftritt TVA 2025
 const WIKI_ZAUBERKUNST = "https://de.wikipedia.org/wiki/Zauberkunst";
@@ -59,7 +68,7 @@ async function loadTs(rel) {
 let TXT = null;
 
 export async function loadSeoData() {
-  const [st, sf, w, b, ev, st27, fs, fm, fr, rf, vo] = await Promise.all([
+  const [st, sf, w, b, ev, st27, fs, fm, fr, rf, vo, sti] = await Promise.all([
     loadTs("src/data/staedte.ts"),
     loadTs("src/data/serviceFormats.ts"),
     loadTs("src/data/wissenTopics.ts"),
@@ -73,6 +82,7 @@ export async function loadSeoData() {
     loadTs("src/s27/daten/fragen.ts"),
     loadTs("src/s27/daten/referenzen.ts"),
     loadTs("src/s27/daten/vorab.ts"),
+    loadTs("src/s27/daten/stimmen.ts"),
   ]);
   TXT = {
     stadt: st27.stadtTexte,
@@ -83,6 +93,7 @@ export async function loadSeoData() {
     weitere: rf.WEITERE,
     vorab: vo.VORAB,
     bio: vo.BIO,
+    stimmen: sti.STIMMEN,
     allgemein: vo.ALLGEMEINE_FRAGEN,
   };
   const cities = st.staedte;
@@ -236,13 +247,8 @@ function personSchema() {
       "Event-Entertainment",
       "Moderation",
     ],
-    sameAs: [
-      INSTAGRAM,
-      PROVENEXPERT,
-      "https://www.youtube.com/channel/UCDm5lC0Dq3b8vhJpwRJcXCA",
-      "https://www.facebook.com/people/Emilian-Leber-Zauberer-Mentalist/61582946450467/",
-      "https://de.linkedin.com/in/emilian-leber-3b3414369",
-    ],
+    memberOf: { "@type": "Organization", name: "Magischer Zirkel von Deutschland" },
+    sameAs: KANAELE,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Reichsstiftstraße 18",
@@ -264,7 +270,7 @@ function localBusinessSchema(areaServed) {
   ];
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "EntertainmentBusiness"],
     "@id": BUSINESS_ID,
     name: "Emilian Leber, Zauberer und Mentalist",
     url: SITE_URL,
@@ -273,6 +279,16 @@ function localBusinessSchema(areaServed) {
     email: "el@magicel.de",
     telephone: "+4915563744696",
     founder: { "@id": PERSON_ID },
+    hasMap: GOOGLE_PROFIL,
+    sameAs: KANAELE,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Terminanfragen",
+      telephone: "+4915563744696",
+      email: "el@magicel.de",
+      url: `${SITE_URL}/buchung`,
+      availableLanguage: ["de", "en"],
+    },
     priceRange: "€€-€€€",
     address: {
       "@type": "PostalAddress",
@@ -592,6 +608,33 @@ function assemble({ inner, schemas }) {
    Per-Kind-Renderer
    ───────────────────────────────────────────────────────────── */
 
+/** Der Imagefilm steht sichtbar auf der Startseite (src/s27/teile/Imagefilm.tsx). */
+function filmSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${SITE_URL}/#imagefilm`,
+    name: "Emilian Leber, Zauberer aus Regensburg: der Film",
+    description: "Ausschnitte aus Auftritten von Emilian Leber: Close-up bei den Gästen, Bühnenshow und Magic Dinner.",
+    thumbnailUrl: [`${SITE_URL}/b27/imagefilm-poster.jpg`],
+    uploadDate: "2026-12-30T12:00:00+01:00",
+    duration: "PT25S",
+    contentUrl: `${SITE_URL}/videos/imagefilm-2027.mp4`,
+    inLanguage: "de-DE",
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
+
+/** Dieselben Google-Rezensionen wie auf der sichtbaren Seite. Bewusst ohne Review-Schema (siehe oben). */
+function stimmenBlock(welche) {
+  const liste = (welche || Object.keys(TXT.stimmen)).map((k) => TXT.stimmen[k]);
+  return (
+    h2("Was Gastgeber nach dem Abend schreiben") +
+    p("5,0 Sterne aus 16 Rezensionen bei Google (Stand Dezember 2026).") +
+    liste.map((s) => `<blockquote style="${S.p}">„${esc(s.text)}“ <cite>${esc(s.name)}, ${esc(s.rolle)}</cite></blockquote>`).join("")
+  );
+}
+
 function renderHome() {
   const c = TXT.vorab["/"];
   const { html: faqHtml, schema: faqSchema } = faqSection(c.faqs.length ? c.faqs : TXT.allgemein);
@@ -599,6 +642,7 @@ function renderHome() {
     `<h1 style="${S.h1}">${esc(c.h1)}</h1>`,
     `<p style="${S.lead}">${esc(c.lead)}</p>`,
     renderSections(c.sections),
+    stimmenBlock(),
     bioSection(),
     faqHtml,
     internalLinksBlock([...FORMAT_LINKS, ...OCCASION_LINKS, ...TRUST_LINKS]),
@@ -606,7 +650,7 @@ function renderHome() {
   ].join("");
   return assemble({
     inner,
-    schemas: [personSchema(), localBusinessSchema(), webSiteSchema(), faqSchema],
+    schemas: [personSchema(), localBusinessSchema(), webSiteSchema(), filmSchema(), faqSchema],
   });
 }
 
@@ -1022,6 +1066,7 @@ function renderStatic(path, route) {
     `<h1 style="${S.h1}">${esc(c.h1)}</h1>`,
     `<p style="${S.lead}">${esc(c.lead)}</p>`,
     renderSections(c.sections),
+    path === "/referenzen" ? stimmenBlock() : "",
     RECHT[path] ? "" : bioSection(),
     faqHtml,
     internalLinksBlock([...FORMAT_LINKS, ...OCCASION_LINKS, ...TRUST_LINKS]),
@@ -1040,6 +1085,7 @@ function renderStatic(path, route) {
     );
   }
   if (faqSchema) schemas.push(faqSchema);
+  schemas.push(breadcrumbSchema([{ name: "Start", url: SITE_URL + "/" }, { name: c.h1, url: `${SITE_URL}${path}` }]));
   return assemble({ inner, schemas });
 }
 

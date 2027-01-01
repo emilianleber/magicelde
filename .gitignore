@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .vercel
 .env.alt
+
+# Akquise-CRM: lokale Testdaten, nie einchecken
+.data/

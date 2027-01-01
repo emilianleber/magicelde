@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { st } from "./st";
+import { KANAELE } from "./daten/kanaele";
+import { TelZeichen, WaZeichen } from "./teile/Schnell";
 import { staedte } from "@/data/staedte";
 
 const LISTE = "list-style: none; margin: 10px 0 0; padding: 0; font-size: 16px";
@@ -76,6 +78,14 @@ export default function Fuss() {
   return (
   <footer className="fu" style={st("position: relative; z-index: 1; background: #111; color: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(28px, 3vw, 44px)")}>
     <div className="w">
+      <p className="x" style={st("margin: 0; max-width: 9em; font-size: clamp(3.2rem, 9vw, 9rem); color: #ffd23f")}>Was feiern Sie?</p>
+      <p style={st("margin: 20px 0 0; max-width: 32em; font-size: clamp(18px, 1.5vw, 21px)")}>Schreiben Sie kurz Datum, Ort und Anlass. Werktags ist das Büro meist direkt erreichbar, sonst kommt die Antwort innerhalb von 24 Stunden.</p>
+      <div style={st("display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 clamp(64px, 8vw, 120px)")}>
+        <Link className="b" to="/buchung" style={st("background: #ffd23f; color: #111")}>Termin anfragen</Link>
+        <a className="b" href="https://wa.me/4915563744696" target="_blank" rel="noopener noreferrer" style={st("background: #fff; color: #111")}><WaZeichen />WhatsApp</a>
+        <a className="b" href="tel:+4915563744696" style={st("background: #fff; color: #111")}><TelZeichen />+49 155 63744696</a>
+        <a className="b" href="mailto:el@magicel.de" style={st("background: #fff; color: #111")}>el@magicel.de</a>
+      </div>
       <div style={st("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 36px clamp(40px, 7vw, 120px)")}>
         <div style={st("flex: 1 1 380px; max-width: 560px")}>
           <Link to="/" style={st("display: inline-flex; align-items: center; gap: 12px; text-decoration: none")}>
@@ -89,19 +99,14 @@ export default function Fuss() {
           {" "}
           <p style={st("margin: 14px 0 0; font-size: 16px; opacity: .75")}>5,0 Sterne bei Google · 2× TV-Finalist · Kreativpreis bei Talents of Magic 2024</p>
         </div>
-        {" "}
-        <div style={st("flex: 0 1 auto")}>
-          <p className="e" style={st("color: #ffd23f")}>Büro Emilian Leber</p>
-          {" "}
-          <p style={st("margin: 10px 0 0; font-size: 18px")}>
-            <a href="tel:+4915563744696" style={st(LINK)}>+49 155 63744696</a>
-            <br />
-            <a href="mailto:el@magicel.de" style={st(LINK)}>el@magicel.de</a>
-          </p>
-          {" "}
-          <Link className="b" to="/buchung" style={st("margin-top: 18px; background: #ffd23f; color: #111")}>Termin anfragen</Link>
-        </div>
       </div>
+      <ul aria-label="Emilian Leber im Netz" style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px clamp(22px, 3.4vw, 56px)")}>
+        {KANAELE.map(([name, href]) => (
+          <li key={name}>
+            <a className="x" href={href} target="_blank" rel="me noopener noreferrer" style={st("display: inline-block; padding: 8px 0; font-size: clamp(1.7rem, 3.1vw, 3rem); text-decoration: none; color: #ffd23f")}>{name}</a>
+          </li>
+        ))}
+      </ul>
       <div className="fg" style={st("margin-top: clamp(48px, 6vw, 84px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(255,255,255,.18)")}>
         {SPALTEN.map(([titel, links]) => (
           <div key={titel}>

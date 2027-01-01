@@ -143,12 +143,12 @@ export default function Firmenfeier() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Zauberer für Ihre Firmenfeier.</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zauberer für Ihre Firmenfeier</span>
+              <span style={st("display: block; color: #ffd23f")}>Mehr als Buffet und Reden.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Ein Programmpunkt, bei dem das ganze Team mitmacht. Am Tisch, auf der Bühne oder beides.
+              Ein Programmpunkt, bei dem das ganze Team mitmacht. Emilian Leber kommt an die Tische, auf die Bühne oder beides.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -363,7 +363,7 @@ export default function Firmenfeier() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: var(--f)")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -372,7 +372,7 @@ export default function Firmenfeier() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -381,7 +381,7 @@ export default function Firmenfeier() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -404,6 +404,10 @@ export default function Firmenfeier() {
           <h2 className="x rv" style={st("margin-top: clamp(28px, 4vw, 56px); font-size: clamp(3.2rem, 11.4vw, 11.4rem); color: var(--f)")}>
             So passt das in Ihren Abend
           </h2>
+          {" "}
+          <div className="zv rv" style={st("margin-top: clamp(36px, 5vw, 72px); aspect-ratio: 2 / 1; border-radius: 18px; overflow: hidden")}>
+            <img src="/b27/firmenrunde.jpg" alt="Emilian Leber zaubert am Stehtisch für zwei Gäste einer Firmenfeier" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%")} />
+          </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: clamp(28px, 3vw, 40px) 0")}>
             <li className="rv" style={st("padding-right: clamp(16px, 2vw, 32px)")}>
@@ -440,9 +444,9 @@ export default function Firmenfeier() {
         </div>
       </section>
       <Momente nr="04" />
-      <Eindruecke nr="05" />
+      <Eindruecke nr="05" clips={["zahl", "buehne", "dinner"]} />
       <Stimmen nr="06" />
-      <Kuenstler nr="07" />
+      <Kuenstler nr="07" bild="lachen" />
       <Buchung nr="08" />
       <section id="region" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">
@@ -459,7 +463,7 @@ export default function Firmenfeier() {
             </p>
           </div>
           {" "}
-          <ul className="rv" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
+          <ul className="rv orte" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
             <li className="h" style={st("display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border: 2px solid #111; border-radius: 999px; font-size: 1.25rem")}>
               Regensburg
             </li>

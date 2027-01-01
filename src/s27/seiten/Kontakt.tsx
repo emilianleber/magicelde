@@ -1,6 +1,7 @@
 import Seite from "@/s27/Seite";
 import Held from "@/s27/Held";
 import { st } from "@/s27/st";
+import { KANAELE } from "@/s27/daten/kanaele";
 import Anfrage from "@/s27/Anfrage";
 
 const WEGE = [
@@ -14,11 +15,11 @@ export default function Kontakt() {
   return (
     <Seite pfad="/kontakt" farbe="#2438ff">
       <Held
-        bild="/b27/portrait.jpg"
-        alt="Emilian Leber im Portrait"
-        bildLage="--hl:25%;--hw:100%;--hp:50% 18%;--hpm:50% 18%"
-        titel="Kontakt."
-        text="Das Büro Emilian Leber ist per Telefon, E-Mail und WhatsApp erreichbar. Für eine Terminanfrage geht es am schnellsten über das Formular."
+        bild="/b27/lachen.jpg"
+        alt="Emilian Leber lacht im weinroten Anzug vor seinen Gästen"
+        bildLage="--hl:25%;--hw:100%;--hp:55% 25%;--hpm:55% 25%"
+        titel="Am schnellsten per WhatsApp."
+        text="Kurze Fragen beantwortet das Büro per WhatsApp oder am Telefon. Für einen Termin ist das Formular der beste Weg, dann ist gleich alles dabei."
         knopf="Zum Formular"
         stimmen="/referenzen"
       />
@@ -37,6 +38,13 @@ export default function Kontakt() {
                   {w.wert}
                 </a>
                 <p style={st("margin: 10px 0 0; max-width: 24em")}>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+          <ul className="rv" aria-label="Kanäle" style={st("list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px")}>
+            {KANAELE.filter(([n]) => n !== "WhatsApp").map(([name, href]) => (
+              <li key={name}>
+                <a className="b" href={href} target="_blank" rel="me noopener noreferrer" style={st("background: #111; color: #fff")}>{name}</a>
               </li>
             ))}
           </ul>

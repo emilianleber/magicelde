@@ -140,12 +140,12 @@ export default function CloseUp() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(2.6rem, 5vw, 5.4rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Close-up: Zauberei zum Anfassen.</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Close-up-Zauberer für Ihre Gäste</span>
+              <span style={st("display: block; color: #ffd23f")}>Es passiert in Ihrer Hand.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Direkt am Tisch, in den Händen Ihrer Gäste. Ohne Bühne und ohne Technik.
+              Emilian Leber zaubert direkt bei den Gästen, mit Karten, Ringen und geliehenen Handys. Ohne Bühne und ohne Technik.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -409,7 +409,7 @@ export default function CloseUp() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: var(--f)")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -418,7 +418,7 @@ export default function CloseUp() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -427,7 +427,7 @@ export default function CloseUp() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -439,9 +439,9 @@ export default function CloseUp() {
           </ol>
         </div>
       </section>
-      <Eindruecke nr="03" />
+      <Eindruecke nr="03" clips={["paris", "zahl", "dinner"]} />
       <Stimmen nr="04" />
-      <Kuenstler nr="05" />
+      <Kuenstler nr="05" bild="lachen" />
       <Buchung nr="06" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

@@ -121,7 +121,7 @@ export default function Datenschutz() {
 
       <div>
         <h2>
-          6. Externe Dienste (YouTube, Schriften)
+          6. Externe Dienste (YouTube, Instagram, bookartist, Schriften)
         </h2>
         <p>
           Auf dieser Website werden YouTube-Videos eingebettet
@@ -137,6 +137,24 @@ export default function Datenschutz() {
             policies.google.com/privacy
           </a>
           .
+        </p>
+        <p>
+          Einige Seiten zeigen Beiträge von Instagram. Die Vorschaubilder
+          liegen auf dem eigenen Server. Erst beim Klick auf ein Bild wird
+          der Beitrag von Instagram (Meta Platforms Ireland Ltd., Merrion
+          Road, Dublin 4, Irland) geladen, dabei werden Daten wie die
+          IP-Adresse übertragen und gegebenenfalls Cookies gesetzt. Mehr
+          unter{" "}
+          <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer">
+            privacycenter.instagram.com/policy
+          </a>
+          .
+        </p>
+        <p>
+          Das Anfrageformular ist eine eingebettete Buchungsseite von
+          bookartist (app.bookartist.de). Beim Anzeigen des Formulars wird
+          eine Verbindung dorthin aufgebaut. Die eingegebenen Daten dienen
+          nur der Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
         </p>
         <p>
           Die Schriftarten liegen auf dem eigenen Server. Beim Laden der

@@ -43,6 +43,16 @@ const BILDER: Record<string, string> = {
   portrait: portraitImg,
   schneider: schneiderImg,
   "hochzeit-stock": hochzeitStockImg,
+  dinnerraum: "/b27/dinnerraum.jpg",
+  empfang: "/b27/empfang.jpg",
+  ballon: "/b27/ballon.jpg",
+  feier: "/b27/feier.jpg",
+  hocker: "/b27/hocker.jpg",
+  hochzeit: "/b27/hochzeit.jpg",
+  tisch: "/b27/tisch.jpg",
+  runde: "/b27/runde.jpg",
+  lachen: "/b27/lachen.jpg",
+  zettel: "/b27/zettel.jpg",
 };
 
 export const titelbild = (schluessel: string) => BILDER[schluessel] ?? magicImg;

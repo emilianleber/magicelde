@@ -29,7 +29,7 @@ export default function Imagefilm() {
       <span className="pl" aria-hidden="true" style={st("position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(72px, 8vw, 112px); aspect-ratio: 1; border-radius: 50%; background: #ffd23f; color: #111; display: grid; place-items: center")}>
         <svg viewBox="0 0 20 20" width="38%" height="38%"><path d="M6 3l12 7-12 7z" fill="currentColor" /></svg>
       </span>
-      <span style={st("position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(14px, 2vw, 28px); background: #fff; color: #111; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px")}>
+      <span className="fz" style={st("position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(14px, 2vw, 28px); background: #fff; color: #111; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px")}>
         Film · 25 Sekunden
       </span>
     </button>

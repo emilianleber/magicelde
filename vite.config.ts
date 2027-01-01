@@ -2,6 +2,23 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import type { Plugin } from "vite";
+
+/** Nur beim Entwickeln: /admin und /api/akquise wie auf Vercel ausliefern. */
+const akquiseLokal = (): Plugin => ({
+  name: "akquise-lokal",
+  apply: "serve",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const pfad = (req.url || "").split("?")[0];
+      if (pfad === "/admin" || pfad === "/admin/") req.url = "/admin/index.html";
+      const fuer = pfad.match(/^\/fuer\/([^/.]+)$/);
+      if (fuer) req.url = `/api/akquise?seite=${fuer[1]}`;
+      else if (pfad !== "/api/akquise") return next();
+      server.ssrLoadModule("/api/akquise.ts").then((m) => m.default(req, res)).catch(next);
+    });
+  },
+});
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -12,7 +29,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [akquiseLokal(), react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

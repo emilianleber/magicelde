@@ -26,23 +26,26 @@ const fragen = (next?: PublicEvent) => [
 
 /** /tickets: öffentliche Abende mit Kartenverkauf. */
 export default function Tickets() {
-  const termine = upcomingEvents();
+  // Was noch zu haben ist, steht oben.
+  const termine = [...upcomingEvents()].sort((a, b) => Number(!!a.soldOut) - Number(!!b.soldOut));
   const next = bookableEvents()[0];
   const film = termine.find((e) => e.video)?.video;
 
   return (
     <Seite pfad="/tickets" farbe="#2438ff">
       <Held
-        bild="/b27/dinnerraum.jpg"
-        alt="Gäste beim Magic Dinner im Restaurant Wald & Wiese"
-        titel="Tickets und Termine."
+        bild="/b27/applaus.jpg"
+        alt="Eine Zuschauerin klatscht neben Emilian Leber"
+        zeile="Magic Dinner mit Emilian Leber"
+        titel="Karten für den nächsten Abend."
         text={
           next
             ? `Nächster Abend mit freien Plätzen: Magic Dinner am ${next.dateLabel} im ${next.venue.name}, ${next.venue.regionHint}.`
             : "Öffentliche Abende mit Emilian Leber. Neue Termine erscheinen zuerst hier."
         }
-        knopf="Für die eigene Feier anfragen"
-        zweit={["/magic-dinner", "Zum Magic Dinner"]}
+        knopf="Karten ansehen"
+        ziel="#termine"
+        zweit={["/buchung", "Für die eigene Feier"]}
         stimmen="/referenzen"
       />
 
@@ -69,7 +72,7 @@ export default function Tickets() {
                     <img src={e.images.wide} alt="" loading="lazy" style={st("display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover")} />
                   </Link>
                   <div style={st("flex: 6 1 380px; min-width: 0")}>
-                    <p className="e" style={st(`color: ${e.soldOut ? "#111" : "var(--f)"}`)}>{e.soldOut ? "Ausverkauft" : e.tagline}</p>
+                    <p className="e" style={st(`color: ${e.soldOut ? "#111" : "var(--f)"}`)}>{e.soldOut ? "Ausverkauft" : e.tagline.split(" · ")[0]}</p>
                     <p className="x" style={st(`margin-top: 10px; font-size: clamp(3.4rem, 8vw, 7rem); ${e.soldOut ? "opacity: .35" : ""}`)}>
                       {t.gross}
                       <span style={st("font-size: .32em; margin-left: .5em; letter-spacing: .02em")}>{t.klein}</span>

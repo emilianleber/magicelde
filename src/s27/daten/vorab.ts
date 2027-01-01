@@ -59,7 +59,7 @@ const STAEDTE =
 
 export const VORAB: Record<string, VorabSeite> = {
   "/": {
-    h1: "Zauberer Emilian Leber aus Regensburg: Zauberei für Hochzeit, Firmenfeier und private Feier",
+    h1: "Zauberer und Showact aus Regensburg: Ihre Gäste werden es nicht glauben.",
     lead: "Emilian Leber ist Zauberer aus Regensburg und tritt am Tisch und auf der Bühne auf, für Hochzeiten, Firmenfeste und private Feiern. Er gewann den Kreativpreis bei Talents of Magic, stand zweimal im Finale einer TV-Talentshow und ist bei Google mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -117,7 +117,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/hochzeit": {
-    h1: "Zauberer für die Hochzeit in Regensburg und ganz Bayern: Emilian Leber",
+    h1: "Zauberer für eure Hochzeit: Ihr seid beim Fotografen. Eure Gäste staunen.",
     lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Hochzeiten in ganz Deutschland auf. Er zaubert beim Sektempfang direkt zwischen den Gästen und am Abend als Show für die ganze Gesellschaft. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -196,7 +196,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/firmenfeiern": {
-    h1: "Zauberer für Firmenfeier, Sommerfest und Jubiläum in Bayern: Emilian Leber",
+    h1: "Zauberer für Ihre Firmenfeier: Mehr als Buffet und Reden.",
     lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Für Unternehmen in ganz Deutschland zaubert er direkt an den Tischen und als Show auf der Bühne, mit 15, 30 oder 45 Minuten. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -272,7 +272,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/zauberer-weihnachtsfeier": {
-    h1: "Zauberer für die Weihnachtsfeier in Regensburg und Bayern: Emilian Leber",
+    h1: "Zauberer für Ihre Weihnachtsfeier: Nach dem Essen wird gezaubert.",
     lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Auf Weihnachtsfeiern in ganz Deutschland zaubert er direkt an den Tischen und als Show für das ganze Team. Die Dezembertermine sind zuerst vergeben, wer früh anfragt, hat die Wahl.",
     sections: [
       {
@@ -351,7 +351,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/zauberer-sommerfest": {
-    h1: "Zauberer für das Sommerfest in Bayern: Emilian Leber, Showact ohne Bühne und Technik",
+    h1: "Zauberer für Ihr Sommerfest: Zauberei zwischen Grill und Biertisch.",
     lead: "Emilian Leber ist Zauberer aus Regensburg und tritt auf Sommerfesten in ganz Deutschland auf. Er zaubert draußen zwischen den Gästen, am Stehtisch, an der Bierbank und auf der Wiese. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -399,7 +399,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/geburtstage": {
-    h1: "Zauberer für Geburtstag und private Feier in Bayern: Emilian Leber",
+    h1: "Zauberer für Geburtstag und Jubiläum: Das Geburtstagskind staunt zuerst.",
     lead: "Emilian Leber ist Zauberer aus Regensburg. Auf runden Geburtstagen, Jubiläen und Familienfesten in ganz Deutschland zaubert er direkt zwischen den Gästen und auf Wunsch als kurze Show für alle. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -452,7 +452,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/buehnenshow": {
-    h1: "Bühnenshow von Zauberer Emilian Leber: 15, 30 oder 45 Minuten Zauberei für alle im Raum",
+    h1: "Zaubershow für Ihre Veranstaltung: Ein ganzer Saal staunt gleichzeitig.",
     lead: "Die Bühnenshow von Emilian Leber ist ein fester Programmpunkt für die ganze Gesellschaft. Es gibt sie in drei Längen: 15, 30 oder 45 Minuten. Bei Google ist Emilian Leber mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -501,7 +501,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/close-up": {
-    h1: "Close-up-Zauberei mit Emilian Leber: Zaubern direkt in den Händen der Gäste",
+    h1: "Close-up-Zauberer für Ihre Gäste: Es passiert in Ihrer Hand.",
     lead: "Close-up ist Zauberei aus nächster Nähe. Emilian Leber geht von Gruppe zu Gruppe und von Tisch zu Tisch und zaubert mit Karten, Münzen und geliehenen Gegenständen, oft in den Händen der Gäste selbst. Bei Google ist Emilian Leber mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -553,7 +553,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/magic-dinner": {
-    h1: "Magic Dinner in Regensburg: Menü und Zaubershow mit Emilian Leber im Wald & Wiese",
+    h1: "Magic Dinner im Wald & Wiese: Drei Gänge. Dazwischen wird gestaunt.",
     lead: "Das Magic Dinner ist der eigene Abend von Zauberer Emilian Leber im Restaurant Wald & Wiese. Es gibt ein Menü in drei Gängen, dazwischen Zauberei direkt am Tisch und für den ganzen Raum. Der nächste Termin mit freien Plätzen ist Samstag, der 27. Februar 2027, eine Karte kostet 89,90 Euro pro Person. Der 20. Februar 2027 ist ausverkauft.",
     sections: [
       {
@@ -680,7 +680,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/ueber-mich": {
-    h1: "Emilian Leber: Zauberer aus Regensburg",
+    h1: "Über Emilian Leber: Er zaubert, seit er acht ist.",
     lead: "Emilian Leber ist Zauberer und Showact aus Regensburg. Er zaubert mit Humor, ohne Zylinder und immer mitten unter den Leuten. Bei Google ist er mit 5,0 Sternen bewertet.",
     sections: [
       {
@@ -754,7 +754,7 @@ export const VORAB: Record<string, VorabSeite> = {
   },
 
   "/buchung": {
-    h1: "Zauberer Emilian Leber buchen: Termin anfragen",
+    h1: "Zauberer Emilian Leber anfragen: Ist Ihr Termin noch frei?",
     lead: "Die Terminanfrage bei Zauberer Emilian Leber aus Regensburg führt in drei Schritten zum festen Angebot. Die Anfrage ist unverbindlich und kostenlos.",
     sections: [
       {

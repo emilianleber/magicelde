@@ -5,7 +5,8 @@ import Anfrage from "@/s27/Anfrage";
 import Stimmen from "@/s27/teile/Stimmen";
 import { FAELLE, WEITERE, type Referenz } from "@/s27/daten/referenzen";
 
-const ALLE = [...FAELLE, ...WEITERE];
+/** Logos oben. Aufträge ohne Foto zeigen ihr Logo weiter unten, deshalb hier nicht noch einmal. */
+const LOGOS = [...FAELLE.filter((r) => r.bild), ...WEITERE].filter((r) => r.logo);
 
 /** Angaben unter dem Namen: Ort, Jahr, Format. */
 const angaben = (r: Referenz) => [r.ort, String(r.jahr), r.format].filter(Boolean).join(" · ");
@@ -31,7 +32,7 @@ export default function Referenzen() {
             Für wen er gezaubert hat
           </h2>
           <ul className="rv" style={st("list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 42%), 1fr)); gap: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 48px); align-items: center")}>
-            {ALLE.filter((r) => r.logo).map((r) => (
+            {LOGOS.map((r) => (
               <li key={r.name} style={st("height: 76px")}>
                 <img src={r.logo} alt={r.name} loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply")} />
               </li>
@@ -99,7 +100,7 @@ export default function Referenzen() {
         </div>
       </section>
 
-      <Stimmen nr="04" />
+      <Stimmen nr="04" welche={["lehmann", "weiss", "schuermann", "rass", "poellinger", "senftl", "pruitti", "roehrl", "christina", "petra", "zeitler", "baumann", "duerr", "aberle"]} />
       <Anfrage nr="05" titel="Wann wird gefeiert?" anlass="Firmenfeier" />
     </Seite>
   );

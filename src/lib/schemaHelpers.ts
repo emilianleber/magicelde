@@ -40,7 +40,7 @@ export const personSchema = () => ({
     "Deutsche Jugendmeisterschaft Magie Top 30 (2024)",
   ],
   sameAs: [
-    "https://www.instagram.com/emilian.leber",
+    "https://www.instagram.com/_magicel/",
     "https://www.provenexpert.com/emilian-leber",
   ],
   address: {

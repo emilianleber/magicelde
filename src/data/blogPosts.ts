@@ -62,7 +62,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 Min.",
     words: 730,
     author: EMILIAN,
-    cover: "firmenfeier",
+    cover: "dinnerraum",
     sections: [
       {
         type: "paragraph",
@@ -352,7 +352,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 Min.",
     words: 710,
     author: EMILIAN,
-    cover: "portrait-karten",
+    cover: "lachen",
     sections: [
       {
         type: "paragraph",
@@ -793,7 +793,7 @@ export const blogPosts: BlogPost[] = [
     slug: "zauberer-fuer-hochzeit-auswaehlen",
     title: "Zauberer für die Hochzeit auswählen: Worauf es ankommt",
     excerpt:
-      "Sektempfang, Dinner oder nach dem Essen: Bei einem Hochzeitszauberer entscheidet der Zeitpunkt. Erfahrungen aus über 100 Hochzeiten.",
+      "Sektempfang, Dinner oder nach dem Essen: Bei einem Hochzeitszauberer entscheidet der Zeitpunkt. Erfahrungen aus der Praxis.",
     category: "Hochzeit",
     tags: [
       "Hochzeitszauberer",
@@ -812,7 +812,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text:
-          "Viele Brautpaare fragen halb interessiert und halb skeptisch, was ein Zauberer auf einer Hochzeit eigentlich macht. Die Antwort ist einfach: Er überbrückt die Zeit, in der sich die Gäste noch nicht kennen. Emilian Leber hat auf über 100 Hochzeiten gezaubert und dabei gelernt, dass die Entscheidung weniger vom Stil abhängt als vom Zeitpunkt.",
+          "Viele Brautpaare fragen halb interessiert und halb skeptisch, was ein Zauberer auf einer Hochzeit eigentlich macht. Die Antwort ist einfach: Er überbrückt die Zeit, in der sich die Gäste noch nicht kennen. Emilian Leber hat auf vielen Hochzeiten gezaubert und dabei gelernt, dass die Entscheidung weniger vom Stil abhängt als vom Zeitpunkt.",
       },
       {
         type: "paragraph",
@@ -905,7 +905,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "3 Min.",
     words: 380,
     author: EMILIAN,
-    cover: "firmenfeier",
+    cover: "empfang",
     featured: false,
     sections: [
       {
@@ -1312,7 +1312,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "2 Min.",
     words: 300,
     author: EMILIAN,
-    cover: "haende",
+    cover: "zettel",
     featured: false,
     sections: [
       {
@@ -1568,7 +1568,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "2 Min.",
     words: 300,
     author: EMILIAN,
-    cover: "emotionen",
+    cover: "ballon",
     featured: false,
     sections: [
       {
@@ -1703,7 +1703,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "2 Min.",
     words: 280,
     author: EMILIAN,
-    cover: "wedding-magic",
+    cover: "feier",
     featured: false,
     sections: [
       {
@@ -1771,7 +1771,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 Min.",
     words: 410,
     author: EMILIAN,
-    cover: "portrait-karten",
+    cover: "hocker",
     featured: false,
     sections: [
       {
@@ -1879,7 +1879,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "3 Min.",
     words: 350,
     author: EMILIAN,
-    cover: "stage-show",
+    cover: "portrait",
     featured: false,
     sections: [
       {
@@ -1960,7 +1960,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 Min.",
     words: 430,
     author: EMILIAN,
-    cover: "hochzeit-stock",
+    cover: "hochzeit",
     featured: false,
     sections: [
       {
@@ -2416,7 +2416,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 Min.",
     words: 555,
     author: EMILIAN,
-    cover: "dinner",
+    cover: "tisch",
     featured: false,
     sections: [
       {
@@ -2547,7 +2547,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 Min.",
     words: 500,
     author: EMILIAN,
-    cover: "audience",
+    cover: "runde",
     featured: false,
     sections: [
       {

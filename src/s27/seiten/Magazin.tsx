@@ -26,8 +26,8 @@ export default function Magazin() {
       beschreibung="Das Magazin von Zauberer Emilian Leber: Ratgeber zu Hochzeit, Firmenfeier, Weihnachtsfeier und Magic Dinner. Mit Antworten auf die Fragen vor der Buchung."
     >
       <Held
-        bild="/b27/raum.jpg"
-        alt="Gäste an gedeckten Tischen während der Show"
+        bild="/b27/tafel.jpg"
+        alt="Emilian Leber hält eine Tafel hoch, eine Zuschauerin lacht"
         titel="Das Magazin."
         text="Ratgeber für alle, die eine Feier planen: was ein Zauberer am Abend macht, wann er am besten auftritt und worauf es bei der Buchung ankommt."
         knopf="Termin anfragen"
@@ -69,7 +69,7 @@ export default function Magazin() {
               </button>
             ))}
           </div>
-          <ul style={st("list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 40px)")}>
+          <ul className="mgl" style={st("list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 40px)")}>
             {liste.map((p) => (
               <li key={p.slug}>
                 <Link to={`/blog/${p.slug}`} className="mz" style={st("display: block; color: inherit; text-decoration: none")}>

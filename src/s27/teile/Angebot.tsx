@@ -1,7 +1,8 @@
 /* Gemeinsamer Abschnitt, steht auf: firmenfeier, zauberer-regensburg, zauberer-sommerfest, show-planer, geburtstag, buehnenshow */
 import { st } from "@/s27/st";
+import { BILDER, type Bild } from "@/s27/daten/bilder";
 
-export default function Angebot({ nr }: { nr?: string }) {
+export default function Angebot({ nr, bild = "firma" }: { nr?: string; bild?: Bild }) {
   return (
     <section id="angebot" style={st("background: var(--f); color: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(72px, 9vw, 130px)")}>
       <div className="w">
@@ -43,7 +44,7 @@ export default function Angebot({ nr }: { nr?: string }) {
           </div>
           {" "}
           <div className="zv rv" style={st("flex: 4 1 300px; min-height: 360px; border-radius: 18px; overflow: hidden")}>
-            <img src="/b27/firma.jpg" alt="Emilian Leber auf der Bühne neben einem Gast, der an einem Tisch sitzt" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%")} />
+            <img src={BILDER[bild].src} alt={BILDER[bild].alt} style={st(`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${BILDER[bild].lage}`)} />
           </div>
         </div>
       </div>

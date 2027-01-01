@@ -212,12 +212,15 @@
 /* Handy: Titelbereich entschlackt, Auszeichnungen klein und nebeneinander. */
 @media (max-width: 640px) {
   .s27 #top .hlb, .s27 #top a.b[href="#eindruecke"] { display: none !important; }
-  .s27.s27 .aw { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; padding: 18px 4px !important; border-radius: 20px !important; }
-  .s27 .aw li { padding: 0 14% !important; }
-  .s27 .aw h3.x { font-size: .8rem !important; }
-  .s27 .aw p { font-size: 8px !important; margin-top: 2px !important; }
+  /* Auszeichnungen: kleiner Kranz mit Jahr, Name lesbar darunter, ohne schwarzen Kasten */
+  .s27.s27 .aw { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin-top: 56px !important; padding: 0 !important; background: none !important; color: #111 !important; border-radius: 0 !important; }
+  .s27 .aw li { aspect-ratio: auto !important; justify-content: flex-start !important; padding: 0 !important; }
+  .s27 .aw li > svg { position: static !important; width: 84px !important; height: 72px !important; color: #111 !important; }
+  .s27 .aw p.x { position: absolute !important; top: 27px; left: 0; right: 0; margin: 0 !important; font-size: 19px !important; line-height: 1 !important; }
+  .s27 .aw h3.x { margin-top: 12px; font-size: 19px !important; color: var(--f) !important; }
+  .s27 .aw p:not(.x) { margin-top: 5px !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.3 !important; }
   .s27 .aw p span { display: none !important; }
-  .s27 .aw p.x { font-size: .8rem !important; margin-top: 2px !important; }
+  .s27.s27 .idw { margin-top: 48px !important; }
 }
 /* Handy, zweite Runde: Header mit Rand, kürzerer Titelbereich, Bilder ohne Zoom
    (sonst werden Köpfe abgeschnitten), große Einzelwerte kleiner. */
@@ -233,3 +236,122 @@
   .s27 a.h { font-size: 1.25rem !important; }
   .s27 section p[style*="font-size: 1.15rem"], .s27 section p[style*="font-size: 1.2rem"], .s27 section p[style*="font-size: 1.1rem"] { font-size: 1rem !important; }
 }
+
+/* Echte Ausschnitte aus Auftritten (Hochformat, ohne Ton) */
+.s27 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,18px);margin-top:clamp(20px,3vw,40px)}
+.s27 .clip{position:relative;display:block;width:100%;aspect-ratio:9/16;max-height:86svh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer}
+.s27 .clip video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.s27 .clip span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:#ffd23f;color:#111;display:grid;place-items:center;transition:opacity .2s ease;pointer-events:none}
+
+/* Instagram: eigene Beiträge, Instagram selbst lädt erst nach dem Klick */
+.s27 .insta{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,18px);margin-top:clamp(32px,4vw,64px)}
+.s27 .insta button,.s27 .insta iframe{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;color:#fff;cursor:pointer;font:inherit;text-align:left}
+.s27 .insta iframe{background:#fff}
+.s27 .insta img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.s27 .insta button::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.s27 .insta span{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font-weight:700;font-size:17px;line-height:1.25}
+@media (hover:hover) and (pointer:fine){.s27 .insta button:hover img,.s27 .clip:hover video{transform:scale(1.03)}}
+@media (max-width:760px){
+  .s27 .clips,.s27 .insta{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .s27 .clips::-webkit-scrollbar,.s27 .insta::-webkit-scrollbar{display:none}
+  .s27 .clip{flex:0 0 64vw;scroll-snap-align:start}
+  .s27 .insta button,.s27 .insta iframe{flex:0 0 76vw;scroll-snap-align:start}
+}
+
+/* Anfrage: bookartist-Buchung auf weißer Fläche */
+.s27 .ba{background:#fff;color:#111;border-radius:28px;padding:clamp(18px,3.4vw,52px);margin-top:clamp(32px,5vw,64px)}
+.s27 .ba iframe{display:block;width:100%;border:0;color-scheme:light;transition:opacity .3s ease}
+@media (max-width:760px){.s27 .ba{margin-inline:-10px;padding:22px 16px;border-radius:22px}}
+
+/* Stimmen am Handy: wischen statt endlos scrollen */
+@media (max-width:760px){
+  .s27 .stimmwand{columns:auto!important;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px!important;padding-inline:20px;scroll-padding-inline:20px}
+  .s27 .stimmwand::-webkit-scrollbar{display:none}
+  .s27 .stimmwand .rc{flex:0 0 82vw;scroll-snap-align:start;animation:none}
+}
+
+/* Bekannt aus */
+.s27 .bka{margin-top:44px}
+.s27 .bkl{margin-top:20px}
+.s27 .bkr{display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
+.s27 .bkk{display:none}
+@media (max-width:760px){
+  .s27 .bka{margin-top:52px}
+  .s27 .bkl{display:flex;overflow:hidden;contain:inline-size;margin-inline:-20px;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+  .s27 .bkr{flex:none;flex-wrap:nowrap;gap:44px;padding-right:44px;animation:bklauf 34s linear infinite}
+  .s27 .bkk{display:flex}
+}
+@keyframes bklauf{to{transform:translateX(-100%)}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.s27 .bkl{overflow-x:auto}.s27 .bkr{animation:none}.s27 .bkk{display:none}}
+
+/* Erreichbarkeit: Zeile oben, Leiste am Handy, Knopf am Laptop */
+.s27 .oz{background:#111;color:#fff;font-size:14px;font-weight:550}
+.s27 .oz .w{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:40px}
+.s27 .oz span:last-child{display:flex;align-items:center;gap:22px}
+.s27 .oz a{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:#ffd23f;font-weight:700;text-decoration:none}
+.s27 .oz svg{width:16px;height:16px}
+.s27 .kz{display:block;margin-top:3px;font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap}
+.s27 .schnell{position:fixed;z-index:15;right:22px;bottom:22px}
+.s27 .schnell .sa,.s27 .schnell .st{display:none}
+.s27 .schnell .b{gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.s27 .schnell .sw{background:#fff;color:#111;min-height:58px;padding:0 22px 0 18px}
+.s27 .schnell .sw svg{width:26px;height:26px;color:#2438ff}
+.s27 .schnell small{display:block;font-size:12.5px;font-weight:500;line-height:1.2;opacity:.8}
+@media (max-width:900px){
+  .s27 .oz{display:none}
+  .s27 .schnell{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+  .s27 .schnell .b{min-height:52px;padding:0 16px;justify-content:center;font-size:16px}
+  .s27 .schnell .sa{display:inline-flex;flex:1 1 0;background:#ffd23f;color:#111}
+  .s27 .schnell .sw{flex:1 1 0}
+  .s27 .schnell .sw svg{width:20px;height:20px}
+  .s27 .schnell small{display:none}
+  .s27 .schnell .st{display:inline-flex;flex:0 0 56px;padding:0;background:#fff;color:#111}
+  .s27 header nav .b{display:none!important}
+  .s27 .fu{padding-bottom:96px!important}
+}
+
+/* Weiße Zeile über dem Titel: gut lesbar statt gesperrt */
+.s27 #top h1 > span:first-child{word-spacing:.04em;letter-spacing:0!important;line-height:1.1!important}
+/* Gemeinsamer Abschnitt „Über Emilian“: Textspalte darf schmal werden */
+.s27 #kuenstler .w > div{min-width:0}
+@media (max-width:760px){
+  .s27 #top h1 > span:first-child{font-size:17px!important;margin-bottom:10px!important}
+  /* Nummerierte Karten: Zahl links, Text daneben, keine leere Fläche */
+  .s27 .zk{min-height:0!important;flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:20px!important;padding:22px!important}
+  .s27 .zk > .x{flex:0 0 34px;font-size:3.2rem!important}
+  /* Hinweis auf dem Film nicht über den Namen legen */
+  .s27 .fz{top:12px;bottom:auto!important;right:12px!important;padding:6px 12px!important;font-size:13px!important}
+  /* Magazin: kleines Bild links, Titel rechts */
+  .s27 .mgl{gap:26px!important}
+  .s27 .mgl a{display:grid!important;grid-template-columns:112px 1fr;column-gap:16px;align-items:start}
+  .s27 .mgl a > :first-child{grid-row:1 / span 6;border-radius:12px!important}
+  .s27 .mgl a > :first-child img,.s27 .mgl a > img:first-child{aspect-ratio:1!important}
+  .s27 .mgl a > :not(:first-child){grid-column:2}
+  .s27 .mgl h3{font-size:1.15rem!important;margin-top:4px!important}
+  .s27 .mgl p{margin-top:0!important}
+  /* Pressefotos zu zweit */
+  .s27 .pfl{columns:2!important;column-gap:10px!important}
+  .s27 .pfl li{margin-bottom:10px!important}
+}
+
+/* WhatsApp-Knopf am Laptop erst nach dem ersten Bildschirm: oben steht er schon in der Kopfzeile */
+@media (min-width:761px){
+  @supports (animation-timeline:scroll()){
+    .s27 .schnell{animation:schnell-da linear both;animation-timeline:scroll(root);animation-range:45vh 60vh}
+  }
+}
+@keyframes schnell-da{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@media (max-width:760px){
+  .s27 #top h1 > span:first-child{text-shadow:0 1px 3px rgba(5,8,24,.9),0 0 18px rgba(5,8,24,.95)}
+  .s27 .ab{flex:0 0 100%}
+  .s27 .orte{display:grid!important;grid-template-columns:1fr 1fr}
+  .s27 .orte li{justify-content:center;padding:0 10px!important;font-size:1.1rem!important;text-align:center}
+  .s27 .kl{display:grid!important;grid-template-columns:1fr 1fr;justify-items:center;gap:30px 24px!important}
+  .s27 .kl img{width:100%!important;max-width:130px;height:44px!important;object-fit:contain}
+}
+
+/* Bild im Hero läuft links weich in die Fläche aus, keine harte Kante */
+@media (min-width:901px){.s27.unter .hbg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+/* Handy: Bild und Text untereinander. Ohne feste Basis fällt das Bild auf Höhe 0,
+   wenn "Bewegung reduzieren" an ist oder der Browser keine Scroll-Animation kann. */
+@media (max-width: 760px) { .s27.s27 .zq > * { flex: none !important; } }

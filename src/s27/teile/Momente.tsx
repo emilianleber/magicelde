@@ -1,7 +1,8 @@
 /* Gemeinsamer Abschnitt, steht auf: firmenfeier, zauberer-regensburg */
 import { st } from "@/s27/st";
+import { BILDER, type Bild } from "@/s27/daten/bilder";
 
-export default function Momente({ nr }: { nr?: string }) {
+export default function Momente({ nr, bilder = ["raum", "runde", "buehne"] }: { nr?: string; bilder?: readonly [Bild, Bild, Bild] }) {
   return (
     <section id="momente" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
       <div className="w">
@@ -17,7 +18,7 @@ export default function Momente({ nr }: { nr?: string }) {
         <div style={st("display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px)")}>
           <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
             <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-              <img src="/b27/raum.jpg" alt="Emilian Leber zaubert vor voll besetzten Tischen" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%")} />
+              <img src={BILDER[bilder[0]].src} alt={BILDER[bilder[0]].alt} style={st(`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${BILDER[bilder[0]].lage}`)} />
             </div>
             {" "}
             <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -31,7 +32,7 @@ export default function Momente({ nr }: { nr?: string }) {
           {" "}
           <div className="zq rv" style={st("display: flex; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
             <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-              <img src="/b27/firma.jpg" alt="Emilian Leber auf der Bühne neben einem Gast am Tisch" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+              <img src={BILDER[bilder[1]].src} alt={BILDER[bilder[1]].alt} style={st(`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${BILDER[bilder[1]].lage}`)} />
             </div>
             {" "}
             <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -45,7 +46,7 @@ export default function Momente({ nr }: { nr?: string }) {
           {" "}
           <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
             <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-              <img src="/b27/buehne.jpg" alt="Emilian Leber im weinroten Anzug neben einer lachenden Frau, die einen Zettel liest" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+              <img src={BILDER[bilder[2]].src} alt={BILDER[bilder[2]].alt} style={st(`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${BILDER[bilder[2]].lage}`)} />
             </div>
             {" "}
             <div style={st("flex: 5 1 0; min-width: 0")}>

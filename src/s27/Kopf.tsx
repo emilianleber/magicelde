@@ -103,7 +103,10 @@ export default function Kopf() {
       <nav className="w" aria-label="Hauptmenü" style={st("display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px")}>
         <Link to="/" style={st("display: inline-flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none")}>
           <img src="/b27/zeichen.png" alt="" width={26} height={26} style={st("width: 26px; height: 26px")} />
-          <span className="x" style={st("font-size: 23px; line-height: 1")}>Emilian Leber</span>
+          <span>
+            <span className="x" style={st("display: block; font-size: 23px; line-height: 1")}>Emilian Leber</span>
+            <span className="kz">Zauberer und Showact</span>
+          </span>
         </Link>
         <div ref={leiste} className="nl" style={st("display: flex; align-items: center; gap: 4px; font-size: 15.5px; font-weight: 500")}>
           {GRUPPEN.map((g) => {

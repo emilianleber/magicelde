@@ -7,6 +7,8 @@ import Buchung2 from "@/s27/teile/Buchung2";
 import Div from "@/s27/teile/Div";
 import Kuenstler2 from "@/s27/teile/Kuenstler2";
 import Tape2 from "@/s27/teile/Tape2";
+import Stimmenkarten from "@/s27/teile/Stimmenkarten";
+import Clips from "@/s27/teile/Clips";
 
 export default function MagicDinner() {
   return (
@@ -139,13 +141,13 @@ export default function MagicDinner() {
           </ul>
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
-            <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>{"Magic Dinner im Wald & Wiese."}</span>
+            <h1 className="x" style={st("font-size: clamp(2.6rem, 4.9vw, 5.2rem); line-height: 1.02")}>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>{"Magic Dinner im Wald & Wiese"}</span>
+              <span style={st("display: block; color: #ffd23f")}>Drei Gänge. Dazwischen wird gestaunt.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Drei Gänge, dazwischen Zauberei direkt am Tisch. Nächster Termin mit freien Plätzen: 27. Februar 2027. Der 20. Februar ist ausverkauft.
+              Emilian Leber zaubert direkt an Ihrem Tisch, während die Küche den nächsten Gang anrichtet. Nächster Termin mit freien Plätzen: 27. Februar 2027. Der 20. Februar ist ausverkauft.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -466,7 +468,7 @@ export default function MagicDinner() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/buehne.jpg" alt="Emilian Leber im weinroten Anzug neben einer lachenden Frau, die einen Zettel liest" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+                <img src="/b27/tafelspiel.jpg" alt="Eine Zuschauerin zeigt lachend auf die Tafel, die Emilian Leber hält" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -495,17 +497,7 @@ export default function MagicDinner() {
           {" "}
           <p style={st("margin: 26px 0 0; max-width: 34em")}>Der Fernsehbeitrag von TVA über Emilian Leber. Ein Klick spielt ihn hier ab.</p>
           {" "}
-          <div className="eg">
-            <div className="ph zv" style={st("aspect-ratio: 4 / 3; border-radius: 14px")}>
-              <img src="/b27/portrait.jpg" alt="Emilian Leber lacht und hält ein Comic-Heft in der Hand" style={st("object-position: 50% 18%")} />
-            </div>
-            <div className="ph zv" style={st("aspect-ratio: 4 / 3; border-radius: 14px")}>
-              <img src="/b27/buehne2.jpg" alt="Emilian Leber im Scheinwerferlicht auf der Bühne" />
-            </div>
-            <div className="ph zv" style={st("aspect-ratio: 4 / 3; border-radius: 14px")}>
-              <img src="/b27/buehne.jpg" alt="Emilian Leber im roten Sakko lacht, eine Zuschauerin liest von einem Zettel ab" />
-            </div>
-          </div>
+          <Clips welche={["zahl", "dinner", "verwandlung"]} />
         </div>
       </section>
       <section id="worum" style={st("padding-bottom: clamp(80px, 10vw, 150px); padding-top: clamp(56px, 7vw, 110px)")}>
@@ -524,7 +516,7 @@ export default function MagicDinner() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #111")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -533,7 +525,7 @@ export default function MagicDinner() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -542,7 +534,7 @@ export default function MagicDinner() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -587,103 +579,7 @@ export default function MagicDinner() {
             </div>
           </div>
           {" "}
-          <div style={st("display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 4vw, 56px); color: #111")}>
-            <figure className="rc rv" style={st("margin: 0; padding: 26px")}>
-              <div style={st("display: flex; align-items: center; gap: 12px")}>
-                <span aria-hidden="true" style={st("flex: none; width: 46px; height: 46px; border-radius: 50%; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700")}>
-                  C
-                </span>
-                <figcaption style={st("flex: 1; min-width: 0")}>
-                  <span style={st("display: block; font-weight: 700; line-height: 1.25")}>Claudi Roehrl</span>
-                  <span className="m" style={st("display: block; font-size: 15px")}>Magic Dinner</span>
-                </figcaption>
-                <svg role="img" aria-label="Google" viewBox="0 0 48 48" width="22" height="22" style={st("flex: none")}>
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-                </svg>
-              </div>
-              {" "}
-              <div style={st("margin-top: 16px")}>
-                <svg role="img" aria-label="5 von 5 Sternen" viewBox="0 0 120 24" width="95" height="19" style={st("flex: none")}>
-                  <path fill="#FBBC05" transform="translate(0 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(24 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(48 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(72 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(96 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                </svg>
-              </div>
-              {" "}
-              <blockquote style={st("margin: 10px 0 0; font-size: 17px")}>
-                Besonders der Wikipedia-Trick war einfach unglaublich, so etwas haben wir noch nie gesehen!
-              </blockquote>
-            </figure>
-            {" "}
-            <figure className="rc rv" style={st("margin: 0; padding: 26px")}>
-              <div style={st("display: flex; align-items: center; gap: 12px")}>
-                <span aria-hidden="true" style={st("flex: none; width: 46px; height: 46px; border-radius: 50%; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700")}>
-                  M
-                </span>
-                <figcaption style={st("flex: 1; min-width: 0")}>
-                  <span style={st("display: block; font-weight: 700; line-height: 1.25")}>Martina Senftl</span>
-                  <span className="m" style={st("display: block; font-size: 15px")}>Google-Rezension</span>
-                </figcaption>
-                <svg role="img" aria-label="Google" viewBox="0 0 48 48" width="22" height="22" style={st("flex: none")}>
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-                </svg>
-              </div>
-              {" "}
-              <div style={st("margin-top: 16px")}>
-                <svg role="img" aria-label="5 von 5 Sternen" viewBox="0 0 120 24" width="95" height="19" style={st("flex: none")}>
-                  <path fill="#FBBC05" transform="translate(0 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(24 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(48 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(72 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(96 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                </svg>
-              </div>
-              {" "}
-              <blockquote style={st("margin: 10px 0 0; font-size: 17px")}>
-                Sympathischer junger Mann, der sich nicht selbst, sondern seine Zauberkunst in den Mittelpunkt stellt. Abwicklung des Auftrages sehr professionell. Gerne wieder!
-              </blockquote>
-            </figure>
-            {" "}
-            <figure className="rc rv" style={st("margin: 0; padding: 26px")}>
-              <div style={st("display: flex; align-items: center; gap: 12px")}>
-                <span aria-hidden="true" style={st("flex: none; width: 46px; height: 46px; border-radius: 50%; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700")}>
-                  P
-                </span>
-                <figcaption style={st("flex: 1; min-width: 0")}>
-                  <span style={st("display: block; font-weight: 700; line-height: 1.25")}>Pruitti</span>
-                  <span className="m" style={st("display: block; font-size: 15px")}>Bühnenshow, großer Geburtstag</span>
-                </figcaption>
-                <svg role="img" aria-label="Google" viewBox="0 0 48 48" width="22" height="22" style={st("flex: none")}>
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-                </svg>
-              </div>
-              {" "}
-              <div style={st("margin-top: 16px")}>
-                <svg role="img" aria-label="5 von 5 Sternen" viewBox="0 0 120 24" width="95" height="19" style={st("flex: none")}>
-                  <path fill="#FBBC05" transform="translate(0 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(24 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(48 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(72 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                  <path fill="#FBBC05" transform="translate(96 0)" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
-                </svg>
-              </div>
-              {" "}
-              <blockquote style={st("margin: 10px 0 0; font-size: 17px")}>
-                Sein Auftreten war der Wahnsinn. Er hat mit seiner lustigen Art die Gäste direkt in der ersten Minute begeistert. Die Leute waren fasziniert von der Show.
-              </blockquote>
-            </figure>
-          </div>
+          <Stimmenkarten welche={["roehrl", "petra", "senftl", "zeitler", "pruitti", "baumann"]} />
         </div>
       </section>
       <section id="angebot" style={st("background: #111; color: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(72px, 9vw, 130px)")}>
@@ -731,7 +627,7 @@ export default function MagicDinner() {
           </div>
         </div>
       </section>
-      <Kuenstler2 nr="08" />
+      <Kuenstler2 nr="08" bild="lachen" />
       <Buchung2 nr="09" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

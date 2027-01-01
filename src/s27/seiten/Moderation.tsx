@@ -13,7 +13,7 @@ export default function Moderation() {
       folge={["kurz", "nutzen", "ablauf", "passt"]}
       dunkel="passt"
       farbig="nutzen"
-      held={{ bild: "/b27/buehne.jpg", alt: "Emilian Leber auf der Bühne vor Publikum" }}
+      held={{ bild: "/b27/scheinwerfer.jpg", alt: "Emilian Leber im Scheinwerferlicht auf der Bühne" }}
       bild={{ src: moderator, alt: "Emilian Leber mit Mikrofon auf der Bühne", lage: "center 20%" }}
       breit={{ src: buehne, alt: "Emilian Leber mit einem Gast auf der Bühne", lage: "center 25%" }}
       zweit={["/buehnenshow", "Bühnenshow"]}

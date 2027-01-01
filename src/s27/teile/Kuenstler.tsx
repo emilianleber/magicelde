@@ -1,8 +1,10 @@
 /* Gemeinsamer Abschnitt, steht auf: v6, hochzeit, firmenfeier, weihnachtsfeier, zauberer-regensburg, geburtstag, close-up, buehnenshow, ueber-mich */
 import { st } from "@/s27/st";
+import { BILDER, type Bild } from "@/s27/daten/bilder";
+import BekanntAus from "@/s27/teile/BekanntAus";
 import Zahl from "@/s27/teile/Zahl";
 
-export default function Kuenstler({ nr }: { nr?: string }) {
+export default function Kuenstler({ nr, bild = "raum" }: { nr?: string; bild?: Bild }) {
   return (
     <section id="kuenstler" className="s">
       <div className="w" style={st("margin-bottom: clamp(32px, 5vw, 72px)")}>
@@ -15,7 +17,7 @@ export default function Kuenstler({ nr }: { nr?: string }) {
       <div className="w" style={st("display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 80px); align-items: center")}>
         <div className="rv" style={st("flex: 4 1 320px; position: relative")}>
           <div className="ph zv" style={st("aspect-ratio: 4 / 5")}>
-            <img src="/b27/raum.jpg" alt="Emilian Leber steht vor voll besetzten Tischen, die Gäste schauen gespannt zu und lächeln" style={st("object-position: 38% 40%")} />
+            <img src={BILDER[bild].src} alt={BILDER[bild].alt} style={st(`object-position: ${BILDER[bild].lage}`)} />
           </div>
         </div>
         {" "}
@@ -45,23 +47,7 @@ export default function Kuenstler({ nr }: { nr?: string }) {
             </div>
           </dl>
           {" "}
-          <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; margin-top: 34px")}>
-            <span className="e">Bekannt aus</span>
-            {" "}
-            <img src="/b27/l-greatest-talent.png" alt="The Greatest Talent" style={st("height: 60px; width: auto")} />
-            {" "}
-            <img src="/b27/l-turmtheater.png" alt="Turmtheater Regensburg" style={st("height: 44px; width: auto; border-radius: 4px")} />
-            {" "}
-            <img src="/b27/l-wald-wiese.png" alt={"Wald & Wiese"} style={st("height: 22px; width: auto; mix-blend-mode: multiply")} />
-            {" "}
-            <img src="/b27/l-talents.png" alt="Talents of Magic" style={st("height: 52px; width: auto; border-radius: 6px")} />
-            {" "}
-            <img src="/b27/l-tva.png" alt="TVA Fernsehen für Ostbayern" style={st("height: 60px; width: auto")} />
-            {" "}
-            <img src="/b27/l-mittelbayerische.png" alt="Mittelbayerische" style={st("height: 24px; width: auto")} />
-            {" "}
-            <img src="/b27/l-idowa.png" alt="idowa" style={st("height: 34px; width: auto")} />
-          </div>
+          <BekanntAus />
         </div>
       </div>
       {" "}
@@ -255,7 +241,7 @@ export default function Kuenstler({ nr }: { nr?: string }) {
           </li>
         </ol>
         {" "}
-        <figure className="rv" style={st("margin: clamp(16px, 2vw, 24px) 0 0; background: #ffd23f; color: #111; border-radius: 28px; padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; gap: clamp(20px, 3vw, 36px)")}>
+        <figure className="rv idw" style={st("margin: clamp(16px, 2vw, 24px) 0 0; background: #ffd23f; color: #111; border-radius: 28px; padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; gap: clamp(20px, 3vw, 36px)")}>
           <img src="/b27/l-idowa.png" alt="idowa" style={st("height: 40px; width: auto; align-self: flex-start")} />
           {" "}
           <blockquote className="x" style={st("margin: 0; font-size: clamp(2.2rem, 5.2vw, 5rem); max-width: 15em")}>
@@ -274,7 +260,7 @@ export default function Kuenstler({ nr }: { nr?: string }) {
         </figure>
         {" "}
         <p className="rv" style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 20px 0 0; font-size: 16px")}>
-          <span className="e">Auch berichtet</span>
+          <span className="e ab">Auch berichtet</span>
           <img src="/b27/l-mittelbayerische.png" alt="Mittelbayerische" style={st("height: 22px; width: auto")} />
           <span className="m">7. Dezember 2026</span>
           <a href="https://www.mittelbayerische.de/nachrichten/regionale-wirtschaft/ein-zauberer-gegen-das-buerochaos-regensburger-will-kuenstlern-die-arbeit-erleichtern-22578854" target="_blank" rel="noopener" style={st("display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--f)")}>

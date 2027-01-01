@@ -139,13 +139,13 @@ export default function Geburtstag() {
           </ul>
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
-            <h1 className="x" style={st("font-size: clamp(2.6rem, 5vw, 5.4rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Zauberer für Ihre Feier zuhause.</span>
+            <h1 className="x" style={st("font-size: clamp(2.6rem, 4.9vw, 5.2rem); line-height: 1.02")}>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zauberer für Geburtstag und Jubiläum</span>
+              <span style={st("display: block; color: #ffd23f")}>Das Geburtstagskind staunt zuerst.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Runder Geburtstag, Jubiläum oder Familienfest: Staunen bringt alle an einen Tisch.
+              Runder Geburtstag, Jubiläum oder Familienfest: Emilian Leber bringt alle an einen Tisch, auch bei Ihnen zuhause.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -330,7 +330,7 @@ export default function Geburtstag() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/feier.jpg" alt="Emilian Leber zaubert für zwei Gäste an einem Stehtisch" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%")} />
+                <img src="/b27/raten.jpg" alt="Emilian Leber hält eine Tafel, die Gäste raten lachend mit" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -413,7 +413,7 @@ export default function Geburtstag() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: var(--f)")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -422,7 +422,7 @@ export default function Geburtstag() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -431,7 +431,7 @@ export default function Geburtstag() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -445,7 +445,7 @@ export default function Geburtstag() {
       </section>
       <Angebot nr="03" />
       <Stimmen nr="04" />
-      <Kuenstler nr="05" />
+      <Kuenstler nr="05" bild="lachen" />
       <Buchung nr="06" />
       <section id="region" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">
@@ -462,7 +462,7 @@ export default function Geburtstag() {
             </p>
           </div>
           {" "}
-          <ul className="rv" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
+          <ul className="rv orte" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px")}>
             <li className="h" style={st("display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border: 2px solid #111; border-radius: 999px; font-size: 1.25rem")}>
               Regensburg
             </li>

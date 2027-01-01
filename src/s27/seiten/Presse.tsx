@@ -71,8 +71,8 @@ export default function Presse() {
       beschreibung="Pressematerial von Zauberer Emilian Leber aus Regensburg: Berichte, Fotos zum Herunterladen, Biografie in drei Längen und Pressekontakt."
     >
       <Held
-        bild="/b27/buehne.jpg"
-        alt="Emilian Leber auf der Bühne"
+        bild="/b27/runde.jpg"
+        alt="Zwei Zuschauerinnen machen bei Emilian Leber mit, die Gäste schauen zu"
         titel="Presse und Material."
         text="Berichte, Fotos und Biografie für Redaktionen und Veranstalter. Alles frei verwendbar mit Bildnachweis."
         knopf="Zum Material"
@@ -135,7 +135,7 @@ export default function Presse() {
               <a className="b" href={ANFRAGE_MAIL} style={st("border: 2px solid #111")}>Druckdaten anfragen</a>
             </div>
           </div>
-          <ul style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; columns: 3 260px; column-gap: 14px")}>
+          <ul className="pfl" style={st("list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; columns: 3 260px; column-gap: 14px")}>
             {FOTOS.map((f) => (
               <li key={f.src} className="rv" style={st("break-inside: avoid; margin: 0 0 14px")}>
                 <a href={f.src} download aria-label={`${f.alt} herunterladen`} style={st("display: block")}>

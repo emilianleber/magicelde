@@ -140,13 +140,13 @@ export default function Buehnenshow() {
           </ul>
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
-            <h1 className="x" style={st("font-size: clamp(2.6rem, 5vw, 5.4rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Die Bühnenshow: ein Moment für alle.</span>
+            <h1 className="x" style={st("font-size: clamp(2.6rem, 4.9vw, 5.2rem); line-height: 1.02")}>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zaubershow für Ihre Veranstaltung</span>
+              <span style={st("display: block; color: #ffd23f")}>Ein ganzer Saal staunt gleichzeitig.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              15, 30 oder 45 Minuten. Ein fester Programmpunkt, bei dem der ganze Raum mitgeht.
+              15, 30 oder 45 Minuten mit Emilian Leber: Zauberei, Gedankenlesen und viel Humor. Ihre Gäste spielen mit.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -360,7 +360,7 @@ export default function Buehnenshow() {
           </div>
           {" "}
           <ol style={st("list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 2vw, 24px)")}>
-            <li className="rv" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #fff; color: #111; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: var(--f)")}>1</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -369,7 +369,7 @@ export default function Buehnenshow() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: var(--f); color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>2</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -378,7 +378,7 @@ export default function Buehnenshow() {
                 </p>
               </span>
             </li>
-            <li className="rv" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
+            <li className="rv zk" style={st("background: #111; color: #fff; border-radius: 18px; padding: clamp(24px, 3vw, 40px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px")}>
               <span className="x" style={st("font-size: clamp(4rem, 7vw, 6.6rem); color: #ffd23f")}>3</span>
               <span style={st("display: block")}>
                 <p style={st("margin: 0; font-size: 17px")}>
@@ -404,7 +404,7 @@ export default function Buehnenshow() {
           <div style={st("display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px)")}>
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/firma.jpg" alt="Emilian Leber auf der Bühne neben einem Gast am Tisch" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+                <img src="/b27/ansage.jpg" alt="Emilian Leber spricht zum Publikum, alle schauen zu ihm" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -430,7 +430,7 @@ export default function Buehnenshow() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/raum.jpg" alt="Emilian Leber zaubert vor voll besetzten Tischen" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%")} />
+                <img src="/b27/mitmachen.jpg" alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -443,7 +443,7 @@ export default function Buehnenshow() {
         </div>
       </section>
       <Eindruecke nr="03" />
-      <Angebot nr="04" />
+      <Angebot nr="04" bild="raten" />
       <Stimmen nr="05" />
       <Kuenstler nr="06" />
       <Buchung nr="07" />

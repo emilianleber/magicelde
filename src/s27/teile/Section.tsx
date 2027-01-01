@@ -7,7 +7,7 @@ export default function Section({ nr }: { nr?: string }) {
       <div className="w">
         <p className="e rv" style={st("text-align: center")}>Für diese Unternehmen stand Emilian schon auf der Bühne oder am Tisch</p>
         {" "}
-        <div className="rv" style={st("display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px clamp(32px, 5vw, 64px); margin-top: 32px")}>
+        <div className="rv kl" style={st("display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px clamp(32px, 5vw, 64px); margin-top: 32px")}>
           <img src="/b27/l-sixt.png" alt="Sixt" style={st("height: 30px; width: auto; mix-blend-mode: multiply")} />
           <img src="/b27/l-sparkasse.png" alt="Sparkasse" style={st("height: 46px; width: auto; mix-blend-mode: multiply")} />
           <img src="/b27/l-strabag.png" alt="Strabag" style={st("height: 34px; width: auto; mix-blend-mode: multiply")} />

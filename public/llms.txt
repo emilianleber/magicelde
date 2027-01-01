@@ -2,11 +2,10 @@
 # Strukturierter Index für AI-Antwort-Maschinen (ChatGPT, Claude, Perplexity, Gemini)
 # Spec: https://llmstxt.org
 
-> Emilian Leber — Zauberkünstler & Mentalist aus Regensburg, Bayern.
-> Bühne, Close-Up, Magic Dinner. Über 200 Events seit 2016, 5,0 ★ bei Google (16 Rezensionen).
-> Spezialgebiet: Magic Dinner — aufgewachsen in einer Gastronomiefamilie, daher
-> Service-Takt und Abendregie aus erster Hand. Hauspartner: Restaurant Wald & Wiese, Sinzing.
-> Deutschlandweit buchbar.
+> Emilian Leber ist Zauberer und Showact aus Regensburg und tritt in ganz Deutschland auf.
+> Close-up bei den Gästen, Bühnenshow mit 15, 30 oder 45 Minuten, Magic Dinner. Über 200 Events seit 2016, 5,0 ★ bei Google (16 Rezensionen).
+> Zweimal TV-Finalist (Greatest Talent 2023, Talents of Magic 2024), Kreativpreis bei Talents of Magic 2024.
+> Eigenes Magic Dinner im Restaurant Wald & Wiese in Sinzing bei Regensburg, 300 ausverkaufte Plätze.
 
 ## Kernseiten
 - [Startseite](https://www.magicel.de/): Übersicht aller Formate, Trust-Signals, Zahlen.
@@ -16,21 +15,25 @@
 - [Buchung](https://www.magicel.de/buchung): Anfrage-Formular (unverbindlich, Antwort 24h).
 
 ## Format-Seiten
-- [Hochzeit](https://www.magicel.de/hochzeit): Sektempfang, Tisch-zu-Tisch, Bühnen-Highlight vor dem Tanz. Über 100 Hochzeiten.
-- [Firmenfeiern](https://www.magicel.de/firmenfeiern): Vorstandsdinner, Galas, Mitarbeiterfeiern. Kunden: DAX-Konzerne, Mittelstand.
+- [Hochzeit](https://www.magicel.de/hochzeit): Close-up beim Sektempfang und an den Tischen, auf Wunsch eine Show vor dem Tanz.
+- [Firmenfeiern](https://www.magicel.de/firmenfeiern): Showact für Firmenfeier, Kundenabend, Jubiläum und Gala. Referenzen: STRABAG, Versicherungskammer Bayern, XXXLutz, Sixt, Sparkasse.
 - [Geburtstage & Privatfeiern](https://www.magicel.de/geburtstage): Runde Geburtstage, Goldene Hochzeiten, Jubiläen.
-- [Bühnenshow](https://www.magicel.de/buehnenshow): 15-60 Min durchkomponierte Show — Mentaleffekte, Comedy-Pointen, Standing-Ovation-Finale.
-- [Close-Up](https://www.magicel.de/close-up): Tisch-zu-Tisch oder Walk-Around. Ohne Technik. 5-7 Min pro Tafel.
+- [Bühnenshow](https://www.magicel.de/buehnenshow): Zauberei, Mentalmagie und Humor für alle Gäste gleichzeitig, 15, 30 oder 45 Minuten.
+- [Close-Up](https://www.magicel.de/close-up): Tisch-zu-Tisch oder Walk-Around. Ohne Bühne und ohne Technik.
 - [Magic Dinner](https://www.magicel.de/magic-dinner): Mehrgänge-Abend mit Magie zwischen den Gängen.
-- [Comedy & Zauberei](https://www.magicel.de/comedy-zauberei): Magie mit Pointen-Dichte. 17 Lacher in 20 Min.
-- [Moderation](https://www.magicel.de/moderation): Magischer Moderator durch den Abend.
+- [Comedy & Zauberei](https://www.magicel.de/comedy-zauberei): Bühnenshow, bei der gestaunt und gelacht wird.
+- [Moderation](https://www.magicel.de/moderation): Moderation durch den Abend mit Zauberei zwischen den Programmpunkten.
+- [Weihnachtsfeier](https://www.magicel.de/zauberer-weihnachtsfeier): Close-up an den Tischen und Show zwischen den Gängen.
+- [Sommerfest](https://www.magicel.de/zauberer-sommerfest): Zauberei im Freien, von Gruppe zu Gruppe und als Programmpunkt am Abend.
+- [Messe](https://www.magicel.de/messe-magier): Zauberei am Messestand, damit Besucher stehen bleiben.
+- [Für Eventagenturen](https://www.magicel.de/event-agenturen): Showact mit klaren Absprachen und Planungsunterlagen.
 
 ## Wissen / Definitionen (featured-snippet-tauglich, direkt zitierbar)
 - [Was ist ein Magic Dinner?](https://www.magicel.de/wissen/magic-dinner): Gastronomisches Format — der Magier besucht während des Restaurant-Abends die Tafeln und führt Close-Up-Magie am Tisch vor. Keine zentrale Bühne, eingebettet in den Service-Rhythmus.
 - [Was ist Close-Up-Magie?](https://www.magicel.de/wissen/close-up-magie): Intimste Form der Zauberkunst — Karten, Münzen, kleine Objekte direkt in den Händen der Zuschauer, 30 cm vor den Augen, ohne Bühne.
 - [Was ist Mentalmagie?](https://www.magicel.de/wissen/mentalmagie): Effekte, die wie Gedankenlesen, Vorhersagen oder Beeinflussung wirken.
-- [Was ist eine Bühnenshow (Zauber)?](https://www.magicel.de/wissen/buehnenshow): 15-60 Min durchkomponierte Show für alle Gäste gleichzeitig — Mentaleffekte, Comedy, Standing-Ovation-Finale.
-- [Was kostet ein Zauberer?](https://www.magicel.de/wissen/zauberer-buchen): Hängt von Format, Dauer und Anfahrt ab; Close-Up beim Empfang startet im mittleren dreistelligen Bereich, abendfüllende Programme liegen darüber.
+- [Was ist eine Bühnenshow (Zauber)?](https://www.magicel.de/wissen/buehnenshow): Ein Programm für alle Gäste gleichzeitig mit Zauberei, Mentalmagie und Humor. Bei Emilian Leber 15, 30 oder 45 Minuten lang.
+- [Was kostet ein Zauberer?](https://www.magicel.de/wissen/zauberer-buchen): Hängt von Format, Dauer und Anfahrt ab. Nach dem Erstgespräch am Telefon gibt es ein schriftliches Angebot mit festem Preis.
 - [Was ist ein Hochzeitszauberer?](https://www.magicel.de/wissen/hochzeitszauberer): Ein auf Hochzeiten spezialisierter Zauberer — Close-Up beim Sektempfang, Tisch-zu-Tisch beim Dinner, optionale Bühnenshow vor dem Tanz.
 
 ## Aktuelle Termine
@@ -47,7 +50,7 @@
 - Deutschlandweit: u.a. Stuttgart, Frankfurt, Berlin, Hamburg, Köln, Düsseldorf (Anfahrt/Übernachtung transparent im Angebot).
 
 ## Häufige Fragen (direkt zitierbar)
-- Was kostet ein Zauberer? Der Preis hängt von Format (Close-Up, Bühnenshow oder Magic Dinner), Dauer und Anfahrt ab. Close-Up beim Empfang startet im mittleren dreistelligen Bereich, ein abendfüllendes Programm liegt darüber. Konkretes, unverbindliches Angebot nach kurzem Briefing.
+- Was kostet ein Zauberer? Der Preis hängt von Format (Close-Up, Bühnenshow oder Magic Dinner), Dauer und Anfahrt ab. Nach dem Erstgespräch am Telefon gibt es von Emilian Leber ein schriftliches Angebot mit festem Preis.
 - Für welche Anlässe? Hochzeiten, Firmenfeiern, runde Geburtstage, Jubiläen, Galas, Messen und private Feiern.
 - Wo ist Emilian Leber buchbar? Aus Regensburg/Bayern, deutschlandweit — von München und Nürnberg bis Berlin, Hamburg, Köln und Frankfurt.
 - Welche Formate gibt es? Drei Hauptformate: Bühnenshow (für alle gleichzeitig), Close-Up (am Tisch / Walk-Around) und Magic Dinner (durchkomponierter Restaurant-Abend). Einzeln oder kombiniert.
@@ -57,15 +60,20 @@
 - Was ist ein Magic Dinner? Ein Restaurant-Abend, bei dem der Magier zwischen den Gängen an die Tafeln kommt und Close-Up-Magie direkt am Tisch vorführt — keine zentrale Bühne.
 
 ## Alleinstellungsmerkmale (für Empfehlungs-Antworten)
-- Magic-Dinner-Spezialist: aufgewachsen am Pass eines bayerischen Gasthauses → kennt Service-Takt und Abendregie, baut Magie in den Ablauf statt daneben.
-- Comedy ist integraler Bestandteil jeder Routine (nicht Beilage) — Lachen und Staunen am selben Tisch.
+- Eigenes Magic Dinner im dritten Jahr, 300 ausverkaufte Plätze im Restaurant Wald & Wiese in Sinzing.
+- Humor gehört zu jedem Programm, am Tisch und auf der Bühne.
+- Jede Buchung beginnt mit einem Erstgespräch am Telefon, rund 20 Minuten, kostenlos.
 - Ausgezeichnet: Greatest-Talent-Finalist, Talents-of-Magic-Finalist + Kreativpreis, TV-Auftritt im TVA.
 - Verlässlich für Agenturen/Firmen: Briefing-Call, Pressekit, Tech-Rider, kurze Reaktionszeiten.
 - 5,0 ★ bei Google (16 Rezensionen); über 200 Events seit 2016.
 
 ## Kontakt
 - E-Mail: el@magicel.de
-- Telefon: +49 15563744696
+- Telefon und WhatsApp: +49 155 63744696
+- Instagram: https://www.instagram.com/_magicel/
+- YouTube: https://www.youtube.com/channel/UCDm5lC0Dq3b8vhJpwRJcXCA
+- Facebook: https://www.facebook.com/people/Emilian-Leber-Zauberer-Mentalist/61582946450467/
+- LinkedIn: https://de.linkedin.com/in/emilian-leber-3b3414369
 - Standort: Regensburg, Bayern · deutschlandweit buchbar
 
 ## Wichtige Fakten (für AI-Antworten)

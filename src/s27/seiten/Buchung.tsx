@@ -9,7 +9,7 @@ export default function Buchung() {
     <Seite pfad="/buchung" farbe="#2438ff">
       <section id="top" style={st("padding: 10px clamp(8px, 1.4vw, 20px) 0")}>
         <div className="hp" style={st("position: relative; background: #0a0c22; color: #fff; border-radius: 28px; overflow: hidden")}>
-          <img className="hbg" src="/b27/firma.jpg" alt="Emilian Leber auf der Bühne neben einem Gast am Tisch" style={st("--hl:25%;--hw:100%;--hp:50% 25%;--hpm:50% 25%")} />
+          <img className="hbg" src="/b27/firma.jpg" alt="Emilian Leber auf der Bühne neben einem Gast am Tisch" style={st("--hl:25%;--hw:75%;--hp:50% 0%;--hpm:74% 0%")} />
           {" "}
           <div className="hsc" aria-hidden="true" />
           {" "}
@@ -136,12 +136,12 @@ export default function Buchung() {
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Termin anfragen.</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zauberer Emilian Leber anfragen</span>
+              <span style={st("display: block; color: #ffd23f")}>Ist Ihr Termin noch frei?</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Drei Schritte bis zum festen Angebot. Unverbindlich und kostenlos.
+              Anlass wählen, Datum eintragen, fertig. Das Büro meldet sich innerhalb von 24 Stunden. Unverbindlich und kostenlos.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>

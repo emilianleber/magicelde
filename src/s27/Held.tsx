@@ -8,9 +8,13 @@ interface Props {
   bildLage?: string;
   /** Gelbe Zeile unter „Emilian Leber“. */
   titel: string;
+  /** Weiße Zeile darüber. */
+  zeile?: string;
   text: string;
   /** Beschriftung des gelben Knopfs (führt zum Formular). */
   knopf?: string;
+  /** Ziel des gelben Knopfs. */
+  ziel?: string;
   /** Zweiter Knopf: [Pfad, Beschriftung]. */
   zweit?: [string, string];
   /** Ziel der Google-Zeile. */
@@ -18,7 +22,7 @@ interface Props {
 }
 
 /** Hero der Unterseiten (aus dem Entwurf „Buchung“), für handgebaute Seiten. */
-export default function Held({ bild, alt, bildLage = "--hl:25%;--hw:100%;--hp:50% 25%;--hpm:50% 25%", titel, text, knopf = "Termin anfragen", zweit, stimmen = "#stimmen" }: Props) {
+export default function Held({ bild, alt, bildLage = "--hl:25%;--hw:100%;--hp:50% 25%;--hpm:50% 25%", titel, zeile = "Zauberer Emilian Leber", text, knopf = "Termin anfragen", ziel = "#anfrage", zweit, stimmen = "#stimmen" }: Props) {
   return (
       <section id="top" style={st("padding: 10px clamp(8px, 1.4vw, 20px) 0")}>
         <div className="hp" style={st("position: relative; background: #0a0c22; color: #fff; border-radius: 28px; overflow: hidden")}>
@@ -149,7 +153,7 @@ export default function Held({ bild, alt, bildLage = "--hl:25%;--hw:100%;--hp:50
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
             <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>{zeile}</span>
               <span style={st("display: block; color: #ffd23f")}>{titel}</span>
             </h1>
             {" "}
@@ -158,7 +162,7 @@ export default function Held({ bild, alt, bildLage = "--hl:25%;--hw:100%;--hp:50
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
-              <a className="b" href="#anfrage" style={st("background: #ffd23f; color: #111")}>
+              <a className="b" href={ziel} style={st("background: #ffd23f; color: #111")}>
                 {knopf}
                 <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
                   <path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />

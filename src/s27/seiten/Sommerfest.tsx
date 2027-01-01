@@ -137,13 +137,13 @@ export default function Sommerfest() {
           </ul>
           {" "}
           <div className="a2 htx" style={st("position: relative")}>
-            <h1 className="x" style={st("font-size: clamp(3rem, 5.9vw, 6.2rem); line-height: 1.02")}>
-              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Emilian Leber</span>
-              <span style={st("display: block; color: #ffd23f")}>Zauberer für Ihr Sommerfest.</span>
+            <h1 className="x" style={st("font-size: clamp(2.6rem, 4.9vw, 5.2rem); line-height: 1.02")}>
+              <span style={st("display: block; font-size: .4em; line-height: 1; letter-spacing: .01em; margin-bottom: .55em")}>Zauberer für Ihr Sommerfest</span>
+              <span style={st("display: block; color: #ffd23f")}>Zauberei zwischen Grill und Biertisch.</span>
             </h1>
             {" "}
             <p style={st("margin: 22px 0 0; max-width: 26em; font-size: clamp(1.05rem, 1.3vw, 1.2rem)")}>
-              Close-up mitten unter den Gästen. Ohne Bühne, ohne Technik, drinnen wie draußen.
+              Emilian Leber geht von Gruppe zu Gruppe. Ohne Bühne, ohne Technik, drinnen wie draußen.
             </p>
             {" "}
             <div style={st("display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px")}>
@@ -355,7 +355,7 @@ export default function Sommerfest() {
           <div style={st("display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px)")}>
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/feier.jpg" alt="Emilian Leber zaubert für zwei Gäste an einem Stehtisch" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%")} />
+                <img src="/b27/mitmachen.jpg" alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -383,7 +383,7 @@ export default function Sommerfest() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/buehne.jpg" alt="Emilian Leber im weinroten Anzug neben einer lachenden Frau, die einen Zettel liest" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+                <img src="/b27/empfang.jpg" alt="Emilian Leber zaubert im Stehen für zwei lachende Gäste" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
