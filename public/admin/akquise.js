@@ -253,7 +253,7 @@
   }
   function datenseite() {
     $("#inhalt").innerHTML = `<div class="kopf"><div><h1>${K.length ? "Import und Export" : "Erst die Liste importieren"}</h1><p class="leise">${K.length ? `${K.length} Kontakte sind gespeichert.` : "Wähle die Datei crm-import.json aus dem Ordner akquise."}</p></div></div>
-      <div class="form"><label>Liste importieren<input type="file" id="datei" accept=".json,application/json" style="display:block"></label><p class="leise" style="margin:0">Vorhandene Kontakte bleiben dabei unverändert, es kommen nur neue dazu. Bei den Mailvorlagen wirst du gefragt.</p>
+      <div class="form"><label>Liste importieren<input type="file" id="datei" accept=".json,application/json" style="display:block"></label><p class="leise" style="margin:0">Vorhandene Kontakte bleiben dabei unverändert, es kommen nur neue dazu. Mailvorlagen werden erneuert, von dir geänderte Texte bleiben.</p>
       ${K.length ? `<div class="tun"><button class="kn" data-tun="csv">Alle Kontakte als Tabelle sichern</button><button class="kn" data-tun="json">Vollständige Sicherung</button></div>` : ""}</div>`;
   }
   function anmeldeseite(fehler = "") {
@@ -414,9 +414,30 @@
     let d;
     try { d = JSON.parse(await datei.text()); } catch { return melde("Die Datei ist nicht lesbar."); }
     if (d.art !== "magicel-akquise" || !Array.isArray(d.kontakte)) return melde("Das ist keine Akquise-Liste.");
-    const neu = Object.keys(V).length > 0 && confirm("Auch die Mailvorlagen durch die neuen aus der Datei ersetzen?\n\nDeine eigenen Änderungen an den Vorlagen gehen dabei verloren.");
+    const alt = d.vorlagen_alt, da = Object.keys(V).length > 0;
+    const neu = da && !alt && confirm("Auch die Mailvorlagen durch die neuen aus der Datei ersetzen?\n\nDeine eigenen Änderungen an den Vorlagen gehen dabei verloren.");
     for (let i = 0; i < d.kontakte.length; i += 300) await api("import", { kontakte: d.kontakte.slice(i, i + 300), ...(i ? {} : { vorlagen: d.vorlagen, vorlagen_neu: neu }) });
-    await laden(); melde(`${d.kontakte.length} Kontakte importiert`);
+    // Mit der alten Fassung zum Vergleich: nur Texte erneuern, die nicht von Hand geaendert wurden.
+    let erneuert = 0, behalten = 0, mails = 0;
+    if (da && alt) {
+      for (const [id, v] of Object.entries(d.vorlagen)) {
+        const ist = V[id];
+        if (!ist) continue;
+        const daten = { ...ist };
+        let n = 0;
+        for (const [f, text] of Object.entries(v)) {
+          if (ist[f] === text) continue;
+          if (ist[f] === undefined || ist[f] === (alt[id] || {})[f]) { daten[f] = text; n++; } else behalten++;
+        }
+        if (n) { await api("vorlage", { id, daten }); erneuert += n; }
+      }
+      for (const [id, entwurf_] of Object.entries(d.entwuerfe || {})) {
+        const k = einer(id);
+        if (k && !k.entwurf && k.status === "offen") { await aendern([id], { entwurf: entwurf_ }); mails++; }
+      }
+    }
+    await laden();
+    melde(da && alt ? `Fertig: ${erneuert} Texte und ${mails} eigene Mails erneuert${behalten ? `, ${behalten} von dir geänderte behalten` : ""}` : `${d.kontakte.length} Kontakte importiert`);
   }
   app.addEventListener("submit", async (ev) => {
     ev.preventDefault();
