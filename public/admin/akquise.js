@@ -14,7 +14,8 @@
   const gehakt = (k) => (k.verlauf || []).filter((v) => /^Nachgehakt/.test(v.text)).length;
   const app = $("#app");
   let K = [], V = {}, lokal = false, ansicht = "restaurant", eigene = "", zeige = 60, offen = null, reiter = "mail", markiert = new Set(), vorlageId = "restaurant1";
-  let F = { q: "", status: "", eignung: "", km: "", sort: "" };
+  let F = { q: "", status: "", eignung: "", km: "", mail: "", sort: "" }, versand = null;
+  const AMSTUECK = 50;
 
   async function api(a, daten = {}) {
     let r, d;
@@ -76,6 +77,33 @@
   }
 
   // ---- Auswahl ----
+  const darfMail = (k) => k.mail_ok === "ja" || k.kenne === "du" || k.kenne === "sie";
+  /** Warum ein Kontakt beim Sammelversand ausgelassen wird. Leer heisst: kann raus. */
+  function hindernis(k, art, e) {
+    if (!/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(k.mail || "")) return "Mailadresse fehlt";
+    if (k.status === "absage" || k.status === "nicht") return "Soll nicht angeschrieben werden";
+    if (k.status === "zusage" || k.status === "termin") return "Ihr seid schon im Gespräch";
+    if (k.status === "angeschrieben" && !faellig(k)) return k.wieder ? `Schon angeschrieben, wieder dran am ${datum(k.wieder)}` : "Schon angeschrieben";
+    if (art === "nach" && gehakt(k) >= 2) return "Schon zweimal nachgehakt";
+    const m = k.mail.toLowerCase(), doppelt = K.find((x) => x.id !== k.id && x.status !== "offen" && ((x.mail || "").toLowerCase() === m || (k.auch || []).includes(x.id)));
+    if (doppelt && art === "mail") return `Schon Kontakt unter „${doppelt.name}“`;
+    if (art === "mail" && !k.entwurf && !(perDu(k) ? k.satz_du || k.satz : k.satz)) return "Eigener Satz fehlt";
+    if (!e.b || !e.t || /\{\w+\}/.test(e.b + e.t)) return "Text ist noch nicht fertig";
+    return "";
+  }
+  function versandPlan(ids) {
+    const gut = [], aus = [], schon = new Set();
+    for (const id of ids) {
+      const k = einer(id);
+      if (!k) continue;
+      const art = k.status === "angeschrieben" ? "nach" : "mail", e = entwurf(k, art), m = (k.mail || "").toLowerCase();
+      const grund = hindernis(k, art, e) || (schon.has(m) || (k.auch || []).some((x) => gut.some((g) => g.k.id === x)) ? "Steht doppelt in der Auswahl" : "");
+      if (grund) { aus.push({ k, grund }); continue; }
+      schon.add(m);
+      gut.push({ k, art, b: e.b, t: `${e.t}\n\n${perDu(k) ? "Wenn du keine Mails von mir möchtest, genügt eine kurze Antwort." : "Wenn Sie keine Mails von mir möchten, genügt eine kurze Antwort."}` });
+    }
+    return { gut, aus };
+  }
   const imBlick = (k) => {
     if (ansicht === "heute") return faellig(k);
     if (ansicht === "satz") return !k.satz && !k.satz_du;
@@ -86,7 +114,7 @@
   function treffer() {
     const q = F.q.toLowerCase().trim();
     const l = K.filter((k) => imBlick(k) && (!F.status || (F.status === "aktiv" ? ["angeschrieben", "angerufen", "termin"].includes(k.status) : k.status === F.status)) &&
-      (!F.eignung || (k.liste === "anlass" ? k.art : k.eignung) === F.eignung) && (!F.km || (k.km != null && k.km <= +F.km)) &&
+      (!F.eignung || (k.liste === "anlass" ? k.art : k.eignung) === F.eignung) && (!F.km || (k.km != null && k.km <= +F.km)) && (!F.mail || (F.mail === "ja" ? darfMail(k) : F.mail === "offen" ? k.mail && !darfMail(k) : !k.mail)) &&
       (!q || [k.name, k.ort, k.person, k.art, k.hook, k.notiz, k.anlass, k.mail, k.zeitpunkt].join(" ").toLowerCase().includes(q)));
     const nach = { name: (a, b) => a.name.localeCompare(b.name, "de"), km: (a, b) => (a.km ?? 999) - (b.km ?? 999), wieder: (a, b) => (a.wieder || "9").localeCompare(b.wieder || "9") };
     const gut = (k) => k.eignung || "B";
@@ -117,9 +145,11 @@
       <select data-f="status" aria-label="Status">${opt([["", "Jeder Status"], ["aktiv", "In Arbeit"], ...STATUS], F.status)}</select>
       <select data-f="eignung" aria-label="${ansicht === "anlass" ? "Anlass" : "Eignung"}">${opt(wahl, F.eignung)}</select>
       <select data-f="km" aria-label="Entfernung">${opt([["", "Jede Entfernung"], ["10", "bis 10 km"], ["30", "bis 30 km"], ["60", "bis 60 km"], ["100", "bis 100 km"]], F.km)}</select>
+      <select data-f="mail" aria-label="Mail">${opt([["", "Mail: alle"], ["ja", "Mail erlaubt"], ["offen", "Noch nicht gefragt"], ["ohne", "Ohne Mailadresse"]], F.mail)}</select>
       <select data-f="sort" aria-label="Sortierung">${opt([["", "Beste zuerst"], ["km", "Nächste zuerst"], ["name", "Nach Name"], ["wieder", "Nach Termin"]], F.sort)}</select></div>
       <div id="sammel"></div><div class="liste" id="liste"></div>`;
     listeZeigen();
+    if (versand) return versandZeigen();
     if (offen) schubladeZeigen();
   }
   function listeZeigen() {
@@ -138,10 +168,11 @@
   }
   function sammelZeigen() {
     $("#sammel").innerHTML = markiert.size ? `<div class="sammel"><b>${markiert.size} ausgewählt</b>
+      <button class="kn gelb" data-tun="sammelmail">Mails senden</button><button class="kn" style="color:#111" data-tun="sammelbrief">Briefe drucken</button>
       <select data-sammel="status" aria-label="Status für alle setzen"><option value="">Status setzen</option>${opt(STATUS, "-")}</select>
       <select data-sammel="liste" aria-label="Zu einer Liste hinzufügen"><option value="">Zu Liste hinzufügen</option>${opt(eigeneListen().map((e) => [e, e]), "-")}<option value="+neu">Neue Liste</option></select>
       ${ansicht === "eigene" ? `<button class="kn" style="color:#111" data-tun="ausliste">Aus dieser Liste nehmen</button>` : ""}
-      <button class="kn" style="color:#111" data-tun="alle">Alle ${treffer().length} auswählen</button><button class="kn" style="color:#111" data-tun="keine">Aufheben</button></div>` : "";
+      ${treffer().every((k) => markiert.has(k.id)) ? "" : `<button class="kn" style="color:#111" data-tun="alle">Alle ${treffer().length} auswählen</button>`}<button class="kn" style="color:#111" data-tun="keine">Aufheben</button></div>` : treffer().length ? `<div class="auswahl"><button class="kn" data-tun="alle">Alle ${treffer().length} auswählen</button></div>` : "";
   }
   const einer = (id) => K.find((k) => k.id === id);
   async function aendern(ids, patch, mehr = {}) {
@@ -184,6 +215,25 @@
     const s = $(".schub");
     if (alt) { s.style.transition = "none"; s.scrollTop = oben; } else s.focus({ preventScroll: true });
   }
+  // ---- Sammelversand: einmal pruefen, dann gehen die Mails einzeln nacheinander raus ----
+  const dranJetzt = () => versand.gut.filter((g) => !versand.weg.has(g.k.id) && (versand.ja || darfMail(g.k))).slice(0, AMSTUECK);
+  function versandZeigen() {
+    const v = versand, alt = $(".schub"), oben = alt ? alt.scrollTop : 0, auf = [...document.querySelectorAll(".post details[open]")].map((x) => x.dataset.id);
+    const da = v.gut.filter((g) => !v.weg.has(g.k.id)), fragen = da.filter((g) => !darfMail(g.k)).length, los = dranJetzt(), n = los.length;
+    const mails = (x) => `${x} ${x === 1 ? "Mail" : "Mails"}`;
+    const rest = v.gut.filter((g) => !v.weg.has(g.k.id) && (v.ja || darfMail(g.k))).length - n;
+    let inhalt;
+    if (v.fertig) inhalt = `<h3 role="status">${mails(v.ok)} verschickt${v.fehler.length ? `, ${v.fehler.length} nicht` : ""}</h3>${v.stopp ? `<p>${esc(v.stopp)}</p>` : ""}${v.fehler.length ? `<ul class="aus">${v.fehler.map((f) => `<li><b>${esc(f.k.name)}</b><span>${esc(f.grund)}</span></li>`).join("")}</ul>` : ""}<p class="leise">Jeder Kontakt steht jetzt auf „Angeschrieben“ und meldet sich von selbst wieder unter „Heute dran“.</p><div class="tun"><button class="kn voll" data-tun="zu">Fertig</button></div>`;
+    else if (v.laeuft) inhalt = `<h3 role="status">${v.n} von ${v.gesamt}</h3><progress max="${v.gesamt}" value="${v.n}"></progress><p class="leise">Bitte das Fenster offen lassen.</p><div class="tun"><button class="kn" data-tun="anhalten">Anhalten</button></div>`;
+    else inhalt = `${fragen ? `<label class="frage"><input type="checkbox" data-einverstanden ${v.ja ? "checked" : ""}><span><b>${fragen === 1 ? "Der Kontakt hat zugestimmt" : `Alle ${fragen} Kontakte haben zugestimmt`}, dass ich mailen darf.</b><br>Das wird mit Datum bei ${fragen === 1 ? "ihm" : "allen"} eingetragen. Ohne Zustimmung können Werbemails abgemahnt werden.</span></label>` : da.length ? `<p>Alle haben zugestimmt oder kennen dich.</p>` : `<p>Von der Auswahl kann gerade keine Mail raus. Die Gründe stehen unten.</p>`}
+      <div class="tun"><button class="kn voll" data-tun="abschicken" ${n ? "" : "disabled"}>${n ? `${mails(n)} jetzt senden` : "Mails senden"}</button>${da.length ? `<button class="kn" data-tun="testmail">Erst eine Testmail an mich</button>` : ""}</div>
+      ${rest > 0 ? `<p class="leise">Es gehen höchstens ${AMSTUECK} auf einmal raus, damit die Mails nicht im Spam landen. Die übrigen ${rest} bleiben ausgewählt.</p>` : ""}
+      ${da.length || v.weg.size ? `<h3 class="block">Kurz ansehen</h3><div class="post">${v.gut.map((g) => `<div><input type="checkbox" data-dabei="${g.k.id}" aria-label="${esc(g.k.name)} anschreiben"${v.weg.has(g.k.id) ? "" : " checked"}><details data-id="${g.k.id}"${auf.includes(g.k.id) ? " open" : ""}><summary><b>${esc(g.k.name)}</b><small>${g.art === "nach" ? "Nachhaken, " : ""}${esc(g.k.mail)}</small></summary><p class="b">${esc(g.b)}</p><p class="lies">${esc(g.t)}</p></details></div>`).join("")}</div>` : ""}
+      ${v.aus.length ? `<h3 class="block">Nicht dabei (${v.aus.length})</h3><ul class="aus">${v.aus.map((x) => `<li><b>${esc(x.k.name)}</b><span>${esc(x.grund)}</span></li>`).join("")}</ul>` : ""}`;
+    $("#lade").innerHTML = `<div class="schatten" data-tun="zu"></div><aside class="schub" role="dialog" aria-modal="true" aria-label="Mails senden" tabindex="-1"><div class="oben"><h2>Mails senden</h2>${v.laeuft ? "" : `<button class="kn" data-tun="zu">Schließen</button>`}</div><div class="versand">${inhalt}</div></aside>`;
+    const s = $(".schub");
+    if (alt) { s.style.transition = "none"; s.scrollTop = oben; } else s.focus({ preventScroll: true });
+  }
   const knoepfe = (k, fremd) => {
     const b = (t, a, voll) => `<button class="kn${voll ? " voll" : ""}" data-tun="${a}">${t}</button>`;
     if (reiter === "anruf") return (k.telefon ? `<a class="kn voll" href="tel:${esc(k.telefon.replace(/[^+\d]/g, ""))}">Anrufen</a>` : "") + b("Als angerufen eintragen", "angerufen");
@@ -203,7 +253,7 @@
   }
   function datenseite() {
     $("#inhalt").innerHTML = `<div class="kopf"><div><h1>${K.length ? "Import und Export" : "Erst die Liste importieren"}</h1><p class="leise">${K.length ? `${K.length} Kontakte sind gespeichert.` : "Wähle die Datei crm-import.json aus dem Ordner akquise."}</p></div></div>
-      <div class="form"><label>Liste importieren<input type="file" id="datei" accept=".json,application/json" style="display:block"></label><p class="leise" style="margin:0">Vorhandene Kontakte bleiben dabei unverändert, es kommen nur neue dazu.</p>
+      <div class="form"><label>Liste importieren<input type="file" id="datei" accept=".json,application/json" style="display:block"></label><p class="leise" style="margin:0">Vorhandene Kontakte bleiben dabei unverändert, es kommen nur neue dazu. Bei den Mailvorlagen wirst du gefragt.</p>
       ${K.length ? `<div class="tun"><button class="kn" data-tun="csv">Alle Kontakte als Tabelle sichern</button><button class="kn" data-tun="json">Vollständige Sicherung</button></div>` : ""}</div>`;
   }
   function anmeldeseite(fehler = "") {
@@ -232,9 +282,52 @@
     }
     return h + (liste ? "</ul>" : "");
   }
+  const briefHtml = (k, e, qr) => `<section class="blatt">${`<p class="absender">${ABSENDER}</p><p class="an">${esc([k.name, k.person, ...(k.adresse || "").split(/,\s*/)].filter(Boolean).join("\n"))}</p><p class="datum">Regensburg, ${datum(heute())}</p><p class="betreff">${esc(e.b)}</p><div class="text">${esc(e.t.replace("in dem kleinen Heft im Anhang", "in dem kleinen Heft, das beiliegt"))}</div>${qr ? `<div class="qr">${qr}<p>Ihre Seite. Einfach mit dem Handy scannen.</p></div>`.replace("Ihre", perDu(k) ? "Deine" : "Ihre") : ""}`}</section>`;
   const TUN = {
     mehr() { zeige += 60; listeZeigen(); },
-    zu() { const id = offen; offen = null; $("#lade").innerHTML = ""; listeZeigen(); $(`[data-auf="${id}"]`)?.focus(); },
+    sammelmail() { offen = null; versand = { ...versandPlan([...markiert]), weg: new Set(), ja: false }; $("#lade").innerHTML = ""; versandZeigen(); },
+    async testmail() {
+      const g = versand.gut.find((x) => !versand.weg.has(x.k.id));
+      const d = await api("senden", { id: g.k.id, betreff: g.b, text: g.t, art: g.art, test: true });
+      melde(`Testmail ist unterwegs an ${d.an}`);
+    },
+    anhalten() { versand.stopp = "Du hast den Versand angehalten."; },
+    async abschicken() {
+      const v = versand, los = dranJetzt(), neu = los.filter((g) => !darfMail(g.k)).map((g) => g.k.id);
+      if (v.laeuft || !los.length) return;
+      Object.assign(v, { laeuft: true, n: 0, ok: 0, gesamt: los.length, fehler: [], stopp: "" });
+      versandZeigen();
+      try {
+        if (neu.length) await aendern(neu, { mail_ok: "ja" }, { ereignis: "Mail erlaubt, beim Sammelversand bestätigt" });
+        for (const g of los) {
+          if (v.stopp) break;
+          try {
+            const d = await api("senden", { id: g.k.id, betreff: g.b, text: g.t, art: g.art, sammel: true });
+            K = K.map((x) => (x.id === g.k.id ? d.kontakt : x)); markiert.delete(g.k.id); v.ok++;
+          } catch (e) {
+            if (e.message === "anmelden") { versand = null; return; }
+            v.fehler.push({ k: g.k, grund: e.message === "netz" ? "Keine Verbindung" : e.message });
+            if (e.message === "netz" || e.daten?.halt || v.fehler.length >= 5) v.stopp = e.message === "netz" ? "Die Verbindung ist weg. Der Rest bleibt ausgewählt." : e.daten?.halt ? `${e.message} Der Rest bleibt ausgewählt.` : "Zu viele Fehler, deshalb ist hier Schluss. Der Rest bleibt ausgewählt.";
+          }
+          v.n++; versandZeigen();
+          await new Promise((r) => setTimeout(r, 600));
+        }
+      } catch { v.stopp = v.stopp || "Das hat nicht geklappt. Es ist nichts weiter rausgegangen."; }
+      v.laeuft = false; v.fertig = true; zeichne();
+    },
+    async sammelbrief() {
+      const alle_ = [...markiert].map(einer).filter((k) => k && !["absage", "nicht"].includes(k.status)), ks = alle_.slice(0, AMSTUECK);
+      if (!ks.length) return melde("Diese Kontakte sollen nicht angeschrieben werden.");
+      const { svg } = await api("qr", { ids: ks.map((k) => k.id) }), ohne = ks.filter((k) => !k.adresse).length;
+      drucke(ks.map((k) => briefHtml(k, entwurf(k, k.status === "angeschrieben" ? "nach" : "mail"), svg[k.id] || "")).join(""));
+      if (!confirm(`${ks.length} ${ks.length === 1 ? "Brief" : "Briefe"} gedruckt?${ohne ? ` Bei ${ohne} fehlt die Adresse.` : ""}\n\nMit OK trage ich alle als angeschrieben ein.`)) return;
+      const erst = ks.filter((k) => k.status !== "angeschrieben").map((k) => k.id), nach1 = ks.filter((k) => k.status === "angeschrieben" && !gehakt(k)).map((k) => k.id), nach2 = ks.filter((k) => k.status === "angeschrieben" && gehakt(k)).map((k) => k.id);
+      if (erst.length) await aendern(erst, { status: "angeschrieben", wieder: heute(10) }, { ereignis: "Per Brief angeschrieben" });
+      if (nach1.length) await aendern(nach1, { wieder: heute(21) }, { ereignis: "Nachgehakt per Brief" });
+      if (nach2.length) await aendern(nach2, { wieder: "" }, { ereignis: "Nachgehakt per Brief" });
+      ks.forEach((k) => markiert.delete(k.id)); zeichne(); melde(alle_.length > ks.length ? `Eingetragen, ${alle_.length - ks.length} sind noch ausgewählt` : "Eingetragen");
+    },
+    zu() { if (versand?.laeuft) return; if (versand) { versand = null; $("#lade").innerHTML = ""; return listeZeigen(); } const id = offen; offen = null; $("#lade").innerHTML = ""; listeZeigen(); $(`[data-auf="${id}"]`)?.focus(); },
     alle() { treffer().forEach((k) => markiert.add(k.id)); listeZeigen(); },
     keine() { markiert.clear(); listeZeigen(); },
     async ausliste() { await aendern([...markiert], {}, { liste_weg: eigene }); markiert.clear(); zeichne(); melde("Aus der Liste genommen"); },
@@ -271,7 +364,7 @@
     async brief() {
       const k = einer(offen), e = textJetzt(), qr = k.seite ? (await api("qr", { id: k.id })).svg : "";
       if (!k.adresse) melde("Die Adresse fehlt noch, bitte auf dem Umschlag ergänzen.");
-      drucke(`<p class="absender">${ABSENDER}</p><p class="an">${esc([k.name, k.person, ...(k.adresse || "").split(/,\s*/)].filter(Boolean).join("\n"))}</p><p class="datum">Regensburg, ${datum(heute())}</p><p class="betreff">${esc(e.b)}</p><div class="text">${esc(e.t.replace("in dem kleinen Heft im Anhang", "in dem kleinen Heft, das beiliegt"))}</div>${qr ? `<div class="qr">${qr}<p>Ihre Seite. Einfach mit dem Handy scannen.</p></div>`.replace("Ihre", perDu(k) ? "Deine" : "Ihre") : ""}`);
+      drucke(briefHtml(k, e, qr));
     },
     konzept() { drucke(konzeptHtml(entwurf(einer(offen), "konzept").t)); },
     async geschickt() { const wieder = reiter !== "nach" ? heute(10) : gehakt(einer(offen)) ? "" : heute(21); await aendern([offen], { status: "angeschrieben", wieder }, { ereignis: { mail: "Angeschrieben", nach: "Nachgehakt", whatsapp: "Per WhatsApp angeschrieben" }[reiter] }); zeichne(); melde(wieder ? `Eingetragen, wieder dran am ${datum(wieder)}` : "Eingetragen. Zweimal nachgehakt, jetzt ruht der Kontakt."); },
@@ -289,7 +382,7 @@
     const z = ev.target.closest("[data-tun],[data-ansicht],[data-auf],[data-reiter],[data-listeweg]");
     if (!z) return;
     try {
-      if (z.dataset.ansicht) { ansicht = z.dataset.ansicht; eigene = z.dataset.eigene || ""; zeige = 60; offen = null; markiert.clear(); F = { q: "", status: "", eignung: "", km: "", sort: "" }; zeichne(); scrollTo(0, 0); }
+      if (z.dataset.ansicht) { ansicht = z.dataset.ansicht; eigene = z.dataset.eigene || ""; zeige = 60; offen = null; markiert.clear(); F = { q: "", status: "", eignung: "", km: "", mail: "", sort: "" }; zeichne(); scrollTo(0, 0); }
       else if (z.dataset.auf) { offen = z.dataset.auf; const k = einer(offen); reiter = faellig(k) && k.status === "angeschrieben" ? "nach" : faellig(k) && k.status === "angerufen" ? "anruf" : "mail"; $("#lade").innerHTML = ""; listeZeigen(); schubladeZeigen(); }
       else if (z.dataset.reiter) { reiter = z.dataset.reiter; schubladeZeigen(); }
       else if (z.dataset.listeweg) { await aendern([offen], {}, { liste_weg: z.dataset.listeweg }); zeichne(); }
@@ -302,6 +395,8 @@
     try {
       if (d.f && d.f !== "q") { F[d.f] = z.value; zeige = 60; listeZeigen(); }
       else if (d.mark) { z.checked ? markiert.add(d.mark) : markiert.delete(d.mark); sammelZeigen(); }
+      else if ("einverstanden" in d) { versand.ja = z.checked; versandZeigen(); $("[data-einverstanden]")?.focus(); }
+      else if (d.dabei) { z.checked ? versand.weg.delete(d.dabei) : versand.weg.add(d.dabei); versandZeigen(); $(`[data-dabei="${d.dabei}"]`)?.focus(); }
       else if (d.status) { await aendern([d.status], { status: z.value }, { ereignis: `Status: ${name(STATUS, z.value)}` }); zeichne(); }
       else if (d.sammel === "status" && z.value) { const n = markiert.size; await aendern([...markiert], { status: z.value }, { ereignis: `Status: ${name(STATUS, z.value)}` }); markiert.clear(); zeichne(); melde(`${n} Kontakte geändert`); }
       else if (d.sammel === "liste" && z.value) {
@@ -319,7 +414,8 @@
     let d;
     try { d = JSON.parse(await datei.text()); } catch { return melde("Die Datei ist nicht lesbar."); }
     if (d.art !== "magicel-akquise" || !Array.isArray(d.kontakte)) return melde("Das ist keine Akquise-Liste.");
-    for (let i = 0; i < d.kontakte.length; i += 300) await api("import", { kontakte: d.kontakte.slice(i, i + 300), ...(i ? {} : { vorlagen: d.vorlagen }) });
+    const neu = Object.keys(V).length > 0 && confirm("Auch die Mailvorlagen durch die neuen aus der Datei ersetzen?\n\nDeine eigenen Änderungen an den Vorlagen gehen dabei verloren.");
+    for (let i = 0; i < d.kontakte.length; i += 300) await api("import", { kontakte: d.kontakte.slice(i, i + 300), ...(i ? {} : { vorlagen: d.vorlagen, vorlagen_neu: neu }) });
     await laden(); melde(`${d.kontakte.length} Kontakte importiert`);
   }
   app.addEventListener("submit", async (ev) => {
@@ -333,13 +429,14 @@
     }
   });
   addEventListener("keydown", (ev) => {
-    if (!offen) return;
+    if (!offen && !versand) return;
     if (ev.key === "Escape") return TUN.zu();
     if (ev.key !== "Tab") return;
     const f = [...$(".schub").querySelectorAll("a[href],button,input,select,textarea,summary")].filter((x) => x.offsetParent);
     const e = ev.shiftKey ? f[0] : f[f.length - 1];
     if (document.activeElement === e || !$(".schub").contains(document.activeElement)) { ev.preventDefault(); (ev.shiftKey ? f[f.length - 1] : f[0]).focus(); }
   });
+  addEventListener("beforeunload", (ev) => { if (versand?.laeuft) ev.preventDefault(); });
   async function laden() {
     try {
       const d = await api("alles");

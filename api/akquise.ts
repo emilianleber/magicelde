@@ -220,32 +220,35 @@ async function erinnern(req: Anfrage, res: ServerResponse) {
   if (!r.ok) console.error("akquise erinnern", r.status, (await r.text()).slice(0, 200));
   return antwort(res, r.ok ? 200 : 502, { ok: r.ok, n: dran.length });
 }
-/** Genau eine Mail an genau einen Kontakt, und nur, wenn sie erlaubt ist. Kein Sammelversand. */
-async function senden(res: ServerResponse, b: Daten) {
+/** Eine Mail an einen Kontakt, und nur, wenn sie erlaubt ist. Der Sammelversand im Adminbereich ruft das nacheinander auf. test: geht nur an die eigene Adresse. */
+async function senden(res: ServerResponse, b: Daten, ich: string) {
+  const test = b.test === true, sammel = b.sammel === true;
   const nein = (status: number, message: string) => antwort(res, status, { ok: false, message });
   const key = process.env.RESEND_API_KEY;
   if (!remote || !key) return nein(503, "Der Versand geht erst, wenn das CRM live ist.");
   const z = (await einige([String(b.id || "")]))[0];
   if (!z) return nein(404, "Kontakt nicht gefunden.");
-  const d = z.daten, an = String(d.mail || "").trim(), betreff = String(b.betreff || "").replace(/\s+/g, " ").trim().slice(0, 200), text = String(b.text || "").trim().slice(0, 12000);
+  const d = z.daten, an = test ? ich : String(d.mail || "").trim(), betreff = (test ? "Test: " : "") + String(b.betreff || "").replace(/\s+/g, " ").trim().slice(0, 200), text = String(b.text || "").trim().slice(0, 12000);
   if (!/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(an)) return nein(400, "Die Mailadresse fehlt oder stimmt nicht.");
-  if (["absage", "nicht"].includes(String(d.status))) return nein(403, "Dieser Kontakt soll nicht angeschrieben werden.");
-  if (d.mail_ok !== "ja" && !["du", "sie"].includes(String(d.kenne))) return nein(403, "Hier ist die Mail noch nicht erlaubt.");
+  if (!test && ["absage", "nicht"].includes(String(d.status))) return nein(403, "Dieser Kontakt soll nicht angeschrieben werden.");
+  if (!test && d.mail_ok !== "ja" && !["du", "sie"].includes(String(d.kenne))) return nein(403, "Hier ist die Mail noch nicht erlaubt.");
   if (!betreff || !text || /\{\w+\}/.test(betreff + text)) return nein(400, "Betreff oder Text ist noch nicht fertig.");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     // Gleicher Inhalt an dieselbe Adresse geht innerhalb von 24 Stunden nur einmal raus.
     headers: { Authorization: `Bearer ${key}`, "content-type": "application/json", "Idempotency-Key": `akquise-${createHash("sha256").update(JSON.stringify([an, betreff, text])).digest("hex").slice(0, 48)}` },
     body: JSON.stringify({
-      from: "Emilian Leber <el@magicel.de>", to: [an], bcc: ["el@magicel.de"], reply_to: "el@magicel.de", subject: betreff, text,
+      from: "Emilian Leber <el@magicel.de>", to: [an], ...(test || sammel ? {} : { bcc: ["el@magicel.de"] }), reply_to: "el@magicel.de", subject: betreff, text,
       attachments: [{ filename: "Emilian-Leber-Leistungen-2027.pdf", path: SEITE + BROSCHUERE }],
     }),
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) {
     console.error("akquise senden", r.status, (await r.text()).slice(0, 200));
+    if (r.status === 429) return antwort(res, 429, { ok: false, halt: true, message: "Das Versandlimit ist erreicht. Bitte später weitermachen." });
     return nein(502, "Die Mail ging nicht raus. Bitte später noch einmal versuchen.");
   }
+  if (test) return antwort(res, 200, { ok: true, an });
   // Nach der ersten Mail in 10 Tagen, nach dem ersten Nachhaken in 21 Tagen, danach ruht der Kontakt.
   const gehakt = ((d.verlauf as { text?: string }[]) || []).some((v) => /^Nachgehakt/.test(String(v?.text)));
   const wieder = b.art !== "nach" ? inTagen(10) : gehakt ? "" : inTagen(21);
@@ -292,12 +295,16 @@ export default async function handler(req: Anfrage, res: ServerResponse) {
       await speichern(KONTAKTE, neu);
       return antwort(res, 200, { ok: true, kontakte: neu.map(raus) });
     }
+    if (a === "qr" && Array.isArray(b.ids)) {
+      const z = await einige(b.ids.map(String).filter((i) => ID.test(i)).slice(0, 50));
+      return antwort(res, 200, { ok: true, svg: Object.fromEntries(z.filter((x) => x.daten.seite).map((x) => [x.id, renderToStaticMarkup(createElement(QRCodeSVG, { value: `${SEITE}/fuer/${x.daten.seite}`, size: 256 }))])) });
+    }
     if (a === "qr") {
       const z = (await einige([String(b.id || "")]))[0];
       if (!z?.daten.seite) return antwort(res, 404, { ok: false, message: "Keine Seite vorhanden." });
       return antwort(res, 200, { ok: true, svg: renderToStaticMarkup(createElement(QRCodeSVG, { value: `${SEITE}/fuer/${z.daten.seite}`, size: 256 })) });
     }
-    if (a === "senden") return await senden(res, b);
+    if (a === "senden") return await senden(res, b, angemeldet(req) || "");
     if (a === "neu") {
       const d = sauber(b.kontakt);
       if (!String(d.name || "").trim()) return antwort(res, 400, { ok: false, message: "Bitte einen Namen eintragen." });
@@ -321,7 +328,7 @@ export default async function handler(req: Anfrage, res: ServerResponse) {
       const k = (Array.isArray(b.kontakte) ? (b.kontakte as Daten[]) : []).filter((x) => x && ID.test(String(x.id)) && x.name).slice(0, 500);
       await speichern(KONTAKTE, k.map((x) => ({ id: String(x.id), daten: { verlauf: [], ...sauber(x), seite: typeof x.seite === "string" && /^[a-z0-9-]{9,60}$/.test(x.seite) ? x.seite : adresseNeu(x.kurz || x.name) } })), true);
       const v = b.vorlagen && typeof b.vorlagen === "object" ? Object.entries(b.vorlagen as Record<string, Daten>).filter(([i]) => ID.test(i)) : [];
-      await speichern(VORLAGEN, v.map(([id, daten]) => ({ id, daten })), true);
+      await speichern(VORLAGEN, v.map(([id, daten]) => ({ id, daten })), b.vorlagen_neu !== true);
       return antwort(res, 200, { ok: true, n: k.length });
     }
     return antwort(res, 400, { ok: false, message: "Unbekannte Aktion." });

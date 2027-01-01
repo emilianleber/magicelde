@@ -35,10 +35,27 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--blau);margin:0;fl
 .inhalt{padding:34px 36px 90px;min-width:0}
 .kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .kopf p{margin:6px 0 0}
-.filter{display:grid;grid-template-columns:minmax(200px,2fr) repeat(4,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.filter{display:grid;grid-template-columns:minmax(200px,2fr) repeat(5,minmax(112px,1fr));gap:10px;margin-bottom:18px}
 .sammel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--tinte);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;position:sticky;top:10px;z-index:3}
 .sammel select{width:auto;color:#111}
 .sammel b{margin-right:auto}
+.kn.gelb{background:var(--gelb);color:#111}
+@media(hover:hover){.kn.gelb:hover{background:#f5c21c}}
+.auswahl{margin-bottom:12px}
+.versand{margin-top:20px}
+.versand p{margin:10px 0}
+.frage{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:16px 18px;font-weight:400;font-size:1rem;cursor:pointer}
+.frage input{width:26px;height:26px;margin-top:2px}
+.versand progress{width:100%;height:12px;accent-color:var(--blau);margin:12px 0 0}
+.post{display:grid;gap:8px;margin-top:10px}
+.post>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;background:#fff;border-radius:12px;padding:0 16px}
+.post>div>input{margin-top:20px}
+.post summary{padding:12px 0;cursor:pointer;min-height:44px}
+.post small{display:block;color:var(--leise);font-size:.9rem;overflow-wrap:anywhere}
+.post .b{font-weight:700}.post .lies{white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:12px}
+.aus{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.aus li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.aus span{color:var(--leise)}
 .liste{background:#fff;border-radius:16px;padding:8px;box-shadow:0 1px 2px #0000000f}
 .zeile{display:grid;grid-template-columns:32px minmax(0,2.3fr) minmax(0,1.2fr) 96px minmax(0,1.5fr) 150px;gap:14px;align-items:center;padding:0 12px;border-radius:10px}
 @media(hover:hover){.zeile:hover{background:#f7f3ea}}
@@ -113,6 +130,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--blau);margin:0;fl
   body{background:#fff;font-size:11pt}
   #app,#meldung{display:none}
   #druck{display:block;position:relative}
+  #druck .blatt{position:relative}
+  #druck .blatt+.blatt{break-before:page}
   #druck h1{font-size:30pt;text-transform:none}
   #druck h2{font-size:15pt;margin:18pt 0 4pt}
   #druck p{margin:0 0 10pt}

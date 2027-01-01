@@ -49,7 +49,7 @@ function restaurant(d: Daten, du: boolean): Inhalt {
       "Im Wald & Wiese in Sinzing mache ich seit drei Jahren das Magic Dinner. Die Küche serviert ein Menü, und zwischen den Gängen zaubere ich an den Tischen.",
       zweiter
         ? w("Ich will niemandem einen Abend wegnehmen. Aber falls Sie einmal einen zusätzlichen Termin machen möchten, könnte er so aussehen.", "Ich will niemandem einen Abend wegnehmen. Aber falls ihr einmal einen zusätzlichen Termin machen wollt, könnte er so aussehen.")
-        : w("Ich suche ein zweites Haus dafür. So stelle ich mir den Abend bei Ihnen vor.", "Ich suche ein zweites Haus dafür. So stelle ich mir den Abend bei euch vor."),
+        : w("Bisher war jeder Abend ausverkauft. 2027 kommt das Magic Dinner in weitere Häuser, und so stelle ich es mir bei Ihnen vor.", "Bisher war jeder Abend ausverkauft. 2027 kommt das Magic Dinner in weitere Häuser, und so stelle ich es mir bei euch vor."),
     ],
     kartenTitel: "Der Abend",
     karten: [
@@ -60,8 +60,9 @@ function restaurant(d: Daten, du: boolean): Inhalt {
     ],
     sie: ["Menü und Service", "Der Raum", "Alle Getränke"],
     ich: ["Das ganze Programm", "Karten und Gästeliste", "Plakat und Werbung"],
-    gross: ["6 Abende.", "300 Plätze.", "Alle voll."],
+    gross: ["Im 3. Jahr.", "300 Plätze.", "Alle voll."],
     grossText: [
+      "Gebucht haben mich unter anderem Sixt, STRABAG, Sparkasse, XXXLutz, Schneider Weisse und die Stadt Regensburg. Dazu kommen zwei TV-Finals, der Kreativpreis 2024 und 5,0 Sterne bei Google.",
       w("Eine Gage zahlen Sie nicht. Sie bekommen einen festen Betrag pro Gast, den wir zusammen festlegen. Die Getränke rechnen Sie selbst ab.", "Eine Gage zahlt ihr nicht. Ihr bekommt einen festen Betrag pro Gast, den wir zusammen festlegen. Die Getränke rechnet ihr selbst ab."),
       "Im Wald & Wiese kostet die Karte 89,90 € mit Menü und Programm. Gut passt der Abend für 20 bis 50 Gäste.",
     ],
@@ -126,7 +127,7 @@ function anlass(d: Daten, du: boolean): Inhalt {
     sie: ["Datum und Ort", "Ungefähre Gästezahl", w("Eine Geschichte aus Ihrem Haus", "Eine Geschichte von euch")],
     ich: ["Ablauf und Absprachen", bau ? "Alles ohne Strom und Bühne" : "Raum und Technik", "Ein festes Angebot vorab"],
     gross: ["50 Jahre.", "200 Gäste.", "2 Eingänge."],
-    grossText: ["Zum 50. Jubiläum der Tourist-Information Deggendorf stand ich an beiden Eingängen. Beim Mitarbeiterfest der Versicherungskammer Bayern waren es 200 Gäste.", "Bei Steinhofer Ingenieure kam die Geschichte der Firma in der Show vor."],
+    grossText: ["Zum 50. Jubiläum der Tourist-Information Deggendorf stand ich an beiden Eingängen. Beim Mitarbeiterfest der Versicherungskammer Bayern waren es 200 Gäste.", "Bei Steinhofer Ingenieure kam die Geschichte der Firma in der Show vor. Gebucht haben mich außerdem Sixt, STRABAG, Sparkasse, XXXLutz und die Stadt Regensburg."],
     film: IMAGEFILM,
     schluss: "Kurz telefonieren.",
     schlussText: w("Steht das Programm schon, wünsche ich Ihnen einfach ein schönes Fest. Wenn nicht, erzählen Sie mir, was Sie vorhaben.", "Steht das Programm schon, wünsche ich euch einfach ein schönes Fest. Wenn nicht, erzählt mir, was ihr vorhabt."),
