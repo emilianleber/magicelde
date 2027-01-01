@@ -355,7 +355,7 @@ export default function Sommerfest() {
           <div style={st("display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px)")}>
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/mitmachen.jpg" alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+                <img src="/b27/dinnerraum.jpg" alt="Emilian Leber steht vor einer Reihe lachender Gäste" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>

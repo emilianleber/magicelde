@@ -497,7 +497,7 @@ export default function Start() {
             <div className="ueb" style={st("display: flex; flex-wrap: wrap; flex-direction: row; gap: clamp(28px, 5vw, 80px); align-items: flex-start; margin-top: clamp(-70px, -4.5vw, -20px)")}>
               <div className="rv" style={st("flex: 6 1 400px; position: relative")}>
                 <div className="ph zv" style={st("aspect-ratio: 5 / 4")}>
-                  <img src="/b27/mitmachen.jpg" alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach" style={st("object-position: 50% 25%")} />
+                  <img src="/b27/raum.jpg" alt="Emilian Leber steht vor voll besetzten Tischen, die Gäste lachen und schauen gespannt zu" style={st("object-position: 45% 35%")} />
                 </div>
                 {" "}
                 <figure className="rc" style={st("margin: -40px 18px 0; position: relative; padding: 18px 22px; max-width: 30em")}>
@@ -695,7 +695,7 @@ export default function Start() {
           <Stimmenkarten welche={["schuermann", "poellinger", "senftl", "pruitti", "weiss", "christina", "lehmann", "roehrl", "petra"]} />
         </div>
       </section>
-      <Kuenstler nr="07" />
+      <Kuenstler nr="07" bild="studio" />
       <section id="ablauf" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">
           <div className="kap rv">
@@ -818,7 +818,7 @@ export default function Start() {
       <section id="gespraech" className="w" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="rv" style={st("display: flex; flex-wrap: wrap; align-items: stretch; border-radius: 18px; overflow: hidden; background: #ffd23f")}>
           <div className="zv" style={st("flex: 5 1 340px; min-height: 300px; overflow: hidden")}>
-            <img src="/b27/hocker.jpg" alt="Emilian Leber sitzt im weinroten Anzug auf einem Barhocker" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+            <img src="/b27/studio-zeigt.jpg" alt="Emilian Leber im blauen Anzug zeigt einladend zur Seite" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 35% 30%")} />
           </div>
           {" "}
           <div style={st("flex: 5 1 340px; padding: clamp(28px, 5vw, 64px)")}>

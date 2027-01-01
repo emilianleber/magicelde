@@ -121,7 +121,7 @@ function anlass(d: Daten, du: boolean): Inhalt {
     karten: [
       { t: "Empfang", text: "Die ersten Gäste kommen. Ich gehe von Gruppe zu Gruppe und zaubere direkt in ihren Händen.", bild: "/b27/empfang.jpg", lage: "60% 30%" },
       { t: "Festakt", text: w("Ein kurzer Moment, der mit Ihrer Geschichte zu tun hat, zum Beispiel nach den Grußworten.", "Ein kurzer Moment, der mit eurer Geschichte zu tun hat, zum Beispiel nach den Grußworten."), bild: "/b27/firma.jpg", lage: "60% 20%" },
-      { t: "Show", text: "Auf Wunsch gibt es ein Programm für alle, 15, 30 oder 45 Minuten.", bild: "/b27/mitmachen.jpg", lage: "50% 20%" },
+      { t: "Show", text: "Auf Wunsch gibt es ein Programm für alle, 15, 30 oder 45 Minuten.", bild: "/b27/buehne.jpg", lage: "55% 20%" },
     ],
     sie: ["Datum und Ort", "Ungefähre Gästezahl", w("Eine Geschichte aus Ihrem Haus", "Eine Geschichte von euch")],
     ich: ["Ablauf und Absprachen", bau ? "Alles ohne Strom und Bühne" : "Raum und Technik", "Ein festes Angebot vorab"],

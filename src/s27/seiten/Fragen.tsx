@@ -12,8 +12,8 @@ export default function Fragen() {
   return (
     <Seite pfad="/faq" farbe="#2438ff">
       <Held
-        bild="/b27/mitmachen.jpg"
-        alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach"
+        bild="/b27/buehne.jpg"
+        alt="Emilian Leber lacht mit einer Zuschauerin, die einen Zettel liest"
         titel="Erst fragen, dann feiern."
         text="Buchung, Formate, Technik und Kosten, kurz beantwortet. Alles Weitere klärt das Erstgespräch am Telefon."
         zweit={["/show-planer", "Show-Planer"]}

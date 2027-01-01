@@ -26,8 +26,8 @@ export default function Magazin() {
       beschreibung="Das Magazin von Zauberer Emilian Leber: Ratgeber zu Hochzeit, Firmenfeier, Weihnachtsfeier und Magic Dinner. Mit Antworten auf die Fragen vor der Buchung."
     >
       <Held
-        bild="/b27/tafel.jpg"
-        alt="Emilian Leber hält eine Tafel hoch, eine Zuschauerin lacht"
+        bild="/b27/dinner.jpg"
+        alt="Emilian Leber hält ein Heft und ein herausgerissenes Stück Papier hoch, eine Zuschauerin lacht"
         titel="Das Magazin."
         text="Ratgeber für alle, die eine Feier planen: was ein Zauberer am Abend macht, wann er am besten auftritt und worauf es bei der Buchung ankommt."
         knopf="Termin anfragen"

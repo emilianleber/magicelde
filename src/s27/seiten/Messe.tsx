@@ -1,7 +1,5 @@
 import FormatSeite from "@/s27/FormatSeite";
 import { MESSE } from "@/s27/daten/formate";
-import haende from "@/assets/haende-interaktion.jpg";
-import publikum from "@/assets/audience-reactions.jpg";
 
 /** /messe-magier */
 export default function Messe() {
@@ -14,8 +12,8 @@ export default function Messe() {
       dunkel="ablauf"
       farbig="passt"
       held={{ bild: "/b27/firma.jpg", alt: "Emilian Leber zaubert für Gäste einer Firmenveranstaltung" }}
-      bild={{ src: haende, alt: "Hände von Gästen bei einem Kunststück aus nächster Nähe" }}
-      breit={{ src: publikum, alt: "Besucher reagieren auf ein Kunststück" }}
+      bild={{ src: "/b27/stehtisch.jpg", alt: "Emilian Leber zaubert an einem Stehtisch mit Ballons" }}
+      breit={{ src: "/b27/dinnerraum.jpg", alt: "Emilian Leber steht vor einer Reihe lachender Gäste" }}
       zweit={["/close-up", "Close-up"]}
       anlass="Firmenfeier"
     />

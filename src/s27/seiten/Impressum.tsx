@@ -136,7 +136,7 @@ export default function Impressum() {
         </h2>
         <p>
           Alle Fotos: © Emilian Leber / MagicEL Entertainment, sofern
-          nicht anders angegeben.
+          nicht anders angegeben. Studiofotos im blauen Anzug: Fotostudio Daniel.
         </p>
       </div>
     </Rechtstext>

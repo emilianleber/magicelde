@@ -11,11 +11,10 @@ import { staedte, SERVICE_STADT_SLUGS } from "@/data/staedte";
 import { bookableEvents } from "@/data/events";
 import { FORMAT_STADT } from "@/s27/daten/formatStadt";
 import nah from "@/assets/hero-closeup.jpg";
-import haende from "@/assets/haende-interaktion.jpg";
 
 /** Bild, Farbe und Anlass je Format. */
 const BILD: Record<string, { held: string; alt: string; farbe: string; anlass?: string; breit: string }> = {
-  hochzeit: { held: "/b27/hochzeit.jpg", alt: "Ein Brautpaar lacht ausgelassen im Konfettiregen", farbe: "#d63a5a", anlass: "Hochzeit", breit: haende },
+  hochzeit: { held: "/b27/hochzeit.jpg", alt: "Ein Brautpaar lacht ausgelassen im Konfettiregen", farbe: "#d63a5a", anlass: "Hochzeit", breit: "/b27/empfang.jpg" },
   firmenfeier: { held: "/b27/firma.jpg", alt: "Emilian Leber zaubert auf einer Firmenfeier", farbe: "#2438ff", anlass: "Firmenfeier", breit: "/b27/buehne.jpg" },
   "magic-dinner": { held: "/b27/dinnerraum.jpg", alt: "Gäste beim Magic Dinner im Restaurant Wald & Wiese", farbe: "#111", breit: "/b27/dinner.jpg" },
   "close-up": { held: nah, alt: "Emilian Leber zeigt ein Kunststück direkt bei den Gästen", farbe: "#e0452c", breit: "/b27/firma.jpg" },

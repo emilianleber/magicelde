@@ -468,7 +468,7 @@ export default function MagicDinner() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/tafelspiel.jpg" alt="Eine Zuschauerin zeigt lachend auf die Tafel, die Emilian Leber hält" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
+                <img src="/b27/buehne.jpg" alt="Emilian Leber lacht mit einer Zuschauerin, die einen Zettel liest" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -627,7 +627,7 @@ export default function MagicDinner() {
           </div>
         </div>
       </section>
-      <Kuenstler2 nr="08" bild="lachen" />
+      <Kuenstler2 nr="08" bild="studio" />
       <Buchung2 nr="09" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

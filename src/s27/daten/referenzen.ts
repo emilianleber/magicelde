@@ -1,7 +1,6 @@
 import buehneZuschauer from "@/assets/buehne-zuschauer.jpg";
 import emotionen from "@/assets/emotionen.jpg";
 import stageShow from "@/assets/stage-show.jpg";
-import nextime from "@/assets/nextime-weihnachtsfeier.jpg";
 
 /**
  * Referenzen für /referenzen (Design 2027), dritte Person.
@@ -69,8 +68,6 @@ export const FAELLE: Referenz[] = [
     jahr: 2026,
     format: "Close-up und Show",
     text: "Rund 30 Gäste an einer festlich gedeckten Tafel im Prüfeninger Schlossgarten. Gewünscht waren Zauberei direkt am Platz und ein gemeinsamer Moment für alle. In kleiner Runde geht beides ohne Bühne.",
-    bild: nextime,
-    bildLage: "center 40%",
   },
   {
     name: "Stadt Deggendorf",

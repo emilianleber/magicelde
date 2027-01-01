@@ -404,7 +404,7 @@ export default function Buehnenshow() {
           <div style={st("display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px)")}>
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/ansage.jpg" alt="Emilian Leber spricht zum Publikum, alle schauen zu ihm" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
+                <img src="/b27/raum.jpg" alt="Emilian Leber steht vor voll besetzten Tischen, die Gäste schauen gespannt zu" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 35%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -430,7 +430,7 @@ export default function Buehnenshow() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/mitmachen.jpg" alt="Emilian Leber streckt die Arme aus, die Gäste machen es ihm nach" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
+                <img src="/b27/dinnerraum.jpg" alt="Emilian Leber steht vor einer Reihe lachender Gäste" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -443,9 +443,9 @@ export default function Buehnenshow() {
         </div>
       </section>
       <Eindruecke nr="03" />
-      <Angebot nr="04" bild="raten" />
+      <Angebot nr="04" />
       <Stimmen nr="05" />
-      <Kuenstler nr="06" />
+      <Kuenstler nr="06" bild="studio" />
       <Buchung nr="07" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

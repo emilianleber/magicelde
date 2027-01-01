@@ -15,9 +15,9 @@ export default function Kontakt() {
   return (
     <Seite pfad="/kontakt" farbe="#2438ff">
       <Held
-        bild="/b27/lachen.jpg"
-        alt="Emilian Leber lacht im weinroten Anzug vor seinen Gästen"
-        bildLage="--hl:25%;--hw:100%;--hp:55% 25%;--hpm:55% 25%"
+        bild="/b27/raum.jpg"
+        alt="Emilian Leber steht vor voll besetzten Tischen, die Gäste schauen gespannt zu"
+        bildLage="--hl:25%;--hw:100%;--hp:40% 30%;--hpm:38% 30%"
         titel="Am schnellsten per WhatsApp."
         text="Kurze Fragen beantwortet das Büro per WhatsApp oder am Telefon. Für einen Termin ist das Formular der beste Weg, dann ist gleich alles dabei."
         knopf="Zum Formular"

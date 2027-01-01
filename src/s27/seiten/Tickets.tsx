@@ -34,8 +34,8 @@ export default function Tickets() {
   return (
     <Seite pfad="/tickets" farbe="#2438ff">
       <Held
-        bild="/b27/applaus.jpg"
-        alt="Eine Zuschauerin klatscht neben Emilian Leber"
+        bild="/b27/dinnerraum.jpg"
+        alt="Emilian Leber steht vor einer Reihe lachender Gäste"
         zeile="Magic Dinner mit Emilian Leber"
         titel="Karten für den nächsten Abend."
         text={

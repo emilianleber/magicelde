@@ -383,7 +383,7 @@ export default function Ueber() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/lachen.jpg" alt="Emilian Leber lacht im weinroten Anzug vor seinen Gästen" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 25%")} />
+                <img src="/b27/ballon.jpg" alt="Emilian Leber lässt am Tisch einen roten Ballon schweben" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>

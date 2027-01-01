@@ -441,7 +441,7 @@ export default function CloseUp() {
       </section>
       <Eindruecke nr="03" clips={["paris", "zahl", "dinner"]} />
       <Stimmen nr="04" />
-      <Kuenstler nr="05" bild="lachen" />
+      <Kuenstler nr="05" bild="studio" />
       <Buchung nr="06" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

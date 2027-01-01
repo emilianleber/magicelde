@@ -341,7 +341,7 @@ export default function Hochzeit() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/buchprobe.jpg" alt="Eine Zuschauerin schlägt ein Buch auf, Emilian Leber rät mit" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
+                <img src="/b27/dinner.jpg" alt="Emilian Leber hält ein Heft und ein herausgerissenes Stück Papier hoch, eine Zuschauerin lacht" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -528,7 +528,7 @@ export default function Hochzeit() {
             </div>
             {" "}
             <div className="zv rv" style={st("flex: 4 1 300px; min-height: 360px; border-radius: 18px; overflow: hidden")}>
-              <img src="/b27/lachen.jpg" alt="Emilian Leber lacht im weinroten Anzug vor seinen Gästen" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 25%")} />
+              <img src="/b27/dinnerraum.jpg" alt="Emilian Leber steht vor einer Reihe lachender Gäste" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%")} />
             </div>
           </div>
         </div>

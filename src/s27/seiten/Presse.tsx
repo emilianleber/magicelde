@@ -9,7 +9,6 @@ import closeGast from "@/assets/hero-start.jpg";
 import portraitCards from "@/assets/emilian-portrait-cards.jpg";
 import magicDinner from "@/assets/emilian-magic-dinner.jpg";
 import buehneZuschauer from "@/assets/buehne-zuschauer.jpg";
-import staunen from "@/assets/staunen.jpg";
 import closeupTisch from "@/assets/closeup.jpg";
 import greatestTalent from "@/assets/greatest-talent-presse.jpg";
 import talentsTeam from "@/assets/talents-of-magic-team.jpg";
@@ -35,7 +34,7 @@ const FOTOS = [
   { src: portraitCards, alt: "Emilian Leber mit Spielkarten" },
   { src: magicDinner, alt: "Emilian Leber beim Magic Dinner" },
   { src: buehneZuschauer, alt: "Emilian Leber mit einem Zuschauer auf der Bühne" },
-  { src: staunen, alt: "Staunende Gäste im Publikum" },
+  { src: "/b27/dinnerraum.jpg", alt: "Gäste beim Magic Dinner" },
   { src: closeupTisch, alt: "Close-up am Tisch" },
   { src: greatestTalent, alt: "Emilian Leber im Fernsehstudio bei Greatest Talent" },
   { src: talentsTeam, alt: "Emilian Leber bei Talents of Magic 2024" },
@@ -71,8 +70,8 @@ export default function Presse() {
       beschreibung="Pressematerial von Zauberer Emilian Leber aus Regensburg: Berichte, Fotos zum Herunterladen, Biografie in drei Längen und Pressekontakt."
     >
       <Held
-        bild="/b27/runde.jpg"
-        alt="Zwei Zuschauerinnen machen bei Emilian Leber mit, die Gäste schauen zu"
+        bild="/b27/buehne2.jpg"
+        alt="Emilian Leber auf der Bühne im Scheinwerferlicht"
         titel="Presse und Material."
         text="Berichte, Fotos und Biografie für Redaktionen und Veranstalter. Alles frei verwendbar mit Bildnachweis."
         knopf="Zum Material"

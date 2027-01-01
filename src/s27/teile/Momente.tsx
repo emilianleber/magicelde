@@ -2,7 +2,7 @@
 import { st } from "@/s27/st";
 import { BILDER, type Bild } from "@/s27/daten/bilder";
 
-export default function Momente({ nr, bilder = ["raum", "runde", "buehne"] }: { nr?: string; bilder?: readonly [Bild, Bild, Bild] }) {
+export default function Momente({ nr, bilder = ["raum", "dinnerraum", "buehne"] }: { nr?: string; bilder?: readonly [Bild, Bild, Bild] }) {
   return (
     <section id="momente" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
       <div className="w">

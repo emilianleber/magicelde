@@ -515,7 +515,7 @@ export default function Weihnachtsfeier() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/mitraten.jpg" alt="Eine Zuschauerin macht bei Emilian Leber mit und lächelt" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%")} />
+                <img src="/b27/buehne.jpg" alt="Emilian Leber lacht mit einer Zuschauerin, die einen Zettel liest" loading="lazy" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -569,7 +569,7 @@ export default function Weihnachtsfeier() {
             </div>
             {" "}
             <div className="zv rv" style={st("flex: 4 1 300px; min-height: 360px; border-radius: 18px; overflow: hidden")}>
-              <img src="/b27/runde.jpg" alt="Zwei Zuschauerinnen machen bei Emilian Leber mit, die Gäste schauen zu" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%")} />
+              <img src="/b27/gasthaus.jpg" alt="Emilian Leber zaubert am Wirtshaustisch neben einem lächelnden Gast" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%")} />
             </div>
           </div>
         </div>
@@ -610,7 +610,7 @@ export default function Weihnachtsfeier() {
           <Stimmenkarten welche={["weiss", "schuermann", "lehmann", "senftl", "petra", "pruitti"]} />
         </div>
       </section>
-      <Kuenstler nr="07" bild="lachen" />
+      <Kuenstler nr="07" bild="studio" />
       <Buchung nr="08" />
       <section id="region" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">

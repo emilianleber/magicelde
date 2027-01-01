@@ -467,11 +467,11 @@ export default function Stadt() {
           </ol>
         </div>
       </section>
-      <Momente nr="03" bilder={[w(["raum", "ballon"]), w(["runde", "mitmachen", "raten"]), w(["buehne", "zuruf", "zettel", "applaus", "tafel"])]} />
+      <Momente nr="03" bilder={[w(["raum", "ballon"]), held.src === "dinnerraum" ? "haende" : w(["dinnerraum", "haende"]), held.src === "buehne2" ? "buehne" : w(["buehne", "scheinwerfer"])]} />
       <Angebot nr="04" />
       <Eindruecke nr="05" clips={w([["buehne", "zahl", "verwandlung"], ["zahl", "paris", "buehne"], ["dinner", "verwandlung", "buehne"]])} />
       <Stimmen nr="06" />
-      <Kuenstler nr="07" bild={w(["lachen", "hocker", "lachen"])} />
+      <Kuenstler nr="07" bild="studio" />
       <Buchung nr="08" />
       <section id="fragen" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w" style={st("margin-bottom: clamp(28px, 4vw, 56px)")}>

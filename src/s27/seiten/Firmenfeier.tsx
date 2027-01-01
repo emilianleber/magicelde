@@ -446,7 +446,7 @@ export default function Firmenfeier() {
       <Momente nr="04" />
       <Eindruecke nr="05" clips={["zahl", "buehne", "dinner"]} />
       <Stimmen nr="06" />
-      <Kuenstler nr="07" bild="lachen" />
+      <Kuenstler nr="07" bild="studio" />
       <Buchung nr="08" />
       <section id="region" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">

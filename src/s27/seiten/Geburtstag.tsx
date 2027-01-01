@@ -330,7 +330,7 @@ export default function Geburtstag() {
             {" "}
             <div className="zq rv" style={st("display: flex; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 5vw, 80px)")}>
               <div className="zv" style={st("flex: 6 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden")}>
-                <img src="/b27/raten.jpg" alt="Emilian Leber hält eine Tafel, die Gäste raten lachend mit" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%")} />
+                <img src="/b27/raum.jpg" alt="Emilian Leber steht vor voll besetzten Tischen, die Gäste schauen gespannt zu" style={st("display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 35%")} />
               </div>
               {" "}
               <div style={st("flex: 5 1 0; min-width: 0")}>
@@ -445,7 +445,7 @@ export default function Geburtstag() {
       </section>
       <Angebot nr="03" />
       <Stimmen nr="04" />
-      <Kuenstler nr="05" bild="lachen" />
+      <Kuenstler nr="05" bild="studio" />
       <Buchung nr="06" />
       <section id="region" style={st("padding-bottom: clamp(80px, 10vw, 150px)")}>
         <div className="w">
